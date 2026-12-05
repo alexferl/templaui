@@ -1,6 +1,8 @@
 package section
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // Size represents section spacing size modifiers
 type Size string
@@ -42,19 +44,12 @@ type SectionProps struct {
 // (18rem) options for increased spacing. Perfect for creating distinct
 // content areas and maintaining consistent vertical rhythm.
 templ Section(props ...SectionProps) {
-	{{ var p SectionProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<section
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"section",
-			templ.KV(string(p.Size), p.Size != ""),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("section").Add(p.Size, p.Size != "").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }

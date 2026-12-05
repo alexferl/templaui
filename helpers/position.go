@@ -11,7 +11,8 @@ type Position string
 
 const (
 	// Special Position Helpers - Enhanced positioning behavior
-	IsOverlay Position = "is-overlay" // Cover first positioned parent completely (absolute + full coverage)
+	IsOverlay  Position = "is-overlay"  // Cover first positioned parent completely (absolute + full coverage)
+	IsRelative Position = "is-relative" // Shorthand for position: relative (Bulma "Other" helper)
 
 	// Standard Position Helpers - Direct CSS position property mapping
 	IsPositionAbsolute Position = "is-position-absolute" // Position absolutely relative to nearest positioned ancestor

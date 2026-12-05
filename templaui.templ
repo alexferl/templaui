@@ -1,5 +1,7 @@
 package templaui
 
+import propsutil "github.com/alexferl/templaui/internal/props"
+
 // DocumentProps defines the properties for a complete HTML document with Bulma CSS integration.
 // This is the primary structure for creating full HTML documents with sensible defaults.
 type DocumentProps struct {
@@ -29,6 +31,19 @@ type DocumentProps struct {
 	BodyClass string
 	// Additional attributes for body element
 	BodyAttrs templ.Attributes
+	// Bulma color theme: "light" or "dark". Sets the data-theme attribute
+	// on the html element.
+	DataTheme string
+	// Bulma theme treatment: "default", "dark", "light", "light-dark",
+	// or "dark-light". Sets the data-theme-treatment attribute on the html
+	// element, which controls how nested themes behave.
+	ThemeTreatment string
+	// If true, enables Bulma's automatic dark mode via prefers-color-scheme.
+	// Sets data-theme="light" so the dark scheme is applied by the
+	// browser's color-scheme preference.
+	AutoDarkMode bool
+	// Additional attributes for the html element
+	HTMLAttrs templ.Attributes
 }
 
 // Document generates a complete HTML document with Bulma CSS integration.
@@ -54,8 +69,21 @@ templ Document(props DocumentProps, headContents ...templ.Component) {
 	p.Viewport = "width=device-width, initial-scale=1.0"
 }
 	}}
+	{{if p.AutoDarkMode && p.DataTheme == "" {
+	p.DataTheme = "light"
+}
+	}}
 	<!DOCTYPE html>
-	<html lang={ p.Lang }>
+	<html
+		lang={ p.Lang }
+		if p.DataTheme != "" {
+			data-theme={ p.DataTheme }
+		}
+		if p.ThemeTreatment != "" {
+			data-theme-treatment={ p.ThemeTreatment }
+		}
+		{ p.HTMLAttrs... }
+	>
 		<head>
 			<title>{ p.Title }</title>
 			@MetaHead(MetaHeadProps{
@@ -190,11 +218,8 @@ type BodyProps struct {
 // Body generates a standalone HTML body element with configurable attributes.
 // Accepts optional BodyProps parameter for customization.
 templ Body(props ...BodyProps) {
-	{{ var p BodyProps }}
 	// Use provided props or default empty struct
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<body
 		if p.ID != "" {
 			id={ p.ID }

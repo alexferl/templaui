@@ -1,6 +1,8 @@
 package notification
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 type Color string
 
@@ -43,23 +45,18 @@ type NotificationProps struct {
 
 	// variant (light/dark versions of colors)
 	Variant Variant
+
+	// render as a pulsing skeleton placeholder while content loads
+	IsSkeleton bool
 }
 
 templ Notification(props ...NotificationProps) {
-	{{ var p NotificationProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"notification",
-			templ.KV(string(p.Color), p.Color != ""),
-			templ.KV(string(p.Variant), p.Variant != ""),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("notification").Add(p.Color, p.Color != "").Add(p.Variant, p.Variant != "").Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
 		if p.Role != "" {
 			role={ p.Role }
 		} else {

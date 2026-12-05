@@ -1,6 +1,8 @@
 package tag
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // Size represents tag size modifiers
 type Size string
@@ -89,6 +91,9 @@ type TagProps struct {
 
 	// Apply rounded corners to the tag
 	IsRounded bool
+
+	// Render as a pulsing skeleton placeholder while content loads
+	IsSkeleton bool
 }
 
 // Tag renders individual tag elements.
@@ -99,36 +104,16 @@ type TagProps struct {
 // with extensive styling options including colors, sizes, and states.
 // Supports interactive features like hover effects and delete functionality.
 templ Tag(props ...TagProps) {
-	{{ var p TagProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	if p.IsButton {
 		<button
 			if p.ID != "" {
 				id={ p.ID }
 			}
 			if p.Color == IsLight {
-				class={
-					"tag",
-					"is-light",
-					templ.KV(string(p.Size), p.Size != ""),
-					templ.KV("is-delete", p.IsDelete),
-					templ.KV("is-rounded", p.IsRounded),
-					templ.KV("is-hoverable", p.IsHoverable),
-					templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-				}
+				class={ propsutil.NewClass("tag", "is-light").Add(p.Size, p.Size != "").Add("is-delete", p.IsDelete).Add("is-rounded", p.IsRounded).Add("is-hoverable", p.IsHoverable).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
 			} else {
-				class={
-					"tag",
-					templ.KV(string(p.Size), p.Size != ""),
-					templ.KV(string(p.Color), p.Color != ""),
-					templ.KV("is-light", p.IsLightVariant),
-					templ.KV("is-delete", p.IsDelete),
-					templ.KV("is-rounded", p.IsRounded),
-					templ.KV("is-hoverable", p.IsHoverable),
-					templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-				}
+				class={ propsutil.NewClass("tag").Add(p.Size, p.Size != "").Add(p.Color, p.Color != "").Add("is-light", p.IsLightVariant).Add("is-delete", p.IsDelete).Add("is-rounded", p.IsRounded).Add("is-hoverable", p.IsHoverable).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
 			}
 			{ p.Attributes... }
 		>
@@ -152,26 +137,9 @@ templ Tag(props ...TagProps) {
 				id={ p.ID }
 			}
 			if p.Color == IsLight {
-				class={
-					"tag",
-					"is-light",
-					templ.KV(string(p.Size), p.Size != ""),
-					templ.KV("is-delete", p.IsDelete),
-					templ.KV("is-rounded", p.IsRounded),
-					templ.KV("is-hoverable", p.IsHoverable),
-					templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-				}
+				class={ propsutil.NewClass("tag", "is-light").Add(p.Size, p.Size != "").Add("is-delete", p.IsDelete).Add("is-rounded", p.IsRounded).Add("is-hoverable", p.IsHoverable).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
 			} else {
-				class={
-					"tag",
-					templ.KV(string(p.Size), p.Size != ""),
-					templ.KV(string(p.Color), p.Color != ""),
-					templ.KV("is-light", p.IsLightVariant),
-					templ.KV("is-delete", p.IsDelete),
-					templ.KV("is-rounded", p.IsRounded),
-					templ.KV("is-hoverable", p.IsHoverable),
-					templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-				}
+				class={ propsutil.NewClass("tag").Add(p.Size, p.Size != "").Add(p.Color, p.Color != "").Add("is-light", p.IsLightVariant).Add("is-delete", p.IsDelete).Add("is-rounded", p.IsRounded).Add("is-hoverable", p.IsHoverable).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
 			}
 			{ p.Attributes... }
 		>
@@ -195,26 +163,9 @@ templ Tag(props ...TagProps) {
 				id={ p.ID }
 			}
 			if p.Color == IsLight {
-				class={
-					"tag",
-					"is-light",
-					templ.KV(string(p.Size), p.Size != ""),
-					templ.KV("is-delete", p.IsDelete),
-					templ.KV("is-rounded", p.IsRounded),
-					templ.KV("is-hoverable", p.IsHoverable),
-					templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-				}
+				class={ propsutil.NewClass("tag", "is-light").Add(p.Size, p.Size != "").Add("is-delete", p.IsDelete).Add("is-rounded", p.IsRounded).Add("is-hoverable", p.IsHoverable).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
 			} else {
-				class={
-					"tag",
-					templ.KV(string(p.Size), p.Size != ""),
-					templ.KV(string(p.Color), p.Color != ""),
-					templ.KV("is-light", p.IsLightVariant),
-					templ.KV("is-delete", p.IsDelete),
-					templ.KV("is-rounded", p.IsRounded),
-					templ.KV("is-hoverable", p.IsHoverable),
-					templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-				}
+				class={ propsutil.NewClass("tag").Add(p.Size, p.Size != "").Add(p.Color, p.Color != "").Add("is-light", p.IsLightVariant).Add("is-delete", p.IsDelete).Add("is-rounded", p.IsRounded).Add("is-hoverable", p.IsHoverable).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
 			}
 			{ p.Attributes... }
 		>
@@ -266,21 +217,12 @@ type TagsProps struct {
 // Supports uniform sizing, alignment options, and addon connections
 // for creating cohesive tag collections and tag lists.
 templ Tags(props ...TagsProps) {
-	{{ var p TagsProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"tags",
-			templ.KV(string(p.Size), p.Size != ""),
-			templ.KV(string(p.Alignment), p.Alignment != ""),
-			templ.KV("has-addons", p.HasAddons),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("tags").Add(p.Size, p.Size != "").Add(p.Alignment, p.Alignment != "").Add("has-addons", p.HasAddons).AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }

@@ -1,8 +1,8 @@
 package progress
 
 import (
+	propsutil "github.com/alexferl/templaui/internal/props"
 	"strconv"
-	"strings"
 )
 
 // Size represents progress bar size modifiers
@@ -75,10 +75,7 @@ type ProgressProps struct {
 // file uploads, form completion, loading states, and task progress.
 // Includes proper ARIA attributes for accessibility.
 templ Progress(props ...ProgressProps) {
-	{{ var p ProgressProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	// Set default max value if not specified
 	{{ maxValue := 100 }}
 	if p.Max > 0 {
@@ -88,12 +85,7 @@ templ Progress(props ...ProgressProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"progress",
-			templ.KV(string(p.Size), p.Size != ""),
-			templ.KV(string(p.Color), p.Color != ""),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("progress").Add(p.Size, p.Size != "").Add(p.Color, p.Color != "").AddAll(p.Class).CSS() }
 		max={ strconv.Itoa(maxValue) }
 		if p.Value != nil {
 			value={ strconv.Itoa(*p.Value) }

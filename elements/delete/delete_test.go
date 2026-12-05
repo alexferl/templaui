@@ -57,6 +57,11 @@ func TestDelete(t *testing.T) {
 			},
 			expect: `<button id="main-delete" class="delete is-large foo bar" aria-label="delete" data-action="remove"></button>`,
 		},
+		{
+			name:   "With skeleton",
+			props:  DeleteProps{IsSkeleton: true},
+			expect: `<button class="delete is-skeleton"></button>`,
+		},
 	}
 
 	for _, tt := range tests {

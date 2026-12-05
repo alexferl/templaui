@@ -121,6 +121,11 @@ func TestInput(t *testing.T) {
 			},
 			expect: `<input id="user-email" type="email" name="email" placeholder="Enter email" autocomplete="email" required class="input is-medium is-success is-rounded form-control validated">`,
 		},
+		{
+			name:   "With skeleton",
+			props:  InputProps{IsSkeleton: true},
+			expect: `<input type="text" class="input is-skeleton">`,
+		},
 	}
 
 	for _, tt := range tests {

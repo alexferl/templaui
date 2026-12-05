@@ -6,6 +6,8 @@ import (
 	"testing"
 
 	"github.com/a-h/templ"
+
+	propsutil "github.com/alexferl/templaui/internal/props"
 )
 
 func TestProgress(t *testing.T) {
@@ -51,22 +53,22 @@ func TestProgress(t *testing.T) {
 		},
 		{
 			name:   "Determinate progress (30%)",
-			props:  ProgressProps{Value: &[]int{30}[0]},
+			props:  ProgressProps{Value: propsutil.Some(30)},
 			expect: `<progress class="progress" max="100" value="30"></progress>`,
 		},
 		{
 			name:   "Determinate progress with custom max",
-			props:  ProgressProps{Value: &[]int{7}[0], Max: 10},
+			props:  ProgressProps{Value: propsutil.Some(7), Max: 10},
 			expect: `<progress class="progress" max="10" value="7"></progress>`,
 		},
 		{
 			name:   "Zero progress",
-			props:  ProgressProps{Value: &[]int{0}[0]},
+			props:  ProgressProps{Value: propsutil.Some(0)},
 			expect: `<progress class="progress" max="100" value="0"></progress>`,
 		},
 		{
 			name:   "Full progress",
-			props:  ProgressProps{Value: &[]int{100}[0]},
+			props:  ProgressProps{Value: propsutil.Some(100)},
 			expect: `<progress class="progress" max="100" value="100"></progress>`,
 		},
 		{
@@ -76,7 +78,7 @@ func TestProgress(t *testing.T) {
 		},
 		{
 			name:   "With aria-valuetext",
-			props:  ProgressProps{Value: &[]int{3}[0], Max: 10, AriaValueText: "3 of 10 files"},
+			props:  ProgressProps{Value: propsutil.Some(3), Max: 10, AriaValueText: "3 of 10 files"},
 			expect: `<progress class="progress" max="10" value="3" aria-valuetext="3 of 10 files"></progress>`,
 		},
 		{
@@ -91,7 +93,7 @@ func TestProgress(t *testing.T) {
 				Class:         []string{"foo", "bar"},
 				Size:          IsMedium,
 				Color:         IsInfo,
-				Value:         &[]int{75}[0],
+				Value:         propsutil.Some(75),
 				Max:           100,
 				AriaLabel:     "Download progress",
 				AriaValueText: "75 percent complete",
@@ -189,32 +191,32 @@ func TestProgressValues(t *testing.T) {
 		},
 		{
 			name:   "Zero progress",
-			props:  ProgressProps{Value: &[]int{0}[0]},
+			props:  ProgressProps{Value: propsutil.Some(0)},
 			expect: `<progress class="progress" max="100" value="0"></progress>`,
 		},
 		{
 			name:   "25% progress",
-			props:  ProgressProps{Value: &[]int{25}[0]},
+			props:  ProgressProps{Value: propsutil.Some(25)},
 			expect: `<progress class="progress" max="100" value="25"></progress>`,
 		},
 		{
 			name:   "50% progress",
-			props:  ProgressProps{Value: &[]int{50}[0]},
+			props:  ProgressProps{Value: propsutil.Some(50)},
 			expect: `<progress class="progress" max="100" value="50"></progress>`,
 		},
 		{
 			name:   "100% progress",
-			props:  ProgressProps{Value: &[]int{100}[0]},
+			props:  ProgressProps{Value: propsutil.Some(100)},
 			expect: `<progress class="progress" max="100" value="100"></progress>`,
 		},
 		{
 			name:   "Custom max (3 of 5)",
-			props:  ProgressProps{Value: &[]int{3}[0], Max: 5},
+			props:  ProgressProps{Value: propsutil.Some(3), Max: 5},
 			expect: `<progress class="progress" max="5" value="3"></progress>`,
 		},
 		{
 			name:   "Custom max (7 of 10)",
-			props:  ProgressProps{Value: &[]int{7}[0], Max: 10},
+			props:  ProgressProps{Value: propsutil.Some(7), Max: 10},
 			expect: `<progress class="progress" max="10" value="7"></progress>`,
 		},
 		{

@@ -1,0 +1,107 @@
+package list
+
+import propsutil "github.com/alexferl/templaui/internal/props"
+
+// ItemProps defines configuration for a single generic list item.
+type ItemProps struct {
+	// Optional HTML id attribute for the list item
+	ID string
+
+	// List of additional CSS classes to apply to the list item
+	Class []string
+
+	// Additional arbitrary HTML attributes
+	Attributes templ.Attributes
+}
+
+// ListItem renders one <li> element.
+//
+// It is the building block for custom markup inside a List.
+templ ListItem(props ...ItemProps) {
+	{{ p := propsutil.First(props...) }}
+	<li
+		if p.ID != "" {
+			id={ p.ID }
+		}
+		if len(p.Class) > 0 {
+			class={ propsutil.NewClass().AddAll(p.Class).CSS() }
+		}
+		{ p.Attributes... }
+	>
+		{ children... }
+	</li>
+}
+
+// ListProps defines configuration for typed lists.
+//
+// Use List when you have a slice of values and want the markup generated,
+// with an optional custom renderer per item.
+type ListProps[T any] struct {
+	// Optional HTML id attribute for the list
+	ID string
+
+	// List of additional CSS classes to apply to the list
+	Class []string
+
+	// Additional arbitrary HTML attributes
+	Attributes templ.Attributes
+
+	// Items to render
+	Items []T
+
+	// Render returns the content of one item. Optional.
+	Render func(T) templ.Component
+
+	// Use an ordered list (<ol>) instead of <ul>
+	IsOrdered bool
+}
+
+// List renders a typed list from a slice of values.
+//
+// Each item's content is produced by Render. When Render is nil the item
+// value itself is rendered as text, which requires T to be a stringable
+// type. For hand-written markup, use ListItem inside a ul or ol.
+templ List[T ~string | ~int | ~uint | ~int64 | ~uint64 | ~float64 | ~bool](props ...ListProps[T]) {
+	{{ p := propsutil.First(props...) }}
+	if p.IsOrdered {
+		<ol
+			if p.ID != "" {
+				id={ p.ID }
+			}
+			if len(p.Class) > 0 {
+				class={ propsutil.NewClass().AddAll(p.Class).CSS() }
+			}
+			{ p.Attributes... }
+		>
+			for _, item := range p.Items {
+				<li>
+					if p.Render != nil {
+						@p.Render(item)
+					} else {
+						{ item }
+					}
+				</li>
+			}
+		</ol>
+	} else {
+		<ul
+			if p.ID != "" {
+				id={ p.ID }
+			}
+			if len(p.Class) > 0 {
+				class={ propsutil.NewClass().AddAll(p.Class).CSS() }
+			}
+			{ p.Attributes... }
+		>
+			for _, item := range p.Items {
+				<li>
+					if p.Render != nil {
+						@p.Render(item)
+					} else {
+						{ item }
+					}
+				</li>
+			}
+		</ul>
+	}
+}

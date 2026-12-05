@@ -1,0 +1,102 @@
+package table
+
+import propsutil "github.com/alexferl/templaui/internal/props"
+
+// Column describes one column of a DataTable.
+//
+// Header is rendered in the table head. Render produces the cell content
+// for a given row; when nil, the row value itself is rendered as text.
+type Column[T any] struct {
+	// Column header text
+	Header string
+
+	// Render returns the cell content for a row. Optional.
+	Render func(T) templ.Component
+}
+
+// DataTableProps defines configuration for type-safe data tables.
+//
+// Unlike Table, which renders a plain element for hand-written markup,
+// DataTable renders a full table from rows and column definitions.
+type DataTableProps[T any] struct {
+	// Optional HTML id attribute for the table
+	ID string
+
+	// List of additional CSS classes to apply to the table
+	Class []string
+
+	// Additional arbitrary HTML attributes
+	Attributes templ.Attributes
+
+	// Optional table caption for accessibility and screen readers
+	Caption string
+
+	// Rows to render
+	Rows []T
+
+	// Column definitions
+	Columns []Column[T]
+
+	// Vertically center content in all table cells
+	IsVCentered bool
+
+	// Enable hover effect on table rows
+	IsHoverable bool
+
+	// Add borders around table cells
+	IsBordered bool
+
+	// Table spans full width of its container
+	IsFullwidth bool
+
+	// Reduce cell padding for more compact display
+	IsNarrow bool
+
+	// Add alternating row background colors (zebra striping)
+	IsStriped bool
+}
+
+// DataTable renders a full Bulma table from typed rows and columns.
+//
+// Each cell is produced by the column's Render function. When Render is
+// nil the row value is rendered as text, which requires T to be a
+// stringable type. For custom cell rendering, wrap the table in
+// table.Container for responsive horizontal scrolling.
+templ DataTable[T ~string | ~int | ~uint | ~int64 | ~uint64 | ~float64 | ~bool](props ...DataTableProps[T]) {
+	{{ p := propsutil.First(props...) }}
+	<table
+		if p.ID != "" {
+			id={ p.ID }
+		}
+		class={ propsutil.NewClass("table").Add("is-bordered", p.IsBordered).Add("is-fullwidth", p.IsFullwidth).Add("is-narrow", p.IsNarrow).Add("is-striped", p.IsStriped).Add("is-hoverable", p.IsHoverable).Add("is-vcentered", p.IsVCentered).AddAll(p.Class).CSS() }
+		{ p.Attributes... }
+	>
+		if p.Caption != "" {
+			<caption>{ p.Caption }</caption>
+		}
+		if len(p.Columns) > 0 {
+			<thead>
+				<tr>
+					for _, column := range p.Columns {
+						<th scope="col">{ column.Header }</th>
+					}
+				</tr>
+			</thead>
+		}
+		<tbody>
+			for _, row := range p.Rows {
+				<tr>
+					for _, column := range p.Columns {
+						<td>
+							if column.Render != nil {
+								@column.Render(row)
+							} else {
+								{ row }
+							}
+						</td>
+					}
+				</tr>
+			}
+		</tbody>
+	</table>
+}

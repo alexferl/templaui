@@ -1,6 +1,8 @@
 package form
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // IconProps defines configuration for form control icons.
 //
@@ -36,20 +38,12 @@ type IconProps struct {
 // icons or SVG graphics. The input must be the control's first child for
 // proper icon positioning.
 templ Icon(props ...IconProps) {
-	{{ var p IconProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<span
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"icon",
-			templ.KV(string(p.Position), p.Position != ""),
-			templ.KV(string(p.Size), p.Size != ""),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("icon").Add(p.Position, p.Position != "").Add(p.Size, p.Size != "").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }

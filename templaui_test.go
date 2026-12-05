@@ -93,6 +93,68 @@ func TestDocument(t *testing.T) {
 				`<link rel="icon" href="/my-favicon.ico">`,
 			},
 		},
+		{
+			name: "With explicit dark theme",
+			props: DocumentProps{
+				DataTheme: "dark",
+			},
+			contains: []string{
+				`<html lang="en" data-theme="dark">`,
+			},
+		},
+		{
+			name: "With theme treatment",
+			props: DocumentProps{
+				DataTheme:      "light",
+				ThemeTreatment: "dark",
+			},
+			contains: []string{
+				`<html lang="en" data-theme="light" data-theme-treatment="dark">`,
+			},
+		},
+		{
+			name: "Auto dark mode sets light theme",
+			props: DocumentProps{
+				AutoDarkMode: true,
+			},
+			contains: []string{
+				`<html lang="en" data-theme="light">`,
+			},
+		},
+		{
+			name: "Auto dark mode respects explicit theme",
+			props: DocumentProps{
+				AutoDarkMode: true,
+				DataTheme:    "dark",
+			},
+			contains: []string{
+				`<html lang="en" data-theme="dark">`,
+			},
+		},
+		{
+			name: "With HTML attributes",
+			props: DocumentProps{
+				HTMLAttrs: templ.Attributes{"data-app": "demo", "dir": "rtl"},
+			},
+			contains: []string{
+				`data-app="demo"`,
+				`dir="rtl"`,
+			},
+		},
+		{
+			name: "With head contents",
+			props: DocumentProps{
+				Title: "Head Content App",
+			},
+			headContents: []templ.Component{
+				templ.Raw(`<script src="/app.js"></script>`),
+				templ.Raw(`<style>.x{}</style>`),
+			},
+			contains: []string{
+				`<script src="/app.js"></script>`,
+				`<style>.x{}</style>`,
+			},
+		},
 	}
 
 	for _, tt := range tests {
@@ -161,6 +223,14 @@ func TestHead(t *testing.T) {
 			name:   "Empty title",
 			props:  HeadProps{},
 			expect: `<head><title></title></head>`,
+		},
+		{
+			name:  "With head contents",
+			props: HeadProps{Title: "T"},
+			headContents: []templ.Component{
+				templ.Raw(`<meta name="x" content="1">`),
+			},
+			expect: `<head><title>T</title><meta name="x" content="1"></head>`,
 		},
 	}
 
@@ -493,6 +563,11 @@ func TestLink(t *testing.T) {
 			props:  LinkProps{Rel: "preload", As: "font", Href: "/fonts/font.woff2"},
 			expect: `<link rel="preload" href="/fonts/font.woff2" as="font">`,
 		},
+		{
+			name:   "With media query",
+			props:  LinkProps{Rel: "stylesheet", Href: "/print.css", Media: "print"},
+			expect: `<link rel="stylesheet" href="/print.css" media="print">`,
+		},
 	}
 
 	for _, tt := range tests {
@@ -735,6 +810,14 @@ func TestHTML(t *testing.T) {
 				Lang:  "de",
 			},
 			expect: `<!doctype html><html lang="de"><head><title>Custom App</title></head><body></body></html>`,
+		},
+		{
+			name:  "With head contents",
+			props: HTMLProps{Title: "T"},
+			headContents: []templ.Component{
+				templ.Raw(`<link rel="x">`),
+			},
+			expect: `<!doctype html><html lang="en"><head><title>T</title><link rel="x"></head><body></body></html>`,
 		},
 	}
 

@@ -9,7 +9,9 @@ package tag
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // Size represents tag size modifiers
 type Size string
@@ -98,6 +100,9 @@ type TagProps struct {
 
 	// Apply rounded corners to the tag
 	IsRounded bool
+
+	// Render as a pulsing skeleton placeholder while content loads
+	IsSkeleton bool
 }
 
 // Tag renders individual tag elements.
@@ -125,10 +130,7 @@ func Tag(props ...TagProps) templ.Component {
 		ctx = templ.InitializeContext(ctx)
 		templ_7745c5c3_Var1 := templ.GetChildren(ctx)
 		ctx = templ.ClearChildren(ctx)
-		var p TagProps
-		if len(props) > 0 {
-			p = props[0]
-		}
+		p := propsutil.First(props...)
 		if p.IsButton {
 			{
 				templ_7745c5c3_ElementWriter := templ_7745c5c3_Buffer
@@ -146,7 +148,7 @@ func Tag(props ...TagProps) templ.Component {
 					var templ_7745c5c3_Var2 string
 					templ_7745c5c3_Var2, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/tag/tag.templ`, Line: 109, Col: 13}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/tag/tag.templ`, Line: 111, Col: 13}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var2)
 					if templ_7745c5c3_Err != nil {
@@ -162,14 +164,7 @@ func Tag(props ...TagProps) templ.Component {
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					var templ_7745c5c3_Var3 = []any{"tag",
-						"is-light",
-						templ.KV(string(p.Size), p.Size != ""),
-						templ.KV("is-delete", p.IsDelete),
-						templ.KV("is-rounded", p.IsRounded),
-						templ.KV("is-hoverable", p.IsHoverable),
-						templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-					}
+					var templ_7745c5c3_Var3 = []any{propsutil.NewClass("tag", "is-light").Add(p.Size, p.Size != "").Add("is-delete", p.IsDelete).Add("is-rounded", p.IsRounded).Add("is-hoverable", p.IsHoverable).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS()}
 					templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var3...)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
@@ -192,15 +187,7 @@ func Tag(props ...TagProps) templ.Component {
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					var templ_7745c5c3_Var5 = []any{"tag",
-						templ.KV(string(p.Size), p.Size != ""),
-						templ.KV(string(p.Color), p.Color != ""),
-						templ.KV("is-light", p.IsLightVariant),
-						templ.KV("is-delete", p.IsDelete),
-						templ.KV("is-rounded", p.IsRounded),
-						templ.KV("is-hoverable", p.IsHoverable),
-						templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-					}
+					var templ_7745c5c3_Var5 = []any{propsutil.NewClass("tag").Add(p.Size, p.Size != "").Add(p.Color, p.Color != "").Add("is-light", p.IsLightVariant).Add("is-delete", p.IsDelete).Add("is-rounded", p.IsRounded).Add("is-hoverable", p.IsHoverable).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS()}
 					templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var5...)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
@@ -256,7 +243,7 @@ func Tag(props ...TagProps) templ.Component {
 					var templ_7745c5c3_Var7 string
 					templ_7745c5c3_Var7, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.DeleteAriaLabel).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/tag/tag.templ`, Line: 142, Col: 36}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/tag/tag.templ`, Line: 127, Col: 36}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var7)
 					if templ_7745c5c3_Err != nil {
@@ -298,7 +285,7 @@ func Tag(props ...TagProps) templ.Component {
 					var templ_7745c5c3_Var8 string
 					templ_7745c5c3_Var8, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/tag/tag.templ`, Line: 152, Col: 13}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/tag/tag.templ`, Line: 137, Col: 13}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var8)
 					if templ_7745c5c3_Err != nil {
@@ -314,14 +301,7 @@ func Tag(props ...TagProps) templ.Component {
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					var templ_7745c5c3_Var9 = []any{"tag",
-						"is-light",
-						templ.KV(string(p.Size), p.Size != ""),
-						templ.KV("is-delete", p.IsDelete),
-						templ.KV("is-rounded", p.IsRounded),
-						templ.KV("is-hoverable", p.IsHoverable),
-						templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-					}
+					var templ_7745c5c3_Var9 = []any{propsutil.NewClass("tag", "is-light").Add(p.Size, p.Size != "").Add("is-delete", p.IsDelete).Add("is-rounded", p.IsRounded).Add("is-hoverable", p.IsHoverable).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS()}
 					templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var9...)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
@@ -344,15 +324,7 @@ func Tag(props ...TagProps) templ.Component {
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					var templ_7745c5c3_Var11 = []any{"tag",
-						templ.KV(string(p.Size), p.Size != ""),
-						templ.KV(string(p.Color), p.Color != ""),
-						templ.KV("is-light", p.IsLightVariant),
-						templ.KV("is-delete", p.IsDelete),
-						templ.KV("is-rounded", p.IsRounded),
-						templ.KV("is-hoverable", p.IsHoverable),
-						templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-					}
+					var templ_7745c5c3_Var11 = []any{propsutil.NewClass("tag").Add(p.Size, p.Size != "").Add(p.Color, p.Color != "").Add("is-light", p.IsLightVariant).Add("is-delete", p.IsDelete).Add("is-rounded", p.IsRounded).Add("is-hoverable", p.IsHoverable).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS()}
 					templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var11...)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
@@ -408,7 +380,7 @@ func Tag(props ...TagProps) templ.Component {
 					var templ_7745c5c3_Var13 string
 					templ_7745c5c3_Var13, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.DeleteAriaLabel).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/tag/tag.templ`, Line: 185, Col: 36}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/tag/tag.templ`, Line: 153, Col: 36}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var13)
 					if templ_7745c5c3_Err != nil {
@@ -450,7 +422,7 @@ func Tag(props ...TagProps) templ.Component {
 					var templ_7745c5c3_Var14 string
 					templ_7745c5c3_Var14, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/tag/tag.templ`, Line: 195, Col: 13}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/tag/tag.templ`, Line: 163, Col: 13}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var14)
 					if templ_7745c5c3_Err != nil {
@@ -466,14 +438,7 @@ func Tag(props ...TagProps) templ.Component {
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					var templ_7745c5c3_Var15 = []any{"tag",
-						"is-light",
-						templ.KV(string(p.Size), p.Size != ""),
-						templ.KV("is-delete", p.IsDelete),
-						templ.KV("is-rounded", p.IsRounded),
-						templ.KV("is-hoverable", p.IsHoverable),
-						templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-					}
+					var templ_7745c5c3_Var15 = []any{propsutil.NewClass("tag", "is-light").Add(p.Size, p.Size != "").Add("is-delete", p.IsDelete).Add("is-rounded", p.IsRounded).Add("is-hoverable", p.IsHoverable).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS()}
 					templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var15...)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
@@ -496,15 +461,7 @@ func Tag(props ...TagProps) templ.Component {
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					var templ_7745c5c3_Var17 = []any{"tag",
-						templ.KV(string(p.Size), p.Size != ""),
-						templ.KV(string(p.Color), p.Color != ""),
-						templ.KV("is-light", p.IsLightVariant),
-						templ.KV("is-delete", p.IsDelete),
-						templ.KV("is-rounded", p.IsRounded),
-						templ.KV("is-hoverable", p.IsHoverable),
-						templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-					}
+					var templ_7745c5c3_Var17 = []any{propsutil.NewClass("tag").Add(p.Size, p.Size != "").Add(p.Color, p.Color != "").Add("is-light", p.IsLightVariant).Add("is-delete", p.IsDelete).Add("is-rounded", p.IsRounded).Add("is-hoverable", p.IsHoverable).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS()}
 					templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var17...)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
@@ -560,7 +517,7 @@ func Tag(props ...TagProps) templ.Component {
 					var templ_7745c5c3_Var19 string
 					templ_7745c5c3_Var19, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.DeleteAriaLabel).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/tag/tag.templ`, Line: 228, Col: 36}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/tag/tag.templ`, Line: 179, Col: 36}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var19)
 					if templ_7745c5c3_Err != nil {
@@ -638,10 +595,7 @@ func Tags(props ...TagsProps) templ.Component {
 		ctx = templ.InitializeContext(ctx)
 		templ_7745c5c3_Var20 := templ.GetChildren(ctx)
 		ctx = templ.ClearChildren(ctx)
-		var p TagsProps
-		if len(props) > 0 {
-			p = props[0]
-		}
+		p := propsutil.First(props...)
 		{
 			templ_7745c5c3_ElementWriter := templ_7745c5c3_Buffer
 			templ_7745c5c3_Buffer := templ.GetBuffer()
@@ -658,7 +612,7 @@ func Tags(props ...TagsProps) templ.Component {
 				var templ_7745c5c3_Var21 string
 				templ_7745c5c3_Var21, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/tag/tag.templ`, Line: 275, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/tag/tag.templ`, Line: 223, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var21)
 				if templ_7745c5c3_Err != nil {
@@ -673,12 +627,7 @@ func Tags(props ...TagsProps) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var22 = []any{"tags",
-				templ.KV(string(p.Size), p.Size != ""),
-				templ.KV(string(p.Alignment), p.Alignment != ""),
-				templ.KV("has-addons", p.HasAddons),
-				templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-			}
+			var templ_7745c5c3_Var22 = []any{propsutil.NewClass("tags").Add(p.Size, p.Size != "").Add(p.Alignment, p.Alignment != "").Add("has-addons", p.HasAddons).AddAll(p.Class).CSS()}
 			templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var22...)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err

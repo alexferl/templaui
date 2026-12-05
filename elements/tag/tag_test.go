@@ -105,6 +105,11 @@ func TestTag(t *testing.T) {
 			},
 			expect: `<span id="main-tag" class="tag is-large is-info is-light is-rounded is-hoverable foo bar" data-value="react"><button class="delete is-small" aria-label="Remove item tag"></button></span>`,
 		},
+		{
+			name:   "With skeleton",
+			props:  TagProps{IsSkeleton: true},
+			expect: `<span class="tag is-skeleton"></span>`,
+		},
 	}
 
 	for _, tt := range tests {

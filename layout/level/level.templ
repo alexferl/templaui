@@ -1,6 +1,8 @@
 package level
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // LevelProps defines configuration for level layout containers.
 //
@@ -32,19 +34,12 @@ type LevelProps struct {
 // layout on all screen sizes. Should contain LevelLeft, LevelRight,
 // and/or LevelItem components for proper structure and spacing.
 templ Level(props ...LevelProps) {
-	{{ var p LevelProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<nav
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"level",
-			templ.KV("is-mobile", p.IsMobile),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("level").Add("is-mobile", p.IsMobile).AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -75,18 +70,12 @@ type LevelLeftProps struct {
 // Perfect for navigation links, titles, or primary actions that
 // require left alignment within the horizontal level structure.
 templ LevelLeft(props ...LevelLeftProps) {
-	{{ var p LevelLeftProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"level-left",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("level-left").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -117,18 +106,12 @@ type LevelRightProps struct {
 // Perfect for secondary actions, search controls, or user interface
 // elements that require right alignment within the horizontal structure.
 templ LevelRight(props ...LevelRightProps) {
-	{{ var p LevelRightProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"level-right",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("level-right").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -166,20 +149,12 @@ type LevelItemProps struct {
 // items to grow/shrink with available space, while IsNarrow prevents
 // growth to maintain minimum width requirements.
 templ LevelItem(props ...LevelItemProps) {
-	{{ var p LevelItemProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"level-item",
-			templ.KV("is-flexible", p.IsFlexible),
-			templ.KV("is-narrow", p.IsNarrow),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("level-item").Add("is-flexible", p.IsFlexible).Add("is-narrow", p.IsNarrow).AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }

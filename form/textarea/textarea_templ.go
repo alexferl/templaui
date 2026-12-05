@@ -10,8 +10,8 @@ import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
 import (
+	propsutil "github.com/alexferl/templaui/internal/props"
 	"strconv"
-	"strings"
 )
 
 // Size represents textarea size modifiers
@@ -94,6 +94,9 @@ type TextareaProps struct {
 
 	// Disable user resizing of the textarea
 	HasFixedSize bool
+
+	// Render as a pulsing skeleton placeholder while content loads
+	IsSkeleton bool
 }
 
 // Textarea renders multiline text input elements.
@@ -121,10 +124,7 @@ func Textarea(props ...TextareaProps) templ.Component {
 		}
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
-		var p TextareaProps
-		if len(props) > 0 {
-			p = props[0]
-		}
+		p := propsutil.First(props...)
 		{
 			templ_7745c5c3_ElementWriter := templ_7745c5c3_Buffer
 			templ_7745c5c3_Buffer := templ.GetBuffer()
@@ -250,15 +250,7 @@ func Textarea(props ...TextareaProps) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var7 = []any{"textarea",
-				templ.KV(string(p.Size), p.Size != ""),
-				templ.KV(string(p.Color), p.Color != ""),
-				templ.KV("is-hovered", p.IsHovered),
-				templ.KV("is-focused", p.IsFocused),
-				templ.KV("is-active", p.IsActive),
-				templ.KV("has-fixed-size", p.HasFixedSize),
-				templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-			}
+			var templ_7745c5c3_Var7 = []any{propsutil.NewClass("textarea").Add(p.Size, p.Size != "").Add(p.Color, p.Color != "").Add("is-hovered", p.IsHovered).Add("is-focused", p.IsFocused).Add("is-active", p.IsActive).Add("has-fixed-size", p.HasFixedSize).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS()}
 			templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var7...)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
@@ -297,7 +289,7 @@ func Textarea(props ...TextareaProps) templ.Component {
 		var templ_7745c5c3_Var9 string
 		templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.JoinStringErrs(p.Value)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `form/textarea/textarea.templ`, Line: 139, Col: 11}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `form/textarea/textarea.templ`, Line: 130, Col: 11}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var9))
 		if templ_7745c5c3_Err != nil {

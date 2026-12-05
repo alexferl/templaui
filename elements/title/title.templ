@@ -1,8 +1,8 @@
 package title
 
 import (
+	propsutil "github.com/alexferl/templaui/internal/props"
 	"strconv"
-	"strings"
 )
 
 // Size represents title and subtitle size modifiers
@@ -42,6 +42,12 @@ type TitleProps struct {
 
 	// Maintain normal spacing when followed by subtitle
 	IsSpaced bool
+
+	// Skeletonize only the inner text (keeps the block visible)
+	HasSkeleton bool
+
+	// Render the whole title as a pulsing skeleton placeholder
+	IsSkeleton bool
 }
 
 // Title renders main heading elements with Bulma styling.
@@ -52,10 +58,7 @@ type TitleProps struct {
 // a large title. Default size is is-3 (2.25rem). Use IsSpaced
 // to prevent margin collapse when combining with subtitles.
 templ Title(props ...TitleProps) {
-	{{ var p TitleProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	{{
 	// Determine heading level
 	headingLevel := p.Level
@@ -77,12 +80,7 @@ templ Title(props ...TitleProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={
-				"title",
-				templ.KV(string(p.Size), p.Size != ""),
-				templ.KV("is-spaced", p.IsSpaced),
-				templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-			}
+			class={ propsutil.NewClass("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -92,12 +90,7 @@ templ Title(props ...TitleProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={
-				"title",
-				templ.KV(string(p.Size), p.Size != ""),
-				templ.KV("is-spaced", p.IsSpaced),
-				templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-			}
+			class={ propsutil.NewClass("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -107,12 +100,7 @@ templ Title(props ...TitleProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={
-				"title",
-				templ.KV(string(p.Size), p.Size != ""),
-				templ.KV("is-spaced", p.IsSpaced),
-				templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-			}
+			class={ propsutil.NewClass("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -122,12 +110,7 @@ templ Title(props ...TitleProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={
-				"title",
-				templ.KV(string(p.Size), p.Size != ""),
-				templ.KV("is-spaced", p.IsSpaced),
-				templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-			}
+			class={ propsutil.NewClass("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -137,12 +120,7 @@ templ Title(props ...TitleProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={
-				"title",
-				templ.KV(string(p.Size), p.Size != ""),
-				templ.KV("is-spaced", p.IsSpaced),
-				templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-			}
+			class={ propsutil.NewClass("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -152,12 +130,7 @@ templ Title(props ...TitleProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={
-				"title",
-				templ.KV(string(p.Size), p.Size != ""),
-				templ.KV("is-spaced", p.IsSpaced),
-				templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-			}
+			class={ propsutil.NewClass("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -188,6 +161,12 @@ type SubtitleProps struct {
 
 	// Maintain normal spacing when preceded by title
 	IsSpaced bool
+
+	// Skeletonize only the inner text (keeps the block visible)
+	HasSkeleton bool
+
+	// Render the whole subtitle as a pulsing skeleton placeholder
+	IsSkeleton bool
 }
 
 // Subtitle renders secondary heading elements with Bulma styling.
@@ -198,10 +177,7 @@ type SubtitleProps struct {
 // moves closer to adjacent title elements unless IsSpaced is used.
 // Best practice: use size difference of two from paired title.
 templ Subtitle(props ...SubtitleProps) {
-	{{ var p SubtitleProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	{{
 	// Determine heading level
 	headingLevel := p.Level
@@ -223,12 +199,7 @@ templ Subtitle(props ...SubtitleProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={
-				"subtitle",
-				templ.KV(string(p.Size), p.Size != ""),
-				templ.KV("is-spaced", p.IsSpaced),
-				templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-			}
+			class={ propsutil.NewClass("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -238,12 +209,7 @@ templ Subtitle(props ...SubtitleProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={
-				"subtitle",
-				templ.KV(string(p.Size), p.Size != ""),
-				templ.KV("is-spaced", p.IsSpaced),
-				templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-			}
+			class={ propsutil.NewClass("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -253,12 +219,7 @@ templ Subtitle(props ...SubtitleProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={
-				"subtitle",
-				templ.KV(string(p.Size), p.Size != ""),
-				templ.KV("is-spaced", p.IsSpaced),
-				templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-			}
+			class={ propsutil.NewClass("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -268,12 +229,7 @@ templ Subtitle(props ...SubtitleProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={
-				"subtitle",
-				templ.KV(string(p.Size), p.Size != ""),
-				templ.KV("is-spaced", p.IsSpaced),
-				templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-			}
+			class={ propsutil.NewClass("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -283,12 +239,7 @@ templ Subtitle(props ...SubtitleProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={
-				"subtitle",
-				templ.KV(string(p.Size), p.Size != ""),
-				templ.KV("is-spaced", p.IsSpaced),
-				templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-			}
+			class={ propsutil.NewClass("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -298,12 +249,7 @@ templ Subtitle(props ...SubtitleProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={
-				"subtitle",
-				templ.KV(string(p.Size), p.Size != ""),
-				templ.KV("is-spaced", p.IsSpaced),
-				templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-			}
+			class={ propsutil.NewClass("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
 			{ p.Attributes... }
 		>
 			{ children... }

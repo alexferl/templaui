@@ -1,6 +1,8 @@
 package navbar
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // Color represents navbar background color variants
 type Color string
@@ -112,10 +114,7 @@ type NavbarProps struct {
 // JavaScript for mobile menu toggle functionality. Essential for
 // site navigation with proper accessibility attributes.
 templ Navbar(props ...NavbarProps) {
-	{{ var p NavbarProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<nav
 		if p.ID != "" {
 			id={ p.ID }
@@ -123,23 +122,7 @@ templ Navbar(props ...NavbarProps) {
 		if p.AriaLabel != "" {
 			aria-label={ p.AriaLabel }
 		}
-		class={
-			"navbar",
-			templ.KV(string(p.Color), p.Color != ""),
-			templ.KV(string(p.Fixed), p.Fixed != ""),
-			templ.KV(string(p.FixedResponsive), p.FixedResponsive != ""),
-			templ.KV(string(p.DropdownDirection), p.DropdownDirection != ""),
-			templ.KV("is-spaced", p.IsSpaced),
-			templ.KV("has-shadow", p.HasShadow),
-			templ.KV("is-boxed", p.IsBoxed),
-			templ.KV("is-transparent", p.IsTransparent),
-			templ.KV("is-right", p.IsRight),
-			templ.KV("is-active", p.IsActive),
-			templ.KV("is-expanded", p.IsExpanded),
-			templ.KV("is-hoverable", p.IsHoverable),
-			templ.KV("is-selected", p.IsSelected),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("navbar").Add(p.Color, p.Color != "").Add(p.Fixed, p.Fixed != "").Add(p.FixedResponsive, p.FixedResponsive != "").Add(p.DropdownDirection, p.DropdownDirection != "").Add("is-spaced", p.IsSpaced).Add("has-shadow", p.HasShadow).Add("is-boxed", p.IsBoxed).Add("is-transparent", p.IsTransparent).Add("is-right", p.IsRight).Add("is-active", p.IsActive).Add("is-expanded", p.IsExpanded).Add("is-hoverable", p.IsHoverable).Add("is-selected", p.IsSelected).AddAll(p.Class).CSS() }
 		role="navigation"
 		{ p.Attributes... }
 	>
@@ -169,18 +152,12 @@ type NavbarBrandProps struct {
 // Typically contains logos, brand names, and essential navigation
 // elements. Always visible regardless of mobile menu state.
 templ NavbarBrand(props ...NavbarBrandProps) {
-	{{ var p NavbarBrandProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"navbar-brand",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("navbar-brand").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -212,19 +189,12 @@ type NavbarBurgerProps struct {
 // proper ARIA attributes for accessibility and controls the navbar menu
 // visibility on mobile devices through JavaScript interaction.
 templ NavbarBurger(props ...NavbarBurgerProps) {
-	{{ var p NavbarBurgerProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<a
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"navbar-burger",
-			templ.KV("is-active", p.IsActive),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("navbar-burger").Add("is-active", p.IsActive).AddAll(p.Class).CSS() }
 		role="button"
 		aria-label="menu"
 		if p.IsActive {
@@ -264,21 +234,14 @@ type NavbarMenuProps struct {
 // toggleable via navbar burger. Contains NavbarStart and NavbarEnd
 // sections for organized content layout.
 templ NavbarMenu(props ...NavbarMenuProps) {
-	{{ var p NavbarMenuProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		} else {
 			id="navbar-menu"
 		}
-		class={
-			"navbar-menu",
-			templ.KV("is-active", p.IsActive),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("navbar-menu").Add("is-active", p.IsActive).AddAll(p.Class).CSS() }
 		aria-labelledby="navbar-burger"
 		{ p.Attributes... }
 	>
@@ -308,18 +271,12 @@ type NavbarStartProps struct {
 // and contains primary navigation items. Essential for organizing
 // main navigation links and menu structure.
 templ NavbarStart(props ...NavbarStartProps) {
-	{{ var p NavbarStartProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"navbar-start",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("navbar-start").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -348,18 +305,12 @@ type NavbarEndProps struct {
 // Perfect for user controls, authentication links, and secondary
 // navigation actions that should be right-aligned.
 templ NavbarEnd(props ...NavbarEndProps) {
-	{{ var p NavbarEndProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"navbar-end",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("navbar-end").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -406,24 +357,12 @@ type NavbarItemProps struct {
 // as links, dropdown containers, or content wrappers. Supports
 // various interactive states and dropdown functionality.
 templ NavbarItem(props ...NavbarItemProps) {
-	{{ var p NavbarItemProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"navbar-item",
-			templ.KV("is-active", p.IsActive),
-			templ.KV("is-expanded", p.IsExpanded),
-			templ.KV("is-hoverable", p.IsHoverable),
-			templ.KV("is-selected", p.IsSelected),
-			templ.KV(string(p.DropdownDirection), p.DropdownDirection != ""),
-			templ.KV("is-tab", p.IsTab),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("navbar-item").Add("is-active", p.IsActive).Add("is-expanded", p.IsExpanded).Add("is-hoverable", p.IsHoverable).Add("is-selected", p.IsSelected).Add(p.DropdownDirection, p.DropdownDirection != "").Add("is-tab", p.IsTab).AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -458,20 +397,12 @@ type NavbarLinkProps struct {
 // indicator (unless IsArrowless) and serves as sibling to NavbarDropdown
 // components for interactive menu functionality.
 templ NavbarLink(props ...NavbarLinkProps) {
-	{{ var p NavbarLinkProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<a
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"navbar-link",
-			templ.KV("is-active", p.IsActive),
-			templ.KV("is-arrowless", p.IsArrowless),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("navbar-link").Add("is-active", p.IsActive).Add("is-arrowless", p.IsArrowless).AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -506,20 +437,12 @@ type NavbarDropdownProps struct {
 // NavbarItem elements for individual dropdown options and NavbarDivider
 // elements for visual separation between groups.
 templ NavbarDropdown(props ...NavbarDropdownProps) {
-	{{ var p NavbarDropdownProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"navbar-dropdown",
-			templ.KV("is-right", p.IsRight),
-			templ.KV("is-boxed", p.IsBoxed),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("navbar-dropdown").Add("is-right", p.IsRight).Add("is-boxed", p.IsBoxed).AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -548,18 +471,12 @@ type NavbarDividerProps struct {
 // Perfect for organizing dropdown items into logical groups and
 // improving visual hierarchy within navigation menus.
 templ NavbarDivider(props ...NavbarDividerProps) {
-	{{ var p NavbarDividerProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<hr
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"navbar-divider",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("navbar-divider").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	/>
 }

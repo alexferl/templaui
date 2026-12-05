@@ -133,6 +133,11 @@ func TestImage(t *testing.T) {
 			},
 			expect: `<figure id="main-image" class="image is-128x128 is-1by1 is-rounded is-fullwidth has-ratio foo bar" data-src="avatar.jpg"></figure>`,
 		},
+		{
+			name:   "With skeleton",
+			props:  ImageProps{Size: Is64x64, IsSkeleton: true},
+			expect: `<figure class="image is-64x64 is-skeleton"></figure>`,
+		},
 	}
 
 	for _, tt := range tests {

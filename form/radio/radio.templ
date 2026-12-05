@@ -1,6 +1,9 @@
 package radio
 
-import "strings"
+import (
+"strings"
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // RadioProps defines configuration for radio button input wrappers.
 //
@@ -44,18 +47,12 @@ type RadioProps struct {
 // should be provided as children content. Best used within field
 // and control containers for consistent form layout.
 templ Radio(props ...RadioProps) {
-	{{ var p RadioProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<label
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"radio",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("radio").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		<input
@@ -104,18 +101,12 @@ type RadiosProps struct {
 // selection. Should contain multiple Radio components with the
 // same Name attribute.
 templ Radios(props ...RadiosProps) {
-	{{ var p RadiosProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"radios",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("radios").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -161,10 +152,7 @@ type RadioInputProps struct {
 // complex radio button layouts. Remember to associate with labels
 // manually for accessibility and ensure proper Name grouping.
 templ RadioInput(props ...RadioInputProps) {
-	{{ var p RadioInputProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<input
 		if p.ID != "" {
 			id={ p.ID }

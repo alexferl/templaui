@@ -62,6 +62,11 @@ func TestCheckbox(t *testing.T) {
 			},
 			expect: `<label id="terms-checkbox" class="checkbox form-control required"><input type="checkbox" name="terms" value="accepted" checked required></label>`,
 		},
+		{
+			name:   "With skeleton",
+			props:  CheckboxProps{IsSkeleton: true},
+			expect: `<label class="checkbox is-skeleton"><input type="checkbox"></label>`,
+		},
 	}
 
 	for _, tt := range tests {

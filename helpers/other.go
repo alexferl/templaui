@@ -16,4 +16,8 @@ const (
 	// Visual Style Helpers - Modify element appearance
 	IsRadiusless Other = "is-radiusless" // Remove border-radius from element
 	IsShadowless Other = "is-shadowless" // Remove box-shadow from element
+
+	// Skeleton Helpers - Pulsing loading placeholders
+	IsSkeleton  Other = "is-skeleton"  // Turn an entire element into a pulsing placeholder
+	HasSkeleton Other = "has-skeleton" // Skeletonize only the inner text of an element
 )

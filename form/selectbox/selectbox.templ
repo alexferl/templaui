@@ -1,6 +1,7 @@
 package selectbox
 
 import (
+	propsutil "github.com/alexferl/templaui/internal/props"
 	"strconv"
 	"strings"
 )
@@ -77,26 +78,12 @@ type SelectProps struct {
 // Should contain a SelectElement component with Option/Optgroup children.
 // Perfect for dropdown menus, form selections, and multiple choice inputs.
 templ Select(props ...SelectProps) {
-	{{ var p SelectProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"select",
-			templ.KV("is-multiple", p.IsMultiple),
-			templ.KV("is-rounded", p.IsRounded),
-			templ.KV("is-fullwidth", p.IsFullwidth),
-			templ.KV(string(p.Size), p.Size != ""),
-			templ.KV(string(p.Color), p.Color != ""),
-			templ.KV("is-hovered", p.IsHovered),
-			templ.KV("is-focused", p.IsFocused),
-			templ.KV("is-active", p.IsActive),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("select").Add("is-multiple", p.IsMultiple).Add("is-rounded", p.IsRounded).Add("is-fullwidth", p.IsFullwidth).Add(p.Size, p.Size != "").Add(p.Color, p.Color != "").Add("is-hovered", p.IsHovered).Add("is-focused", p.IsFocused).Add("is-active", p.IsActive).AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -141,10 +128,7 @@ type SelectElementProps struct {
 // within Select components for Bulma styling. Contains Option
 // and Optgroup components for selection choices.
 templ SelectElement(props ...SelectElementProps) {
-	{{ var p SelectElementProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<select
 		if p.ID != "" {
 			id={ p.ID }
@@ -202,10 +186,7 @@ type OptionProps struct {
 // selection states, and disabled options. The display text should be
 // provided as children content.
 templ Option(props ...OptionProps) {
-	{{ var p OptionProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<option
 		if p.ID != "" {
 			id={ p.ID }
@@ -255,10 +236,7 @@ type OptgroupProps struct {
 // grouping with labels for better navigation in complex
 // select menus. Should contain Option components.
 templ Optgroup(props ...OptgroupProps) {
-	{{ var p OptgroupProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<optgroup
 		if p.ID != "" {
 			id={ p.ID }

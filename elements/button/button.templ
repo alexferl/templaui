@@ -1,6 +1,8 @@
 package button
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // Size represents button size modifiers
 type Size string
@@ -120,6 +122,9 @@ type ButtonProps struct {
 
 	// Non-interactive button for labels/alignment
 	IsStatic bool
+
+	// Render as a pulsing skeleton placeholder while content loads
+	IsSkeleton bool
 }
 
 // Button renders individual button elements.
@@ -130,10 +135,7 @@ type ButtonProps struct {
 // sizes, states, and styling modifiers. Perfect for forms,
 // navigation, calls-to-action, and interactive elements.
 templ Button(props ...ButtonProps) {
-	{{ var p ButtonProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	if p.IsInput {
 		<input
 			if p.ID != "" {
@@ -144,27 +146,7 @@ templ Button(props ...ButtonProps) {
 			} else {
 				type="button"
 			}
-			class={
-				"button",
-				templ.KV(string(p.Size), p.Size != ""),
-				templ.KV(string(p.Color), p.Color != ""),
-				templ.KV("is-responsive", p.IsResponsive),
-				templ.KV("is-bold", p.IsBold),
-				templ.KV("is-ghost", p.IsGhost),
-				templ.KV("is-inverted", p.IsInverted),
-				templ.KV("is-loading", p.IsLoading),
-				templ.KV("is-outlined", p.IsOutlined),
-				templ.KV("is-rounded", p.IsRounded),
-				templ.KV("is-soft", p.IsSoft),
-				templ.KV("is-static", p.IsStatic),
-				templ.KV("is-fullwidth", p.IsFullwidth),
-				templ.KV("is-active", p.IsActive),
-				templ.KV("is-expanded", p.IsExpanded),
-				templ.KV("is-focused", p.IsFocused),
-				templ.KV("is-hovered", p.IsHovered),
-				templ.KV("is-selected", p.IsSelected),
-				templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-			}
+			class={ propsutil.NewClass("button").Add(p.Size, p.Size != "").Add(p.Color, p.Color != "").Add("is-responsive", p.IsResponsive).Add("is-bold", p.IsBold).Add("is-ghost", p.IsGhost).Add("is-inverted", p.IsInverted).Add("is-loading", p.IsLoading).Add("is-outlined", p.IsOutlined).Add("is-rounded", p.IsRounded).Add("is-soft", p.IsSoft).Add("is-static", p.IsStatic).Add("is-fullwidth", p.IsFullwidth).Add("is-active", p.IsActive).Add("is-expanded", p.IsExpanded).Add("is-focused", p.IsFocused).Add("is-hovered", p.IsHovered).Add("is-selected", p.IsSelected).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
 			{ p.Attributes... }
 		/>
 	} else if p.IsAnchor {
@@ -172,27 +154,7 @@ templ Button(props ...ButtonProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={
-				"button",
-				templ.KV(string(p.Size), p.Size != ""),
-				templ.KV(string(p.Color), p.Color != ""),
-				templ.KV("is-responsive", p.IsResponsive),
-				templ.KV("is-bold", p.IsBold),
-				templ.KV("is-ghost", p.IsGhost),
-				templ.KV("is-inverted", p.IsInverted),
-				templ.KV("is-loading", p.IsLoading),
-				templ.KV("is-outlined", p.IsOutlined),
-				templ.KV("is-rounded", p.IsRounded),
-				templ.KV("is-soft", p.IsSoft),
-				templ.KV("is-static", p.IsStatic),
-				templ.KV("is-fullwidth", p.IsFullwidth),
-				templ.KV("is-active", p.IsActive),
-				templ.KV("is-expanded", p.IsExpanded),
-				templ.KV("is-focused", p.IsFocused),
-				templ.KV("is-hovered", p.IsHovered),
-				templ.KV("is-selected", p.IsSelected),
-				templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-			}
+			class={ propsutil.NewClass("button").Add(p.Size, p.Size != "").Add(p.Color, p.Color != "").Add("is-responsive", p.IsResponsive).Add("is-bold", p.IsBold).Add("is-ghost", p.IsGhost).Add("is-inverted", p.IsInverted).Add("is-loading", p.IsLoading).Add("is-outlined", p.IsOutlined).Add("is-rounded", p.IsRounded).Add("is-soft", p.IsSoft).Add("is-static", p.IsStatic).Add("is-fullwidth", p.IsFullwidth).Add("is-active", p.IsActive).Add("is-expanded", p.IsExpanded).Add("is-focused", p.IsFocused).Add("is-hovered", p.IsHovered).Add("is-selected", p.IsSelected).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -207,27 +169,7 @@ templ Button(props ...ButtonProps) {
 			} else {
 				type="button"
 			}
-			class={
-				"button",
-				templ.KV(string(p.Size), p.Size != ""),
-				templ.KV(string(p.Color), p.Color != ""),
-				templ.KV("is-responsive", p.IsResponsive),
-				templ.KV("is-bold", p.IsBold),
-				templ.KV("is-ghost", p.IsGhost),
-				templ.KV("is-inverted", p.IsInverted),
-				templ.KV("is-loading", p.IsLoading),
-				templ.KV("is-outlined", p.IsOutlined),
-				templ.KV("is-rounded", p.IsRounded),
-				templ.KV("is-soft", p.IsSoft),
-				templ.KV("is-static", p.IsStatic),
-				templ.KV("is-fullwidth", p.IsFullwidth),
-				templ.KV("is-active", p.IsActive),
-				templ.KV("is-expanded", p.IsExpanded),
-				templ.KV("is-focused", p.IsFocused),
-				templ.KV("is-hovered", p.IsHovered),
-				templ.KV("is-selected", p.IsSelected),
-				templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-			}
+			class={ propsutil.NewClass("button").Add(p.Size, p.Size != "").Add(p.Color, p.Color != "").Add("is-responsive", p.IsResponsive).Add("is-bold", p.IsBold).Add("is-ghost", p.IsGhost).Add("is-inverted", p.IsInverted).Add("is-loading", p.IsLoading).Add("is-outlined", p.IsOutlined).Add("is-rounded", p.IsRounded).Add("is-soft", p.IsSoft).Add("is-static", p.IsStatic).Add("is-fullwidth", p.IsFullwidth).Add("is-active", p.IsActive).Add("is-expanded", p.IsExpanded).Add("is-focused", p.IsFocused).Add("is-hovered", p.IsHovered).Add("is-selected", p.IsSelected).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -267,21 +209,12 @@ type ButtonsProps struct {
 // for toolbars, form actions, and button collections
 // that need consistent spacing and alignment.
 templ Buttons(props ...ButtonsProps) {
-	{{ var p ButtonsProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"buttons",
-			templ.KV(string(p.Size), p.Size != ""),
-			templ.KV(string(p.Alignment), p.Alignment != ""),
-			templ.KV("has-addons", p.HasAddons),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("buttons").Add(p.Size, p.Size != "").Add(p.Alignment, p.Alignment != "").Add("has-addons", p.HasAddons).AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }

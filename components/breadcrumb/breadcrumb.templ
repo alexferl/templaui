@@ -1,6 +1,8 @@
 package breadcrumb
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // Size represents breadcrumb text size modifiers
 type Size string
@@ -62,23 +64,12 @@ type BreadcrumbProps struct {
 // the current page uses the is-active class. Perfect for site navigation
 // and showing user location within content hierarchy.
 templ Breadcrumb(props ...BreadcrumbProps) {
-	{{ var p BreadcrumbProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<nav
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"breadcrumb",
-			templ.KV("is-centered", p.IsCentered),
-			templ.KV("is-right", p.IsRight),
-			templ.KV(string(p.Size), p.Size != ""),
-			templ.KV(string(p.Style), p.Style != ""),
-			templ.KV("is-active", p.IsActive),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("breadcrumb").Add("is-centered", p.IsCentered).Add("is-right", p.IsRight).Add(p.Size, p.Size != "").Add(p.Style, p.Style != "").Add("is-active", p.IsActive).AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }

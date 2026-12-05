@@ -1,6 +1,9 @@
 package table
 
-import "strings"
+import (
+"strings"
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // Color represents table row and cell color variants
 type Color string
@@ -42,18 +45,12 @@ type ContainerProps struct {
 // Essential for responsive design when tables have many columns that
 // would otherwise break layout on mobile devices.
 templ Container(props ...ContainerProps) {
-	{{ var p ContainerProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"table-container",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("table-container").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -105,24 +102,12 @@ type TableProps struct {
 // like captions. Perfect for data tables, comparison charts, and
 // structured information display.
 templ Table(props ...TableProps) {
-	{{ var p TableProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<table
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"table",
-			templ.KV("is-bordered", p.IsBordered),
-			templ.KV("is-fullwidth", p.IsFullwidth),
-			templ.KV("is-narrow", p.IsNarrow),
-			templ.KV("is-striped", p.IsStriped),
-			templ.KV("is-vcentered", p.IsVCentered),
-			templ.KV("is-hoverable", p.IsHoverable),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("table").Add("is-bordered", p.IsBordered).Add("is-fullwidth", p.IsFullwidth).Add("is-narrow", p.IsNarrow).Add("is-striped", p.IsStriped).Add("is-vcentered", p.IsVCentered).Add("is-hoverable", p.IsHoverable).AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		if p.Caption != "" {
@@ -151,10 +136,7 @@ type HeadProps struct {
 // This component renders a thead element for table column headers.
 // Should contain Header components defining column structure and labels.
 templ Head(props ...HeadProps) {
-	{{ var p HeadProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<thead
 		if p.ID != "" {
 			id={ p.ID }
@@ -187,10 +169,7 @@ type BodyProps struct {
 // This component renders a tbody element containing the main table data.
 // Should contain Row components with data cells.
 templ Body(props ...BodyProps) {
-	{{ var p BodyProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<tbody
 		if p.ID != "" {
 			id={ p.ID }
@@ -223,10 +202,7 @@ type FootProps struct {
 // This component renders a tfoot element for table footers.
 // Commonly used for summary rows, totals, or repeated headers.
 templ Foot(props ...FootProps) {
-	{{ var p FootProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<tfoot
 		if p.ID != "" {
 			id={ p.ID }
@@ -265,21 +241,14 @@ type RowProps struct {
 // This component renders a tr element for table rows with optional
 // color styling and selection states. Contains Header or Cell components.
 templ Row(props ...RowProps) {
-	{{ var p RowProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	{{ hasClasses := p.Color != "" || p.IsSelected || len(p.Class) > 0 }}
 	<tr
 		if p.ID != "" {
 			id={ p.ID }
 		}
 		if hasClasses {
-			class={
-				templ.KV(string(p.Color), p.Color != ""),
-				templ.KV("is-selected", p.IsSelected),
-				templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-			}
+			class={ propsutil.NewClass().Add(p.Color, p.Color != "").Add("is-selected", p.IsSelected).AddAll(p.Class).CSS() }
 		}
 		{ p.Attributes... }
 	>
@@ -322,23 +291,14 @@ type HeaderProps struct {
 // with proper accessibility attributes and styling options.
 // Essential for semantic table structure and screen reader support.
 templ Header(props ...HeaderProps) {
-	{{ var p HeaderProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	{{ hasClasses := p.Color != "" || p.IsNarrow || p.IsVCentered || p.IsSelected || len(p.Class) > 0 }}
 	<th
 		if p.ID != "" {
 			id={ p.ID }
 		}
 		if hasClasses {
-			class={
-				templ.KV(string(p.Color), p.Color != ""),
-				templ.KV("is-narrow", p.IsNarrow),
-				templ.KV("is-vcentered", p.IsVCentered),
-				templ.KV("is-selected", p.IsSelected),
-				templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-			}
+			class={ propsutil.NewClass().Add(p.Color, p.Color != "").Add("is-narrow", p.IsNarrow).Add("is-vcentered", p.IsVCentered).Add("is-selected", p.IsSelected).AddAll(p.Class).CSS() }
 		}
 		if p.Scope != "" {
 			scope={ p.Scope }
@@ -381,23 +341,14 @@ type CellProps struct {
 // with styling options for colors, spacing, and selection states.
 // Contains the actual data content of the table.
 templ Cell(props ...CellProps) {
-	{{ var p CellProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	{{ hasClasses := p.Color != "" || p.IsNarrow || p.IsVCentered || p.IsSelected || len(p.Class) > 0 }}
 	<td
 		if p.ID != "" {
 			id={ p.ID }
 		}
 		if hasClasses {
-			class={
-				templ.KV(string(p.Color), p.Color != ""),
-				templ.KV("is-narrow", p.IsNarrow),
-				templ.KV("is-vcentered", p.IsVCentered),
-				templ.KV("is-selected", p.IsSelected),
-				templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-			}
+			class={ propsutil.NewClass().Add(p.Color, p.Color != "").Add("is-narrow", p.IsNarrow).Add("is-vcentered", p.IsVCentered).Add("is-selected", p.IsSelected).AddAll(p.Class).CSS() }
 		}
 		{ p.Attributes... }
 	>

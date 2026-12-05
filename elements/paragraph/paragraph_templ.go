@@ -9,7 +9,10 @@ package paragraph
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+	"strings"
+)
 
 // Size represents Bulma text size modifiers
 type Size string
@@ -73,10 +76,7 @@ func Paragraph(props ...ParagraphProps) templ.Component {
 		ctx = templ.InitializeContext(ctx)
 		templ_7745c5c3_Var1 := templ.GetChildren(ctx)
 		ctx = templ.ClearChildren(ctx)
-		var p ParagraphProps
-		if len(props) > 0 {
-			p = props[0]
-		}
+		p := propsutil.First(props...)
 		var classes []string
 		if p.Size != "" {
 			classes = append(classes, string(p.Size))
