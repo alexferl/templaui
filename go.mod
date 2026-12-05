@@ -1,5 +1,5 @@
 module github.com/alexferl/templaui
 
-go 1.24.0
+go 1.27.0
 
-require github.com/a-h/templ v0.3.943
+require github.com/a-h/templ v0.3.1118
