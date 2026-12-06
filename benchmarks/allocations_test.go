@@ -18,19 +18,37 @@ func allocsPerRender(c templ.Component) float64 {
 	})
 }
 
+// raceExtra is the additional allocation count observed under -race.
+//
+// The race detector instruments every memory access, and templ's render
+// path picks up a small, constant number of extra allocations as a result.
+// CI runs with -race, so budgets are adjusted rather than loosened for
+// everyone. Measured on Go 1.27: 9 -> 11 and 14 -> 16.
+func raceExtra() float64 {
+	if raceEnabled {
+		return 2
+	}
+	return 0
+}
+
+func budget(base float64) float64 {
+	return base + raceExtra()
+}
+
 // These limits are regression guards rather than targets. Allocation
-// counts are deterministic, unlike wall-clock timings, so they can be
-// asserted in CI. Raise a limit only together with a measured reason.
+// counts are stable for a given build mode, so they can be asserted in CI.
+// Raise a limit only together with a measured reason.
 func TestAllocationBudget(t *testing.T) {
 	tests := []struct {
-		name  string
-		comp  templ.Component
-		limit float64
+		name string
+		comp templ.Component
+		base float64
 	}{
 		{
-			name:  "button zero props",
-			comp:  button.Button(),
-			limit: 10,
+			name: "button zero props",
+			comp: button.Button(),
+			// Was 21 allocations before the class builder was rewritten.
+			base: 9,
 		},
 		{
 			name: "button full",
@@ -42,14 +60,16 @@ func TestAllocationBudget(t *testing.T) {
 				IsFullwidth: true,
 				Class:       []string{"a", "b"},
 			}),
-			limit: 15,
+			// Was 25 allocations before the class builder was rewritten.
+			base: 14,
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if got := allocsPerRender(tt.comp); got > tt.limit {
-				t.Errorf("%s allocates %.0f objects per render, budget is %.0f", tt.name, got, tt.limit)
+			limit := budget(tt.base)
+			if got := allocsPerRender(tt.comp); got > limit {
+				t.Errorf("%s allocates %.0f objects per render, budget is %.0f", tt.name, got, limit)
 			}
 		})
 	}
@@ -59,7 +79,7 @@ func TestAllocationBudget(t *testing.T) {
 // the hot path of every component. An earlier version routed through
 // templ.CSSClasses and cost about 21 allocations per class attribute.
 func TestClassBuilderAllocations(t *testing.T) {
-	const limit = 8
+	limit := budget(4)
 	got := testing.AllocsPerRun(100, func() {
 		_ = style.New("button").
 			Add("is-primary", true).
@@ -69,6 +89,6 @@ func TestClassBuilderAllocations(t *testing.T) {
 			String()
 	})
 	if got > limit {
-		t.Errorf("class builder allocates %.0f objects, budget is %d", got, limit)
+		t.Errorf("class builder allocates %.0f objects, budget is %.0f", got, limit)
 	}
 }
