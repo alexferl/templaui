@@ -1,0 +1,143 @@
+package main
+
+import (
+	"github.com/alexferl/templaui/elements/div"
+	"github.com/alexferl/templaui/elements/title"
+	"github.com/alexferl/templaui/helpers"
+)
+
+// HelpersPage is the gallery for Bulma's helper classes.
+templ HelpersPage() {
+	@Page(PageProps{
+		Title:       "Helpers",
+		Description: "Color, spacing, typography, flexbox and visibility helpers.",
+		Active:      "/helpers",
+	}) {
+		@title.Title(title.TitleProps{Size: title.Is2}) {
+			Helpers
+		}
+		<div class="content">
+			<p>
+				Helper constants are typed class names. Apply them through any
+				component's <code>Class</code> field; the wrappers below use
+				<code>div.Div</code>.
+			</p>
+		</div>
+
+		@Demo(DemoProps{Title: "Text colors", Code: textColorsSnippet}) {
+			@div.Div(div.DivProps{Class: []string{string(helpers.HasTextPrimary)}}) {
+				has-text-primary
+			}
+			@div.Div(div.DivProps{Class: []string{string(helpers.HasTextInfo)}}) {
+				has-text-info
+			}
+			@div.Div(div.DivProps{Class: []string{string(helpers.HasTextSuccess)}}) {
+				has-text-success
+			}
+			@div.Div(div.DivProps{Class: []string{string(helpers.HasTextWarning)}}) {
+				has-text-warning
+			}
+			@div.Div(div.DivProps{Class: []string{string(helpers.HasTextDanger)}}) {
+				has-text-danger
+			}
+		}
+
+		@Demo(DemoProps{Title: "Background colors", Code: backgroundColorsSnippet}) {
+			@div.Div(div.DivProps{Class: []string{
+				string(helpers.HasBackgroundPrimary),
+				string(helpers.HasTextPrimaryInvert),
+				string(helpers.P3),
+				string(helpers.MB3),
+			}}) {
+				has-background-primary
+			}
+			@div.Div(div.DivProps{Class: []string{
+				string(helpers.HasBackgroundInfoSoft),
+				string(helpers.HasTextInfoInvert),
+				string(helpers.P3),
+				string(helpers.MB3),
+			}}) {
+				has-background-info
+			}
+			@div.Div(div.DivProps{Class: []string{
+				string(helpers.HasBackgroundWarning),
+				string(helpers.HasTextWarningInvert),
+				string(helpers.P3),
+			}}) {
+				has-background-warning
+			}
+		}
+
+		@Demo(DemoProps{Title: "Typography", Code: typographySnippet}) {
+			@div.Div(div.DivProps{Class: []string{string(helpers.IsItalic)}}) {
+				Italic text
+			}
+			@div.Div(div.DivProps{Class: []string{string(helpers.IsUppercase)}}) {
+				Uppercase text
+			}
+			@div.Div(div.DivProps{Class: []string{string(helpers.IsUnderlined)}}) {
+				Underlined text
+			}
+			@div.Div(div.DivProps{Class: []string{string(helpers.HasTextCentered)}}) {
+				Centered text
+			}
+		}
+
+		@Demo(DemoProps{Title: "Spacing", Code: spacingSnippet}) {
+			@div.Div(div.DivProps{Class: []string{string(helpers.HasBackgroundInfoSoft), string(helpers.P2)}}) {
+				p-2
+			}
+			@div.Div(div.DivProps{Class: []string{
+				string(helpers.HasBackgroundInfoSoft),
+				string(helpers.P3),
+				string(helpers.MT4),
+			}}) {
+				p-3 mt-4
+			}
+			@div.Div(div.DivProps{Class: []string{
+				string(helpers.HasBackgroundInfoSoft),
+				string(helpers.P5),
+				string(helpers.MT5),
+			}}) {
+				p-5 mt-5
+			}
+		}
+
+		@Demo(DemoProps{Title: "Flexbox", Code: flexboxSnippet}) {
+			@div.Div(div.DivProps{Class: []string{
+				string(helpers.IsFlex),
+				string(helpers.IsJustifyContentSpaceBetween),
+				string(helpers.IsAlignItemsCenter),
+				string(helpers.HasBackgroundInfoSoft),
+				string(helpers.P3),
+			}}) {
+				<span>Left</span>
+				<span>Center</span>
+				<span>Right</span>
+			}
+		}
+
+		@Demo(DemoProps{Title: "Visibility, position and overflow", Code: visibilitySnippet}) {
+			@div.Div(div.DivProps{Class: []string{string(helpers.IsRelative), string(helpers.HasBackgroundInfoSoft), string(helpers.P3)}}) {
+				Relative parent
+				@div.Div(div.DivProps{Class: []string{string(helpers.IsPositionAbsolute), string(helpers.IsOverlay)}}) {
+				}
+			}
+			@div.Div(div.DivProps{Class: []string{string(helpers.IsHiddenTablet), string(helpers.HasTextDanger)}}) {
+				Hidden on tablet
+			}
+			@div.Div(div.DivProps{Class: []string{string(helpers.IsSrOnly)}}) {
+				Only visible to screen readers
+			}
+		}
+
+		@Demo(DemoProps{Title: "Borders and effects", Code: bordersSnippet}) {
+			@div.Div(div.DivProps{Class: []string{string(helpers.HasRadiusLarge), string(helpers.HasBackgroundInfoSoft), string(helpers.P3)}}) {
+				has-radius-large
+			}
+			@div.Div(div.DivProps{Class: []string{string(helpers.IsShadowless), string(helpers.HasBackgroundInfoSoft), string(helpers.P3)}}) {
+				is-shadowless
+			}
+		}
+	}
+}

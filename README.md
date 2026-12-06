@@ -70,6 +70,18 @@ func main() {
 }
 ```
 
+## Documentation and live examples
+
+The `examples/showcase` directory is a documentation site built with TemplaUI
+itself. It covers every package with live markup, working interactive
+components and copyable snippets.
+
+```shell
+make showcase                          # http://localhost:8080
+go run ./examples/showcase -addr :3000 # choose the address
+make showcase-export                   # static HTML in dist/
+```
+
 ## Features
 
 TemplaUI implements the full Bulma 1.0.4 feature set:

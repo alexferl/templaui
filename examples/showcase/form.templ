@@ -1,0 +1,198 @@
+package main
+
+import (
+	"github.com/alexferl/templaui/elements/title"
+	form "github.com/alexferl/templaui/form"
+	"github.com/alexferl/templaui/form/checkbox"
+	"github.com/alexferl/templaui/form/file"
+	"github.com/alexferl/templaui/form/input"
+	"github.com/alexferl/templaui/form/radio"
+	"github.com/alexferl/templaui/form/selectbox"
+	"github.com/alexferl/templaui/form/textarea"
+)
+
+// FormPage is the gallery for form controls.
+templ FormPage() {
+	@Page(PageProps{
+		Title:       "Form",
+		Description: "Inputs, textareas, selects, files, checkboxes and radios.",
+		Active:      "/form",
+	}) {
+		@title.Title(title.TitleProps{Size: title.Is2}) {
+			Form
+		}
+
+		@Demo(DemoProps{Title: "Input", Code: inputSnippet}) {
+			@form.Field() {
+				@form.Label(form.LabelProps{For: "email"}) {
+					Email
+				}
+				@form.Control() {
+					@input.Input(input.InputProps{
+						ID:          "email",
+						Type:        input.TypeEmail,
+						Name:        "email",
+						Placeholder: "you@example.com",
+					})
+				}
+				@form.Help() {
+					We will never share your address.
+				}
+			}
+			@form.Field() {
+				@form.Label(form.LabelProps{For: "search"}) {
+					Search
+				}
+				@form.Control(form.ControlProps{HasIconsLeft: true}) {
+					@input.Input(input.InputProps{
+						ID:          "search",
+						Type:        input.TypeSearch,
+						Placeholder: "Search",
+						IsRounded:   true,
+					})
+					@form.Icon(form.IconProps{Position: form.IsLeft}) {
+						<i class="bx bx-search"></i>
+					}
+				}
+			}
+			@form.Field() {
+				@form.Control() {
+					@input.Input(input.InputProps{
+						Type:     input.TypeText,
+						Value:    "Invalid value",
+						Color:    input.IsDanger,
+						Disabled: true,
+					})
+				}
+				@form.Help(form.HelpProps{Color: form.IsDanger}) {
+					This input is disabled and shows a validation color.
+				}
+			}
+		}
+
+		@Demo(DemoProps{Title: "Textarea and select", Code: textareaSelectSnippet}) {
+			@form.Field() {
+				@form.Label(form.LabelProps{For: "message"}) {
+					Message
+				}
+				@form.Control() {
+					@textarea.Textarea(textarea.TextareaProps{
+						ID:          "message",
+						Name:        "message",
+						Placeholder: "Say hello",
+						Rows:        4,
+					})
+				}
+			}
+			@form.Field() {
+				@form.Label(form.LabelProps{For: "country"}) {
+					Country
+				}
+				@form.Control() {
+					@selectbox.Select() {
+						@selectbox.SelectElement(selectbox.SelectElementProps{ID: "country", Name: "country"}) {
+							@selectbox.Option(selectbox.OptionProps{Value: "go"}) {
+								Go
+							}
+							@selectbox.Option(selectbox.OptionProps{Value: "rust"}) {
+								Rust
+							}
+							@selectbox.Option(selectbox.OptionProps{Value: "zig"}) {
+								Zig
+							}
+						}
+					}
+				}
+			}
+		}
+
+		@Demo(DemoProps{Title: "File upload", Code: fileSnippet}) {
+			@file.File(file.FileProps{HasName: true, IsBoxed: true}) {
+				@file.FileLabel() {
+					@file.FileInput(file.FileInputProps{Name: "attachment"})
+					@file.FileCTA() {
+						@file.FileIcon() {
+							<i class="bx bx-upload"></i>
+						}
+						@file.FileText() {
+							Choose a file...
+						}
+					}
+					@file.FileName() {
+						No file selected
+					}
+				}
+			}
+		}
+
+		@Demo(DemoProps{Title: "Checkboxes and radios", Code: checkboxesRadiosSnippet}) {
+			@form.Field() {
+				@form.Control() {
+					@checkbox.Checkboxes() {
+						@checkbox.Checkbox(checkbox.CheckboxProps{Name: "terms"}) {
+							I agree to the terms
+						}
+						@checkbox.Checkbox(checkbox.CheckboxProps{Name: "newsletter", Checked: true}) {
+							Send me the newsletter
+						}
+					}
+				}
+			}
+			@form.Field() {
+				@form.Control() {
+					@radio.Radios() {
+						@radio.Radio(radio.RadioProps{Name: "plan", Value: "free", Checked: true}) {
+							Free
+						}
+						@radio.Radio(radio.RadioProps{Name: "plan", Value: "pro"}) {
+							Pro
+						}
+					}
+				}
+			}
+		}
+
+		@Demo(DemoProps{Title: "Horizontal field", Code: horizontalFieldSnippet}) {
+			@form.Field(form.FieldProps{IsHorizontal: true}) {
+				@form.FieldLabel() {
+					@form.Label(form.LabelProps{For: "name"}) {
+						Name
+					}
+				}
+				@form.FieldBody() {
+					@form.Control() {
+						@input.Input(input.InputProps{ID: "name", Placeholder: "Alex"})
+					}
+				}
+			}
+		}
+
+		@Demo(DemoProps{Title: "Fieldset", Code: fieldsetSnippet}) {
+			@form.Fieldset(form.FieldsetProps{}) {
+				@form.Legend() {
+					Preferences
+				}
+				@form.Field() {
+					@form.Control() {
+						@checkbox.Checkbox(checkbox.CheckboxProps{Name: "updates"}) {
+							Product updates
+						}
+					}
+				}
+			}
+		}
+
+		@Demo(DemoProps{Title: "Loading and skeleton states", Code: loadingSkeletonSnippet}) {
+			@form.Field() {
+				@form.Control(form.ControlProps{IsLoading: true}) {
+					@input.Input(input.InputProps{Placeholder: "Saving..."})
+				}
+			}
+			@form.Field() {
+				@form.Control() {
+					@input.Input(input.InputProps{IsSkeleton: true})
+				}
+			}
+		}
+	}
+}

@@ -1,4 +1,4 @@
-.PHONY: dev audit bench bulma-classes cover cover-html fmt lint pre-commit test tidy update-deps
+.PHONY: dev audit bench bulma-classes cover cover-html fmt lint pre-commit showcase showcase-export test tidy update-deps
 
 .DEFAULT: help
 help:
@@ -20,6 +20,10 @@ help:
 	@echo "	run lint checks"
 	@echo "make pre-commit"
 	@echo "	run pre-commit hooks"
+	@echo "make showcase"
+	@echo "	serve the documentation and examples site"
+	@echo "make showcase-export"
+	@echo "	write a static copy of the site to dist/"
 	@echo "make test"
 	@echo "	execute all tests"
 	@echo "make tidy"
@@ -32,11 +36,11 @@ TESTFLAGS := -shuffle=on
 COVERFLAGS := -covermode=atomic
 # Coverage excludes templ's generated *_templ.go files. Their statements are a
 # mechanical translation of the .templ sources, and most are unreachable
-# error-return branches. It also excludes the fixture generator command, which
-# is a development tool rather than library code. Report the filtered profile
-# so the number measures code that can actually be tested.
+# error-return branches. It also excludes the fixture generator command and the
+# example site, which are development tools rather than library code. Report
+# the filtered profile so the number measures code that can actually be tested.
 COVER_EXCLUDE := _templ.go
-COVER_EXCLUDE_TOOLS := internal/bulma/gen
+COVER_EXCLUDE_TOOLS := internal/bulma/gen\|examples
 GOLANGCI_LINT := go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0
 BULMA_VERSION ?= 1.0.4
 BULMA_CSS_URL ?= https://cdnjs.cloudflare.com/ajax/libs/bulma/$(BULMA_VERSION)/css/bulma.min.css
@@ -80,6 +84,12 @@ lint:
 
 pre-commit: check-pre-commit
 	pre-commit run --all-files
+
+showcase:
+	go run ./examples/showcase
+
+showcase-export:
+	go run ./examples/showcase -out dist
 
 test:
 	$(GOTESTSUM) $(TESTFLAGS)

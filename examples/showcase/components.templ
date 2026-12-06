@@ -1,0 +1,191 @@
+package main
+
+import (
+	"github.com/alexferl/templaui/components/breadcrumb"
+	"github.com/alexferl/templaui/components/card"
+	"github.com/alexferl/templaui/components/menu"
+	"github.com/alexferl/templaui/components/pagination"
+	"github.com/alexferl/templaui/components/panel"
+	"github.com/alexferl/templaui/components/tabs"
+	"github.com/alexferl/templaui/elements/anchor"
+	"github.com/alexferl/templaui/elements/delete"
+	"github.com/alexferl/templaui/elements/icon"
+	"github.com/alexferl/templaui/elements/title"
+)
+
+// ComponentsPage is the gallery for Bulma's composite components.
+templ ComponentsPage() {
+	@Page(PageProps{
+		Title:       "Components",
+		Description: "Breadcrumbs, cards, menus, pagination, panels and tabs.",
+		Active:      "/components",
+	}) {
+		@title.Title(title.TitleProps{Size: title.Is2}) {
+			Components
+		}
+
+		@Demo(DemoProps{Title: "Breadcrumb", Code: breadcrumbSnippet}) {
+			@breadcrumb.Breadcrumb() {
+				<ul>
+					<li>
+						<a href="#">TemplaUI</a>
+					</li>
+					<li>
+						<a href="#">Components</a>
+					</li>
+					<li class="is-active">
+						<a href="#" aria-current="page">Breadcrumb</a>
+					</li>
+				</ul>
+			}
+		}
+
+		@Demo(DemoProps{Title: "Card", Code: cardSnippet}) {
+			@card.Card() {
+				@card.CardHeader() {
+					@card.CardHeaderTitle() {
+						Card title
+					}
+					@card.CardHeaderIcon() {
+						@delete.Delete()
+					}
+				}
+				@card.CardContent() {
+					<div class="content">
+						Cards group related content with an optional header and footer.
+					</div>
+				}
+				@card.CardFooter() {
+					@card.CardFooterItem() {
+						@anchor.Anchor(anchor.AnchorProps{Href: "#"}) {
+							Save
+						}
+					}
+					@card.CardFooterItem() {
+						@anchor.Anchor(anchor.AnchorProps{Href: "#"}) {
+							Cancel
+						}
+					}
+				}
+			}
+		}
+
+		@Demo(DemoProps{Title: "Menu", Code: menuSnippet}) {
+			@menu.Menu(menu.MenuProps{AriaLabel: "Example menu"}) {
+				@menu.MenuLabel() {
+					General
+				}
+				@menu.MenuList() {
+					<li>
+						<a class="is-active" href="#" aria-current="page">Dashboard</a>
+					</li>
+					<li>
+						<a href="#">Settings</a>
+					</li>
+				}
+				@menu.MenuLabel() {
+					Administration
+				}
+				@menu.MenuList() {
+					<li>
+						<a href="#">Team</a>
+					</li>
+					<li>
+						<a href="#">Members</a>
+					</li>
+				}
+			}
+		}
+
+		@Demo(DemoProps{Title: "Pagination", Code: paginationSnippet}) {
+			@pagination.Pagination() {
+				@pagination.PaginationPrevious(pagination.PaginationPreviousProps{
+					Attributes: templ.Attributes{"href": "#"},
+				}) {
+					Previous
+				}
+				@pagination.PaginationNext(pagination.PaginationNextProps{
+					Attributes: templ.Attributes{"href": "#"},
+				}) {
+					Next
+				}
+				@pagination.PaginationList() {
+					@pagination.PaginationLink(pagination.PaginationLinkProps{
+						Attributes: templ.Attributes{"href": "#"},
+					}) {
+						1
+					}
+					@pagination.PaginationLink(pagination.PaginationLinkProps{
+						IsCurrent:  true,
+						Attributes: templ.Attributes{"href": "#"},
+					}) {
+						2
+					}
+					@pagination.PaginationEllipsis() {
+						…
+					}
+					@pagination.PaginationLink(pagination.PaginationLinkProps{
+						Attributes: templ.Attributes{"href": "#"},
+					}) {
+						4
+					}
+				}
+			}
+		}
+
+		@Demo(DemoProps{Title: "Panel", Code: panelSnippet}) {
+			@panel.Panel(panel.PanelProps{Color: panel.IsPrimary}) {
+				@panel.PanelHeading() {
+					Repositories
+				}
+				@panel.PanelTabs() {
+					<a class="is-active" href="#">All</a>
+					<a href="#">Public</a>
+					<a href="#">Private</a>
+				}
+				@panel.PanelBlock(panel.PanelBlockProps{IsActive: true}) {
+					@panel.PanelIcon() {
+						@icon.Icon(icon.IconProps{Size: icon.IsSmall}) {
+							<i class="bx bx-book"></i>
+						}
+					}
+					templaui
+				}
+				@panel.PanelBlock(panel.PanelBlockProps{IsAnchor: true, Attributes: templ.Attributes{"href": "#"}}) {
+					@panel.PanelIcon() {
+						@icon.Icon(icon.IconProps{Size: icon.IsSmall}) {
+							<i class="bx bx-star"></i>
+						}
+					}
+					Starred
+				}
+			}
+		}
+
+		@Demo(DemoProps{Title: "Tabs", Code: tabsSnippet}) {
+			@tabs.Tabs() {
+				<ul>
+					<li class="is-active">
+						<a href="#" aria-current="page">Pictures</a>
+					</li>
+					<li>
+						<a href="#">Music</a>
+					</li>
+					<li>
+						<a href="#">Videos</a>
+					</li>
+				</ul>
+			}
+			@tabs.Tabs(tabs.TabsProps{IsBoxed: true}) {
+				<ul>
+					<li class="is-active">
+						<a href="#" aria-current="page">Boxed</a>
+					</li>
+					<li>
+						<a href="#">Tabs</a>
+					</li>
+				</ul>
+			}
+		}
+	}
+}
