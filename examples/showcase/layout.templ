@@ -66,7 +66,7 @@ templ SiteNavbar(active string) {
 			@navbar.NavbarBrand() {
 				@navbar.NavbarItem() {
 					@anchor.Anchor(anchor.AnchorProps{
-						Href:      "/",
+						Href:      link("/"),
 						TextColor: anchor.HasTextWhite,
 						Class:     []string{"is-size-4", "has-text-weight-semibold"},
 					}) {
@@ -78,17 +78,17 @@ templ SiteNavbar(active string) {
 			@navbar.NavbarMenu() {
 				@navbar.NavbarStart() {
 					@navbar.NavbarItem(navbar.NavbarItemProps{IsActive: active == "/getting-started"}) {
-						@anchor.Anchor(anchor.AnchorProps{Href: "/getting-started", TextColor: anchor.HasTextWhite}) {
+						@anchor.Anchor(anchor.AnchorProps{Href: link("/getting-started"), TextColor: anchor.HasTextWhite}) {
 							Getting started
 						}
 					}
 					@navbar.NavbarItem(navbar.NavbarItemProps{IsActive: active == "/theming"}) {
-						@anchor.Anchor(anchor.AnchorProps{Href: "/theming", TextColor: anchor.HasTextWhite}) {
+						@anchor.Anchor(anchor.AnchorProps{Href: link("/theming"), TextColor: anchor.HasTextWhite}) {
 							Theming
 						}
 					}
 					@navbar.NavbarItem(navbar.NavbarItemProps{IsActive: active == "/interactivity"}) {
-						@anchor.Anchor(anchor.AnchorProps{Href: "/interactivity", TextColor: anchor.HasTextWhite}) {
+						@anchor.Anchor(anchor.AnchorProps{Href: link("/interactivity"), TextColor: anchor.HasTextWhite}) {
 							Interactivity
 						}
 					}
@@ -156,7 +156,7 @@ templ Sidebar(active string) {
 templ SidebarLink(href, label, active string) {
 	<li>
 		<a
-			href={ href }
+			href={ link(href) }
 			if href == active {
 				class="is-active"
 				aria-current="page"

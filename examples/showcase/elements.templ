@@ -183,7 +183,7 @@ templ ElementsPage() {
 
 		@Demo(DemoProps{Title: "Links", Code: linksSnippet}) {
 			<div class="is-flex is-flex-wrap-wrap is-gap-4">
-				@anchor.Anchor(anchor.AnchorProps{Href: "/elements", TextColor: anchor.HasTextPrimary}) {
+				@anchor.Anchor(anchor.AnchorProps{Href: link("/elements"), TextColor: anchor.HasTextPrimary}) {
 					Internal link
 				}
 				@anchor.ExternalLink("https://bulma.io", "Bulma")
