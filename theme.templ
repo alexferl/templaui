@@ -1,0 +1,27 @@
+package templaui
+
+import propsutil "github.com/alexferl/templaui/internal/props"
+
+// Theme renders a <style> element that overrides Bulma's CSS variables.
+//
+// Pass it as head content to Document so it is emitted after Bulma's
+// stylesheet:
+//
+//	@templaui.Document(templaui.DocumentProps{Title: "My App"}, templaui.Theme(templaui.ThemeProps{
+//		Primary:     templaui.Hex("#00d1b2"),
+//		Radius:      "0.5rem",
+//		FontFamily:  "Inter, sans-serif",
+//	})) {
+//		// ...
+//	}
+//
+// When the render context carries a nonce (templ.WithNonce), it is added
+// to the style element for CSP compatibility. To serve the theme as an
+// external stylesheet instead, use ThemeCSS.
+templ Theme(props ...ThemeProps) {
+	{{ p := propsutil.First(props...) }}
+	{{ tag := themeStyleTag(p, templ.GetNonce(ctx)) }}
+	if tag != "" {
+		@templ.Raw(tag)
+	}
+}
