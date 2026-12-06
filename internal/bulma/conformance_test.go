@@ -50,7 +50,7 @@ func TestEmittedClassesExistInBulma(t *testing.T) {
 
 	var missing []string
 	for class := range emitted {
-		if _, ok := defined[class]; !ok && !allowedMissing[class] {
+		if _, ok := defined[class]; !ok && !allowedMissing[class] && !isExternalIconClass(class) {
 			missing = append(missing, class)
 		}
 	}
@@ -62,6 +62,12 @@ func TestEmittedClassesExistInBulma(t *testing.T) {
 		t.Errorf("%d classes are not defined by Bulma 1.0.4:\n%s",
 			len(missing), strings.Join(missing, "\n"))
 	}
+}
+
+// isExternalIconClass reports whether class belongs to a third-party icon
+// font used by the examples rather than Bulma.
+func isExternalIconClass(class string) bool {
+	return class == "bx" || strings.HasPrefix(class, "bx-")
 }
 
 func parseFixture(t *testing.T) map[string]struct{} {

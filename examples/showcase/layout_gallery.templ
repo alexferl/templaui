@@ -1,0 +1,105 @@
+package main
+
+import (
+	"github.com/alexferl/templaui/elements/button"
+	"github.com/alexferl/templaui/elements/image"
+	"github.com/alexferl/templaui/elements/title"
+	"github.com/alexferl/templaui/layout/container"
+	"github.com/alexferl/templaui/layout/footer"
+	"github.com/alexferl/templaui/layout/hero"
+	"github.com/alexferl/templaui/layout/level"
+	"github.com/alexferl/templaui/layout/media"
+	"github.com/alexferl/templaui/layout/section"
+)
+
+// LayoutPage is the gallery for the layout packages.
+templ LayoutPage() {
+	@Page(PageProps{
+		Title:       "Layout",
+		Description: "Containers, sections, heroes, footers, levels and media objects.",
+		Active:      "/layout",
+	}) {
+		@title.Title(title.TitleProps{Size: title.Is2}) {
+			Layout
+		}
+
+		@Demo(DemoProps{Title: "Container"}) {
+			@container.Container(container.ContainerProps{Responsive: container.IsMaxDesktop}) {
+				<div class="box">
+					<p>Containers center content and cap its width. This one uses <code>IsMaxDesktop</code>.</p>
+				</div>
+			}
+		}
+
+		@Demo(DemoProps{Title: "Section"}) {
+			@section.Section(section.SectionProps{Size: section.IsMedium}) {
+				<div class="box">
+					<p>Sections provide responsive vertical padding. This one is medium sized.</p>
+				</div>
+			}
+		}
+
+		@Demo(DemoProps{Title: "Hero"}) {
+			@hero.Hero(hero.HeroProps{Color: hero.IsInfo, Size: hero.IsSmall}) {
+				@hero.HeroBody() {
+					@container.Container() {
+						@title.Title(title.TitleProps{Size: title.Is3}) {
+							Hero title
+						}
+						@title.Subtitle(title.SubtitleProps{Size: title.Is5}) {
+							A hero groups a headline with call-to-action content.
+						}
+						@button.Button(button.ButtonProps{Color: button.IsPrimary, IsInverted: true}) {
+							Learn more
+						}
+					}
+				}
+			}
+		}
+
+		@Demo(DemoProps{Title: "Footer"}) {
+			@footer.Footer() {
+				<p class="has-text-centered">A footer with centered content.</p>
+			}
+		}
+
+		@Demo(DemoProps{Title: "Level"}) {
+			@level.Level() {
+				@level.LevelLeft() {
+					@level.LevelItem() {
+						<p class="is-size-7 has-text-weight-semibold">Downloads</p>
+						<p class="title is-4">1,024</p>
+					}
+					@level.LevelItem() {
+						<p class="is-size-7 has-text-weight-semibold">Stars</p>
+						<p class="title is-4">512</p>
+					}
+				}
+				@level.LevelRight() {
+					@level.LevelItem() {
+						@button.Button(button.ButtonProps{Color: button.IsPrimary}) {
+							View repository
+						}
+					}
+				}
+			}
+		}
+
+		@Demo(DemoProps{Title: "Media object"}) {
+			@media.Media() {
+				@media.MediaLeft() {
+					@image.Image(image.ImageProps{Size: image.Is64x64}) {
+						<img src="https://bulma.io/assets/images/placeholders/128x128.png" alt="Placeholder avatar"/>
+					}
+				}
+				@media.MediaContent() {
+					<p class="title is-5">TemplaUI</p>
+					<p>
+						The media object pairs an image with content. It nests to create
+						comment threads and activity feeds.
+					</p>
+				}
+			}
+		}
+	}
+}

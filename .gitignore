@@ -26,3 +26,6 @@ go.work
 # Coverage profiles (raw includes generated templ code)
 coverage.raw.out
 coverage.raw.txt
+
+# Static export of the documentation site
+/dist/

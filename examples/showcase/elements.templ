@@ -1,0 +1,249 @@
+package main
+
+import (
+	"github.com/alexferl/templaui/components/list"
+	"github.com/alexferl/templaui/components/message"
+	"github.com/alexferl/templaui/elements/anchor"
+	"github.com/alexferl/templaui/elements/block"
+	"github.com/alexferl/templaui/elements/box"
+	"github.com/alexferl/templaui/elements/button"
+	"github.com/alexferl/templaui/elements/content"
+	"github.com/alexferl/templaui/elements/delete"
+	"github.com/alexferl/templaui/elements/div"
+	"github.com/alexferl/templaui/elements/icon"
+	"github.com/alexferl/templaui/elements/image"
+	"github.com/alexferl/templaui/elements/loader"
+	"github.com/alexferl/templaui/elements/notification"
+	"github.com/alexferl/templaui/elements/paragraph"
+	"github.com/alexferl/templaui/elements/progress"
+	"github.com/alexferl/templaui/elements/skeleton"
+	"github.com/alexferl/templaui/elements/table"
+	"github.com/alexferl/templaui/elements/tag"
+	"github.com/alexferl/templaui/elements/title"
+	"github.com/alexferl/templaui/helpers"
+)
+
+// ElementsPage is the gallery for the elements package family.
+templ ElementsPage() {
+	@Page(PageProps{
+		Title:       "Elements",
+		Description: "Buttons, tags, notifications, progress, icons and other Bulma elements.",
+		Active:      "/elements",
+	}) {
+		@title.Title(title.TitleProps{Size: title.Is2}) {
+			Elements
+		}
+
+		@Demo(DemoProps{Title: "Buttons"}) {
+			@button.Buttons() {
+				@button.Button(button.ButtonProps{Color: button.IsPrimary}) {
+					Primary
+				}
+				@button.Button(button.ButtonProps{Color: button.IsInfo, IsOutlined: true}) {
+					Outlined
+				}
+				@button.Button(button.ButtonProps{Color: button.IsSuccess, IsRounded: true}) {
+					Rounded
+				}
+				@button.Button(button.ButtonProps{IsLoading: true}) {
+					Loading
+				}
+			}
+			@button.Buttons(button.ButtonsProps{HasAddons: true}) {
+				@button.Button(button.ButtonProps{Color: button.IsLink}) {
+					Edit
+				}
+				@button.Button(button.ButtonProps{Color: button.IsLink}) {
+					View
+				}
+				@button.Button(button.ButtonProps{Color: button.IsDanger}) {
+					Delete
+				}
+			}
+		}
+
+		@Demo(DemoProps{Title: "Tags"}) {
+			@tag.Tags() {
+				@tag.Tag(tag.TagProps{Color: tag.IsPrimary}) {
+					Go
+				}
+				@tag.Tag(tag.TagProps{Color: tag.IsInfo, IsLightVariant: true}) {
+					templ
+				}
+				@tag.Tag(tag.TagProps{Color: tag.IsSuccess, HasDelete: true}) {
+					Bulma
+				}
+				@tag.Tag(tag.TagProps{Color: tag.IsLink, IsRounded: true}) {
+					Rounded
+				}
+			}
+		}
+
+		@Demo(DemoProps{Title: "Notification"}) {
+			@notification.Notification(notification.NotificationProps{
+				Color: notification.IsInfo,
+				Role:  "note",
+			}) {
+				<p>A notification with an info color. Add HasDelete for a close button.</p>
+			}
+			@notification.Notification(notification.NotificationProps{
+				Color:      notification.IsWarning,
+				IsSkeleton: true,
+			}) {
+				<p>This content is still loading.</p>
+			}
+		}
+
+		@Demo(DemoProps{Title: "Message"}) {
+			@message.Message(message.MessageProps{Color: message.IsWarning}) {
+				@message.MessageHeader() {
+					<p>Heads up</p>
+				}
+				@message.MessageBody() {
+					<p>Messages pair a colored header with a body section.</p>
+				}
+			}
+		}
+
+		@Demo(DemoProps{Title: "Progress"}) {
+			@progress.Progress(progress.ProgressProps{
+				Value:     new(65),
+				AriaLabel: "Example progress",
+				Color:     progress.IsPrimary,
+			})
+			@progress.Progress(progress.ProgressProps{
+				AriaLabel: "Indeterminate example",
+				Color:     progress.IsInfo,
+			})
+		}
+
+		@Demo(DemoProps{Title: "Skeleton"}) {
+			@skeleton.Block()
+			@skeleton.Lines(skeleton.LinesProps{Count: 3})
+		}
+
+		@Demo(DemoProps{Title: "Icons"}) {
+			@icon.Icon(icon.IconProps{Color: helpers.IsPrimary, Size: icon.IsMedium}) {
+				<i class="bx bx-home"></i>
+			}
+			@icon.IconText() {
+				@icon.Icon() {
+					<i class="bx bx-check"></i>
+				}
+				<span>Icon with text</span>
+			}
+		}
+
+		@Demo(DemoProps{Title: "Loader and delete"}) {
+			@loader.Loader()
+			@delete.Delete()
+			@delete.Delete(delete.DeleteProps{Size: delete.IsLarge, AriaLabel: "Remove item"})
+		}
+
+		@Demo(DemoProps{Title: "Image"}) {
+			@image.Image(image.ImageProps{Size: image.Is128x128, IsRounded: true}) {
+				<img src="https://bulma.io/assets/images/placeholders/128x128.png" alt="Placeholder avatar"/>
+			}
+			@image.Image(image.ImageProps{Ratio: image.Is16by9, HasRatio: true}) {
+				<img src="https://bulma.io/assets/images/placeholders/640x360.png" alt="Placeholder banner"/>
+			}
+		}
+
+		@Demo(DemoProps{Title: "Titles and text"}) {
+			@title.Title(title.TitleProps{Size: title.Is3}) {
+				Title 3
+			}
+			@title.Subtitle(title.SubtitleProps{Size: title.Is5}) {
+				Subtitle 5
+			}
+			@content.Content() {
+				<p>Content styles nested HTML with Bulma's typography rules.</p>
+				<ul>
+					<li>Lists</li>
+					<li>Paragraphs</li>
+				</ul>
+			}
+			@paragraph.Paragraph(paragraph.ParagraphProps{Size: paragraph.IsSize4, TextColor: paragraph.HasTextPrimary}) {
+				A large, colored paragraph.
+			}
+			@block.Block() {
+				<p>The <code>block</code> element adds spacing between sibling blocks.</p>
+			}
+			@box.Box() {
+				<p>The <code>box</code> element adds a border and padding.</p>
+			}
+			@div.Div() {
+				<p>A plain div wrapper.</p>
+			}
+		}
+
+		@Demo(DemoProps{Title: "Links"}) {
+			@anchor.Anchor(anchor.AnchorProps{Href: "/elements", TextColor: anchor.HasTextPrimary}) {
+				Internal link
+			}
+			@anchor.ExternalLink("https://bulma.io", "Bulma")
+			@anchor.EmailLink("me@example.com", "Hello", "Sent from the gallery", "Email us")
+		}
+
+		@Demo(DemoProps{Title: "Table", Code: `@table.Table(table.TableProps{Caption: "People"}) {
+	@table.Head() {
+		@table.Row() {
+			@table.Header(table.HeaderProps{Scope: "col"}) { Name }
+		}
+	}
+	// ...
+}`}) {
+			@table.Table(table.TableProps{Caption: "People", IsStriped: true, IsHoverable: true}) {
+				@table.Head() {
+					@table.Row() {
+						@table.Header(table.HeaderProps{Scope: "col"}) {
+							Name
+						}
+						@table.Header(table.HeaderProps{Scope: "col"}) {
+							Role
+						}
+					}
+				}
+				@table.Body() {
+					for _, p := range people {
+						@table.Row() {
+							@table.Cell() {
+								{ p.Name }
+							}
+							@table.Cell() {
+								{ p.Role }
+							}
+						}
+					}
+				}
+			}
+		}
+
+		@Demo(DemoProps{Title: "DataTable", Code: dataSnippet}) {
+			@table.Container() {
+				@table.DataTable(table.DataTableProps[string]{
+					Caption:     "People",
+					Rows:        []string{"Alex", "Sam", "Riley"},
+					Columns:     []table.Column[string]{{Header: "Name"}},
+					IsStriped:   true,
+					IsHoverable: true,
+				})
+			}
+		}
+
+		@Demo(DemoProps{Title: "List"}) {
+			@list.List(list.ListProps[string]{
+				Items: []string{"One", "Two", "Three"},
+			})
+			@list.List(list.ListProps[int]{
+				Items:     []int{1, 2, 3},
+				IsOrdered: true,
+			})
+			<ul>
+				@list.ListItem() {
+					Hand-written items use <strong>ListItem</strong>.
+				}
+			</ul>
+		}
+	}
+}

@@ -1,0 +1,337 @@
+package main
+
+import (
+	"github.com/alexferl/templaui"
+	"github.com/alexferl/templaui/components/dropdown"
+	"github.com/alexferl/templaui/components/modal"
+	"github.com/alexferl/templaui/elements/button"
+	"github.com/alexferl/templaui/elements/title"
+	"github.com/alexferl/templaui/form/file"
+	"github.com/alexferl/templaui/interactive"
+)
+
+// GettingStartedPage documents installation and the props pattern.
+templ GettingStartedPage() {
+	@Page(PageProps{
+		Title:       "Getting started",
+		Description: "Install TemplaUI and render your first document.",
+		Active:      "/getting-started",
+	}) {
+		@title.Title(title.TitleProps{Size: title.Is2}) {
+			Getting started
+		}
+		<div class="content">
+			<p>
+				TemplaUI requires Go 1.27+ and templ v0.3.1118. It is a normal Go
+				module: install it next to templ with <code>go get</code>.
+			</p>
+		</div>
+		@Snippet("go get github.com/a-h/templ@v0.3.1118\ngo get github.com/alexferl/templaui@v0.5.0")
+
+		@Demo(DemoProps{Title: "A complete document", Code: documentSnippet}) {
+			<p>
+				<code>Document</code> renders the HTML skeleton, meta tags and Bulma's
+				stylesheet. Pass extra head content as additional component arguments.
+			</p>
+			@button.Button(button.ButtonProps{
+				Kind:  button.KindAnchor,
+				Color: button.IsLink,
+				Attributes: templ.Attributes{
+					"href": "https://pkg.go.dev/github.com/alexferl/templaui",
+				},
+			}) {
+				Document API
+			}
+		}
+
+		@Demo(DemoProps{Title: "Local CSS"}) {
+			<p>
+				By default Bulma is loaded from a CDN. Use <code>UseLocalCSS</code> and
+				<code>LocalCSSPath</code> to serve it from your own assets.
+			</p>
+			@Snippet(`@templaui.Document(templaui.DocumentProps{
+	Title:        "My App",
+	UseLocalCSS:  true,
+	LocalCSSPath: "/static/css/bulma.min.css",
+}) {
+	// ...
+}`)
+		}
+
+		@Demo(DemoProps{Title: "Optional props"}) {
+			<div class="content">
+				<p>
+					Every component takes optional props variadically:
+					<code>Button(props ...ButtonProps)</code>. Calling it with no props
+					uses a usable zero value, so both forms work:
+				</p>
+			</div>
+			@Snippet(`@button.Button() { Default }
+
+@button.Button(button.ButtonProps{
+	Color: button.IsPrimary,
+	Size:  button.IsLarge,
+}) {
+	Configured
+}`)
+		}
+
+		@Demo(DemoProps{Title: "Typed kinds"}) {
+			<div class="content">
+				<p>
+					One component can render more than one element. <code>button.Kind</code>
+					selects it explicitly; <code>IsAnchor</code> and <code>IsInput</code>
+					remain as deprecated aliases.
+				</p>
+			</div>
+			@button.Buttons() {
+				@button.Button(button.ButtonProps{Kind: button.KindButton}) { Button }
+				@button.Button(button.ButtonProps{
+					Kind:       button.KindAnchor,
+					Attributes: templ.Attributes{"href": "#"},
+				}) {
+					Anchor
+				}
+				@button.Button(button.ButtonProps{Kind: button.KindInput, Type: "submit"}) {
+				}
+			}
+			@Snippet(buttonKindSnippet)
+		}
+	}
+}
+
+// ThemingPage documents the Theme component and the CSS-variable API.
+templ ThemingPage() {
+	@Page(PageProps{
+		Title:       "Theming",
+		Description: "Override Bulma's CSS variables from Go.",
+		Active:      "/theming",
+	}) {
+		@title.Title(title.TitleProps{Size: title.Is2}) {
+			Theming
+		}
+		<div class="content">
+			<p>
+				Bulma 1.0 is themed through CSS custom properties. TemplaUI wraps the
+				common ones in a typed API: colors are built from HSL values, and
+				<code>Theme</code> renders a <code>&lt;style&gt;</code> element with the
+				variables you set. <code>ThemeCSS</code> returns the same rule when you
+				want to serve it as an external stylesheet.
+			</p>
+		</div>
+
+		@Demo(DemoProps{Title: "Brand colors", Code: themeSnippet}) {
+			<div class="content">
+				<p>
+					<code>Primary</code>, <code>Link</code>, <code>Info</code>,
+					<code>Success</code>, <code>Warning</code>, <code>Danger</code>,
+					<code>Dark</code>, <code>Light</code> and <code>Text</code> map to
+					Bulma's nine semantic colors. Radii and the three font families have
+					typed fields too; <code>Variables</code> accepts anything else.
+				</p>
+			</div>
+		}
+
+		@Demo(DemoProps{Title: "Scoped themes"}) {
+			<div class="content">
+				<p>
+					<code>Selector</code> scopes a rule, and <code>MediaQuery</code>
+					wraps it in an at-rule. This button lives in a subtree whose primary
+					color is redefined:
+				</p>
+			</div>
+			@templaui.Theme(templaui.ThemeProps{
+				Selector: "#theme-demo",
+				Primary:  templaui.Hex("#ff3860"),
+			})
+			<div id="theme-demo">
+				@button.Button(button.ButtonProps{Color: button.IsPrimary}) {
+					Scoped primary color
+				}
+			</div>
+			@Snippet(scopedThemeSnippet)
+		}
+
+		@Demo(DemoProps{Title: "CSP and external stylesheets"}) {
+			<div class="content">
+				<p>
+					A nonce set with <code>templ.WithNonce</code> is added to the style
+					element. When inline styles are not allowed at all, write
+					<code>templaui.ThemeCSS(props)</code> to a file and serve that instead.
+					Dark-mode overrides use <code>Selector: "[data-theme=dark]"</code>.
+				</p>
+			</div>
+		}
+	}
+}
+
+// InteractivityPage demonstrates the opt-in JavaScript behaviors.
+templ InteractivityPage() {
+	@Page(PageProps{
+		Title:       "Interactivity",
+		Description: "Opt-in scripts for Bulma's JavaScript-driven components.",
+		Active:      "/interactivity",
+	}) {
+		@title.Title(title.TitleProps{Size: title.Is2}) {
+			Interactivity
+		}
+		<div class="content">
+			<p>
+				Bulma is CSS-only. Components render working markup by default, and add
+				a small script only when you set an <code>Interactive</code> option.
+				TemplaUI's scripts are templ <code>ComponentScript</code> values, so
+				templ deduplicates them per page and applies your CSP nonce.
+			</p>
+		</div>
+
+		@Demo(DemoProps{Title: "Dropdown", Code: dropdownSnippet}) {
+			@dropdown.Dropdown(dropdown.DropdownProps{ID: "docs-dropdown"}) {
+				@dropdown.DropdownTrigger(dropdown.DropdownTriggerProps{
+					Interactive: true,
+					TargetID:    "docs-dropdown",
+				}) {
+					@dropdown.DropdownButton(dropdown.DropdownButtonProps{TargetID: "docs-dropdown"}) {
+						Actions
+					}
+				}
+				@dropdown.DropdownMenu() {
+					@dropdown.DropdownContent() {
+						@dropdown.DropdownItem(dropdown.DropdownItemProps{
+							Attributes: templ.Attributes{"href": "#"},
+						}) {
+							Edit
+						}
+						@dropdown.DropdownItem(dropdown.DropdownItemProps{
+							Attributes: templ.Attributes{"href": "#"},
+						}) {
+							Delete
+						}
+						@dropdown.DropdownDivider()
+						@dropdown.DropdownItem(dropdown.DropdownItemProps{
+							Attributes: templ.Attributes{"href": "#"},
+						}) {
+							Report
+						}
+					}
+				}
+			}
+		}
+
+		@Demo(DemoProps{Title: "Modal", Code: modalSnippet}) {
+			<button class="button is-primary" onclick={ interactive.AddScript("docs-modal") }>
+				Open modal
+			</button>
+			@modal.Modal(modal.ModalProps{
+				ID:             "docs-modal",
+				Interactive:    true,
+				AriaLabelledBy: "docs-modal-title",
+			}) {
+				@modal.ModalBackground()
+				@modal.ModalContent() {
+					<p id="docs-modal-title" class="title is-4">A TemplaUI modal</p>
+					<div class="content">
+						<p>
+							Escape and a click on the background close this dialog. Focus
+							moves inside, Tab stays within it, and closing restores focus to
+							the trigger.
+						</p>
+					</div>
+					<button class="button is-primary" onclick={ interactive.RemoveScript("docs-modal") }>
+						Close from inside
+					</button>
+				}
+				@modal.ModalClose(modal.ModalCloseProps{Interactive: true, TargetID: "docs-modal"})
+			}
+		}
+
+		@Demo(DemoProps{Title: "File upload", Code: `@file.File(file.FileProps{
+	ID:          "upload",
+	HasName:     true,
+	Interactive: true,
+	TargetID:    "upload-name",
+}) {
+	// FileLabel, FileInput, FileCTA, FileIcon, FileText, FileName
+}`}) {
+			@file.File(file.FileProps{
+				ID:          "docs-file",
+				HasName:     true,
+				Interactive: true,
+				TargetID:    "docs-file-name",
+			}) {
+				@file.FileLabel() {
+					@file.FileInput(file.FileInputProps{ID: "docs-file-input", Name: "attachment"})
+					@file.FileCTA() {
+						@file.FileIcon() {
+							<i class="bx bx-upload"></i>
+						}
+						@file.FileText() {
+							Choose a file...
+						}
+					}
+					@file.FileName(file.FileNameProps{ID: "docs-file-name"}) {
+						No file selected
+					}
+				}
+			}
+		}
+
+		@Demo(DemoProps{Title: "Navbar", Code: interactiveNavbarSnippet}) {
+			<div class="content">
+				<p>
+					The navbar at the top of this page uses
+					<code>NavbarBurger(Interactive: true)</code>. On mobile it opens the
+					menu and keeps <code>aria-expanded</code> in sync. The menu closes when
+					a link is clicked, when clicking outside, or on Escape.
+				</p>
+			</div>
+		}
+
+		@Demo(DemoProps{Title: "Custom controls"}) {
+			<div class="content">
+				<p>
+					The scripts are exported too, so they can drive your own markup or
+					HTMX-style changes:
+				</p>
+			</div>
+			@Snippet(`<button class="button" onclick={ interactive.AddScript("my-modal") }>
+	Open
+</button>
+<button class="button" onclick={ interactive.RemoveScript("my-modal") }>
+	Close
+</button>`)
+		}
+	}
+}
+
+// AccessibilityPage summarizes the built-in semantics.
+templ AccessibilityPage() {
+	@Page(PageProps{
+		Title:       "Accessibility",
+		Description: "ARIA and focus behavior built into the components.",
+		Active:      "/accessibility",
+	}) {
+		@title.Title(title.TitleProps{Size: title.Is2}) {
+			Accessibility
+		}
+		<div class="content">
+			<p>
+				Components render the semantics their markup can carry. Explicit
+				attributes passed through <code>Attributes</code> always win and are
+				never emitted twice.
+			</p>
+			<ul>
+				<li>Breadcrumb and pagination label their navigation landmarks; navbar, menu and modal accept <code>AriaLabel</code>.</li>
+				<li><code>dropdown.DropdownButton</code> renders <code>aria-haspopup</code>, <code>aria-expanded</code> and <code>aria-controls</code>, and the dropdown script keeps the state current.</li>
+				<li><code>modal.Modal</code> renders <code>role="dialog"</code> and <code>aria-modal="true"</code>. Set <code>AriaLabel</code> or <code>AriaLabelledBy</code> to name it.</li>
+				<li><code>delete.Delete</code> and <code>modal.ModalClose</code> default to "Delete" and "Close" labels.</li>
+				<li>Icons and skeleton placeholders are hidden from screen readers unless you give an icon a label.</li>
+				<li>Loading buttons set <code>aria-busy</code>; file name outputs are live regions.</li>
+			</ul>
+			<p>
+				With <code>Interactive</code>, a modal moves focus into the dialog, traps
+				Tab, closes on Escape and restores focus to the element that opened it.
+			</p>
+		</div>
+		@Snippet(accessibilitySnippet)
+	}
+}

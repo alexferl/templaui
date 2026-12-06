@@ -1,0 +1,179 @@
+package main
+
+import (
+	"github.com/alexferl/templaui"
+	"github.com/alexferl/templaui/columns"
+	"github.com/alexferl/templaui/components/menu"
+	"github.com/alexferl/templaui/components/navbar"
+	"github.com/alexferl/templaui/elements/anchor"
+	"github.com/alexferl/templaui/layout/container"
+	"github.com/alexferl/templaui/layout/footer"
+	"github.com/alexferl/templaui/layout/section"
+)
+
+// PageProps defines the common shell for every documentation page.
+type PageProps struct {
+	Title       string
+	Description string
+	// Active is the nav path to highlight.
+	Active string
+}
+
+// Page renders the document shell shared by the guides and the gallery.
+templ Page(props PageProps) {
+	@templaui.Document(templaui.DocumentProps{
+		Title:       props.Title + " | TemplaUI",
+		Description: props.Description,
+		NoFavicon:   true,
+	}, templaui.Theme(templaui.ThemeProps{
+		Primary:    templaui.Hex("#00d1b2"),
+		Radius:     "0.5rem",
+		FontFamily: "Inter, system-ui, -apple-system, sans-serif",
+	}), DocsHead()) {
+		@SiteNavbar(props.Active)
+		@section.Section(section.SectionProps{Size: section.IsMedium}) {
+			@container.Container(container.ContainerProps{Responsive: container.IsMaxDesktop}) {
+				@columns.Columns(columns.ColumnsProps{Gap: columns.Gap6, IsMultiline: true}) {
+					@columns.Column(columns.ColumnProps{Size: columns.Size3}) {
+						@Sidebar(props.Active)
+					}
+					@columns.Column(columns.ColumnProps{Size: columns.Size9}) {
+						{ children... }
+					}
+				}
+			}
+		}
+		@footer.Footer() {
+			<p class="has-text-centered">
+				TemplaUI is <a href="https://github.com/alexferl/templaui">open source</a>
+				under the MIT license.
+			</p>
+		}
+	}
+}
+
+// DocsHead loads the icon font used by the examples.
+templ DocsHead() {
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/boxicons/2.1.4/css/boxicons.min.css"/>
+}
+
+// SiteNavbar is the top navigation bar used across the site.
+templ SiteNavbar(active string) {
+	@navbar.Navbar(navbar.NavbarProps{Color: navbar.IsPrimary, AriaLabel: "Main navigation"}) {
+		@container.Container(container.ContainerProps{Responsive: container.IsMaxDesktop}) {
+			@navbar.NavbarBrand() {
+				@navbar.NavbarItem() {
+					@anchor.Anchor(anchor.AnchorProps{
+						Href:      "/",
+						TextColor: anchor.HasTextWhite,
+						Class:     []string{"is-size-4", "has-text-weight-semibold"},
+					}) {
+						TemplaUI
+					}
+				}
+				@navbar.NavbarBurger(navbar.NavbarBurgerProps{Interactive: true})
+			}
+			@navbar.NavbarMenu() {
+				@navbar.NavbarStart() {
+					@navbar.NavbarItem(navbar.NavbarItemProps{IsActive: active == "/getting-started"}) {
+						@anchor.Anchor(anchor.AnchorProps{Href: "/getting-started", TextColor: anchor.HasTextWhite}) {
+							Getting started
+						}
+					}
+					@navbar.NavbarItem(navbar.NavbarItemProps{IsActive: active == "/theming"}) {
+						@anchor.Anchor(anchor.AnchorProps{Href: "/theming", TextColor: anchor.HasTextWhite}) {
+							Theming
+						}
+					}
+					@navbar.NavbarItem(navbar.NavbarItemProps{IsActive: active == "/interactivity"}) {
+						@anchor.Anchor(anchor.AnchorProps{Href: "/interactivity", TextColor: anchor.HasTextWhite}) {
+							Interactivity
+						}
+					}
+				}
+				@navbar.NavbarEnd() {
+					@navbar.NavbarItem() {
+						@anchor.Anchor(anchor.AnchorProps{
+							Href:      "https://pkg.go.dev/github.com/alexferl/templaui",
+							Target:    anchor.TargetBlank,
+							Rel:       []anchor.Rel{anchor.RelNoopener, anchor.RelNoreferrer},
+							TextColor: anchor.HasTextWhite,
+						}) {
+							API reference
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+// Sidebar renders the documentation navigation.
+templ Sidebar(active string) {
+	@menu.Menu(menu.MenuProps{AriaLabel: "Documentation"}) {
+		@menu.MenuLabel() {
+			Guides
+		}
+		@menu.MenuList() {
+			@SidebarLink("/", "Introduction", active)
+			@SidebarLink("/getting-started", "Getting started", active)
+			@SidebarLink("/theming", "Theming", active)
+			@SidebarLink("/interactivity", "Interactivity", active)
+			@SidebarLink("/accessibility", "Accessibility", active)
+		}
+		@menu.MenuLabel() {
+			Gallery
+		}
+		@menu.MenuList() {
+			@SidebarLink("/elements", "Elements", active)
+			@SidebarLink("/components", "Components", active)
+			@SidebarLink("/form", "Form", active)
+			@SidebarLink("/layout", "Layout", active)
+			@SidebarLink("/grid", "Columns & grid", active)
+			@SidebarLink("/helpers", "Helpers", active)
+		}
+	}
+}
+
+templ SidebarLink(href, label, active string) {
+	<li>
+		<a
+			href={ href }
+			if href == active {
+				class="is-active"
+				aria-current="page"
+			}
+		>
+			{ label }
+		</a>
+	</li>
+}
+
+// DemoProps defines one live example in the gallery.
+type DemoProps struct {
+	Title       string
+	Description string
+	// Code is an optional usage snippet shown below the example.
+	Code string
+}
+
+// Demo renders a live example with an optional code snippet.
+templ Demo(props DemoProps) {
+	<div class="box mb-5">
+		<h2 class="title is-5">{ props.Title }</h2>
+		if props.Description != "" {
+			<p class="mb-4">{ props.Description }</p>
+		}
+		<div class="content">
+			{ children... }
+		</div>
+		if props.Code != "" {
+			@Snippet(props.Code)
+		}
+	</div>
+}
+
+// Snippet renders a copyable code sample.
+templ Snippet(code string) {
+	<pre class="box is-size-7 mt-4" style="overflow-x: auto"><code>{ code }</code></pre>
+}
