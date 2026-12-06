@@ -102,10 +102,12 @@ TemplaUI implements the full Bulma 1.0.4 feature set:
 | Layout | `container`, `footer`, `hero`, `level`, `media`, `section` |
 | Helpers | `color`, `spacing`, `typography`, `visibility`, `flexbox`, `other`, `aspect-ratio`, `border`, `float`, `gap`, `overflow`, `position`, `palette`, `navbar`, `theme` |
 
-A conformance test checks every class the library can emit against the
-class list parsed from Bulma 1.0.4's CSS, so a typo or a class that no
-longer exists in Bulma fails CI. Run `make bulma-classes` to regenerate the
-class fixture when updating Bulma.
+Two conformance tests bracket the class surface. One checks that every class
+the library can emit exists in Bulma 1.0.4's CSS, so a typo or a stale class
+fails CI. The other checks the reverse: every class Bulma defines is either
+emitted or listed in `knownUnemitted`, so a missing feature cannot hide
+behind a passing build. Run `make bulma-classes` to regenerate the class
+fixture when updating Bulma.
 
 ### Shared style types
 

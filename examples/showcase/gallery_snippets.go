@@ -423,6 +423,10 @@ const gridCellsSnippet = `@grid.Grid(grid.GridProps{ColMin: grid.ColMin8}) {
 	@grid.Cell(grid.CellProps{ColStart: 1, ColEnd: 3}) {
 		<div class="box">Explicit start and end</div>
 	}
+	// tablet-only / desktop-only / widescreen-only variants exist too.
+	@grid.Cell(grid.CellProps{ColSpanTabletOnly: 2, ColSpanDesktop: 1}) {
+		<div class="box">Two columns on tablet only</div>
+	}
 }`
 
 const textColorsSnippet = `@div.Div(div.DivProps{Class: []string{string(helpers.HasTextPrimary)}}) {

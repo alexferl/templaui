@@ -86,6 +86,9 @@ templ GridPage() {
 				@grid.Cell(grid.CellProps{ColStart: 1, ColEnd: 3}) {
 					<div class="box">Explicit start and end</div>
 				}
+				@grid.Cell(grid.CellProps{ColSpanTabletOnly: 2, ColSpanDesktop: 1}) {
+					<div class="box">Two columns on tablet only</div>
+				}
 			}
 		}
 	}

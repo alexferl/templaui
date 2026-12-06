@@ -1,6 +1,7 @@
 package main
 
 import (
+	"github.com/alexferl/templaui/elements/button"
 	"github.com/alexferl/templaui/elements/title"
 	form "github.com/alexferl/templaui/form"
 	"github.com/alexferl/templaui/form/checkbox"
@@ -162,6 +163,19 @@ templ FormPage() {
 				@form.FieldBody() {
 					@form.Control() {
 						@input.Input(input.InputProps{ID: "name", Placeholder: "Alex"})
+					}
+				}
+			}
+		}
+
+		@Demo(DemoProps{Title: "Full-width addons"}) {
+			@form.Field(form.FieldProps{HasAddonsFullwidth: true}) {
+				@form.Control() {
+					@input.Input(input.InputProps{Placeholder: "Stretch across the row"})
+				}
+				@form.Control() {
+					@button.Button(button.ButtonProps{Color: button.IsLink}) {
+						Go
 					}
 				}
 			}

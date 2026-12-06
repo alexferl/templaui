@@ -14,4 +14,9 @@ const (
 	HasNavbarFixedBottom        NavbarFixed = "has-navbar-fixed-bottom"         // Offset content for a bottom-fixed navbar
 	HasNavbarFixedBottomDesktop NavbarFixed = "has-navbar-fixed-bottom-desktop" // Offset content from desktop up
 	HasNavbarFixedBottomTouch   NavbarFixed = "has-navbar-fixed-bottom-touch"   // Offset content on touch devices
+
+	// Spaced variants also account for the navbar's extra vertical padding,
+	// for navbars built with NavbarProps.IsSpaced.
+	HasSpacedNavbarFixedTop    NavbarFixed = "has-spaced-navbar-fixed-top"    // Offset content for a spaced, top-fixed navbar
+	HasSpacedNavbarFixedBottom NavbarFixed = "has-spaced-navbar-fixed-bottom" // Offset content for a spaced, bottom-fixed navbar
 )

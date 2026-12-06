@@ -22,6 +22,22 @@ const (
 	IsRight    Alignment = style.IsRight    // Right align tabs
 )
 
+// ListAlignment represents alignment applied to the inner ul rather than
+// the whole tabs container.
+//
+// Bulma styles .tabs ul.is-left, .is-center and .is-right so a single list
+// can break away from the container alignment, which suits stacked tab
+// groups:
+//
+//	@tabs.TabsItems(tabs.ItemsProps{ListAlignment: tabs.IsCenter, Items: items})
+type ListAlignment string
+
+const (
+	IsListLeft   ListAlignment = "is-left"   // Left align this list
+	IsListCenter ListAlignment = "is-center" // Center align this list
+	IsListRight  ListAlignment = "is-right"  // Right align this list
+)
+
 // TabsProps defines configuration for tab navigation containers.
 //
 // Use this type to configure Bulma .tabs elements which create
@@ -124,6 +140,9 @@ type ItemsProps struct {
 	// Text size for all tab elements
 	Size Size
 
+	// Align the inner list itself, overriding the container's Alignment
+	ListAlignment ListAlignment
+
 	// Apply active state styling to the whole container
 	IsActive bool
 
@@ -163,7 +182,11 @@ templ TabsItems(props ...ItemsProps) {
 		IsToggle:        p.IsToggle,
 		IsToggleRounded: p.IsToggleRounded,
 	}) {
-		<ul>
+		<ul
+			if p.ListAlignment != "" {
+				class={ string(p.ListAlignment) }
+			}
+		>
 			for _, item := range p.Items {
 				<li
 					if item.IsActive {

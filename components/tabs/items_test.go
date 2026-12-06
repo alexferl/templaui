@@ -47,6 +47,14 @@ func TestTabsItems(t *testing.T) {
 			expect: `<div class="tabs"><ul><li class="is-active"><a aria-current="page">Scripted</a></li></ul></div>`,
 		},
 		{
+			name: "List alignment on the ul",
+			props: ItemsProps{
+				ListAlignment: IsListCenter,
+				Items:         []Item{{Label: "One", Href: "/one"}},
+			},
+			expect: `<div class="tabs"><ul class="is-center"><li><a href="/one">One</a></li></ul></div>`,
+		},
+		{
 			name: "Props pass through to the container",
 			props: ItemsProps{
 				ID:          "sheet-tabs",

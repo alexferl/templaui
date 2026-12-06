@@ -46,6 +46,11 @@ func TestField(t *testing.T) {
 			expect: `<div class="field has-addons has-addons-centered"></div>`,
 		},
 		{
+			name:   "Addons fullwidth implies addons",
+			props:  FieldProps{HasAddonsFullwidth: true},
+			expect: `<div class="field has-addons has-addons-fullwidth"></div>`,
+		},
+		{
 			name:   "Is horizontal",
 			props:  FieldProps{IsHorizontal: true},
 			expect: `<div class="field is-horizontal"></div>`,
