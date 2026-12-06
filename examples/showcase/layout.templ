@@ -52,9 +52,11 @@ templ Page(props PageProps) {
 	}
 }
 
-// DocsHead loads the icon font used by the examples.
+// DocsHead loads the icon font, documentation styles and the theme switcher.
 templ DocsHead() {
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/boxicons/2.1.4/css/boxicons.min.css"/>
+	@templ.Raw(docsStyle)
+	@templ.Raw(themeScript)
 }
 
 // SiteNavbar is the top navigation bar used across the site.
@@ -92,6 +94,22 @@ templ SiteNavbar(active string) {
 					}
 				}
 				@navbar.NavbarEnd() {
+					@navbar.NavbarItem() {
+						<button
+							id="theme-switcher"
+							type="button"
+							class="button is-small is-white"
+							data-mode="system"
+							aria-label="Color theme: System. Activate to change."
+						>
+							<span class="icon is-small">
+								<i class="bx bx-desktop"></i>
+								<i class="bx bx-sun"></i>
+								<i class="bx bx-moon"></i>
+							</span>
+							<span id="theme-switcher-label">System</span>
+						</button>
+					}
 					@navbar.NavbarItem() {
 						@anchor.Anchor(anchor.AnchorProps{
 							Href:      "https://pkg.go.dev/github.com/alexferl/templaui",
@@ -164,9 +182,7 @@ templ Demo(props DemoProps) {
 		if props.Description != "" {
 			<p class="mb-4">{ props.Description }</p>
 		}
-		<div class="content">
-			{ children... }
-		</div>
+		{ children... }
 		if props.Code != "" {
 			@Snippet(props.Code)
 		}

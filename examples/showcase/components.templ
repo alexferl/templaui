@@ -24,7 +24,7 @@ templ ComponentsPage() {
 			Components
 		}
 
-		@Demo(DemoProps{Title: "Breadcrumb"}) {
+		@Demo(DemoProps{Title: "Breadcrumb", Code: breadcrumbSnippet}) {
 			@breadcrumb.Breadcrumb() {
 				<ul>
 					<li>
@@ -40,7 +40,7 @@ templ ComponentsPage() {
 			}
 		}
 
-		@Demo(DemoProps{Title: "Card"}) {
+		@Demo(DemoProps{Title: "Card", Code: cardSnippet}) {
 			@card.Card() {
 				@card.CardHeader() {
 					@card.CardHeaderTitle() {
@@ -70,7 +70,7 @@ templ ComponentsPage() {
 			}
 		}
 
-		@Demo(DemoProps{Title: "Menu"}) {
+		@Demo(DemoProps{Title: "Menu", Code: menuSnippet}) {
 			@menu.Menu(menu.MenuProps{AriaLabel: "Example menu"}) {
 				@menu.MenuLabel() {
 					General
@@ -97,7 +97,7 @@ templ ComponentsPage() {
 			}
 		}
 
-		@Demo(DemoProps{Title: "Pagination"}) {
+		@Demo(DemoProps{Title: "Pagination", Code: paginationSnippet}) {
 			@pagination.Pagination() {
 				@pagination.PaginationPrevious(pagination.PaginationPreviousProps{
 					Attributes: templ.Attributes{"href": "#"},
@@ -133,7 +133,7 @@ templ ComponentsPage() {
 			}
 		}
 
-		@Demo(DemoProps{Title: "Panel"}) {
+		@Demo(DemoProps{Title: "Panel", Code: panelSnippet}) {
 			@panel.Panel(panel.PanelProps{Color: panel.IsPrimary}) {
 				@panel.PanelHeading() {
 					Repositories
@@ -162,7 +162,7 @@ templ ComponentsPage() {
 			}
 		}
 
-		@Demo(DemoProps{Title: "Tabs"}) {
+		@Demo(DemoProps{Title: "Tabs", Code: tabsSnippet}) {
 			@tabs.Tabs() {
 				<ul>
 					<li class="is-active">

@@ -24,7 +24,7 @@ templ HelpersPage() {
 			</p>
 		</div>
 
-		@Demo(DemoProps{Title: "Text colors"}) {
+		@Demo(DemoProps{Title: "Text colors", Code: textColorsSnippet}) {
 			@div.Div(div.DivProps{Class: []string{string(helpers.HasTextPrimary)}}) {
 				has-text-primary
 			}
@@ -42,29 +42,33 @@ templ HelpersPage() {
 			}
 		}
 
-		@Demo(DemoProps{Title: "Background colors"}) {
+		@Demo(DemoProps{Title: "Background colors", Code: backgroundColorsSnippet}) {
 			@div.Div(div.DivProps{Class: []string{
 				string(helpers.HasBackgroundPrimary),
-				string(helpers.HasTextWhite),
+				string(helpers.HasTextPrimaryInvert),
 				string(helpers.P3),
+				string(helpers.MB3),
 			}}) {
 				has-background-primary
 			}
 			@div.Div(div.DivProps{Class: []string{
-				string(helpers.HasBackgroundInfo),
+				string(helpers.HasBackgroundInfoSoft),
+				string(helpers.HasTextInfoInvert),
 				string(helpers.P3),
+				string(helpers.MB3),
 			}}) {
 				has-background-info
 			}
 			@div.Div(div.DivProps{Class: []string{
 				string(helpers.HasBackgroundWarning),
+				string(helpers.HasTextWarningInvert),
 				string(helpers.P3),
 			}}) {
 				has-background-warning
 			}
 		}
 
-		@Demo(DemoProps{Title: "Typography"}) {
+		@Demo(DemoProps{Title: "Typography", Code: typographySnippet}) {
 			@div.Div(div.DivProps{Class: []string{string(helpers.IsItalic)}}) {
 				Italic text
 			}
@@ -79,19 +83,19 @@ templ HelpersPage() {
 			}
 		}
 
-		@Demo(DemoProps{Title: "Spacing"}) {
-			@div.Div(div.DivProps{Class: []string{string(helpers.HasBackgroundInfo), string(helpers.P2)}}) {
+		@Demo(DemoProps{Title: "Spacing", Code: spacingSnippet}) {
+			@div.Div(div.DivProps{Class: []string{string(helpers.HasBackgroundInfoSoft), string(helpers.P2)}}) {
 				p-2
 			}
 			@div.Div(div.DivProps{Class: []string{
-				string(helpers.HasBackgroundInfo),
+				string(helpers.HasBackgroundInfoSoft),
 				string(helpers.P3),
 				string(helpers.MT4),
 			}}) {
 				p-3 mt-4
 			}
 			@div.Div(div.DivProps{Class: []string{
-				string(helpers.HasBackgroundInfo),
+				string(helpers.HasBackgroundInfoSoft),
 				string(helpers.P5),
 				string(helpers.MT5),
 			}}) {
@@ -99,12 +103,12 @@ templ HelpersPage() {
 			}
 		}
 
-		@Demo(DemoProps{Title: "Flexbox"}) {
+		@Demo(DemoProps{Title: "Flexbox", Code: flexboxSnippet}) {
 			@div.Div(div.DivProps{Class: []string{
 				string(helpers.IsFlex),
 				string(helpers.IsJustifyContentSpaceBetween),
 				string(helpers.IsAlignItemsCenter),
-				string(helpers.HasBackgroundInfo),
+				string(helpers.HasBackgroundInfoSoft),
 				string(helpers.P3),
 			}}) {
 				<span>Left</span>
@@ -113,8 +117,8 @@ templ HelpersPage() {
 			}
 		}
 
-		@Demo(DemoProps{Title: "Visibility, position and overflow"}) {
-			@div.Div(div.DivProps{Class: []string{string(helpers.IsRelative), string(helpers.HasBackgroundInfo), string(helpers.P3)}}) {
+		@Demo(DemoProps{Title: "Visibility, position and overflow", Code: visibilitySnippet}) {
+			@div.Div(div.DivProps{Class: []string{string(helpers.IsRelative), string(helpers.HasBackgroundInfoSoft), string(helpers.P3)}}) {
 				Relative parent
 				@div.Div(div.DivProps{Class: []string{string(helpers.IsPositionAbsolute), string(helpers.IsOverlay)}}) {
 				}
@@ -127,11 +131,11 @@ templ HelpersPage() {
 			}
 		}
 
-		@Demo(DemoProps{Title: "Borders and effects"}) {
-			@div.Div(div.DivProps{Class: []string{string(helpers.HasRadiusLarge), string(helpers.HasBackgroundInfo), string(helpers.P3)}}) {
+		@Demo(DemoProps{Title: "Borders and effects", Code: bordersSnippet}) {
+			@div.Div(div.DivProps{Class: []string{string(helpers.HasRadiusLarge), string(helpers.HasBackgroundInfoSoft), string(helpers.P3)}}) {
 				has-radius-large
 			}
-			@div.Div(div.DivProps{Class: []string{string(helpers.IsShadowless), string(helpers.HasBackgroundInfo), string(helpers.P3)}}) {
+			@div.Div(div.DivProps{Class: []string{string(helpers.IsShadowless), string(helpers.HasBackgroundInfoSoft), string(helpers.P3)}}) {
 				is-shadowless
 			}
 		}

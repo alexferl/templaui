@@ -205,7 +205,7 @@ func GridPage() templ.Component {
 				}
 				return nil
 			})
-			templ_7745c5c3_Err = Demo(DemoProps{Title: "Columns"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var4), templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = Demo(DemoProps{Title: "Columns", Code: columnsSnippet}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var4), templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -293,7 +293,7 @@ func GridPage() templ.Component {
 				}
 				return nil
 			})
-			templ_7745c5c3_Err = Demo(DemoProps{Title: "Responsive columns"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var11), templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = Demo(DemoProps{Title: "Responsive columns", Code: responsiveColumnsSnippet}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var11), templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -348,7 +348,7 @@ func GridPage() templ.Component {
 				}
 				return nil
 			})
-			templ_7745c5c3_Err = Demo(DemoProps{Title: "Smart grid"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var15), templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = Demo(DemoProps{Title: "Smart grid", Code: smartGridSnippet}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var15), templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -407,7 +407,7 @@ func GridPage() templ.Component {
 				}
 				return nil
 			})
-			templ_7745c5c3_Err = Demo(DemoProps{Title: "Fixed grid"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var18), templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = Demo(DemoProps{Title: "Fixed grid", Code: fixedGridSnippet}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var18), templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -509,7 +509,7 @@ func GridPage() templ.Component {
 				}
 				return nil
 			})
-			templ_7745c5c3_Err = Demo(DemoProps{Title: "Grid cells"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var21), templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = Demo(DemoProps{Title: "Grid cells", Code: gridCellsSnippet}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var21), templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

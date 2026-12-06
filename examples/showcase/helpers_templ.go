@@ -195,7 +195,7 @@ func HelpersPage() templ.Component {
 				}
 				return nil
 			})
-			templ_7745c5c3_Err = Demo(DemoProps{Title: "Text colors"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var4), templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = Demo(DemoProps{Title: "Text colors", Code: textColorsSnippet}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var4), templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -231,8 +231,9 @@ func HelpersPage() templ.Component {
 				})
 				templ_7745c5c3_Err = div.Div(div.DivProps{Class: []string{
 					string(helpers.HasBackgroundPrimary),
-					string(helpers.HasTextWhite),
+					string(helpers.HasTextPrimaryInvert),
 					string(helpers.P3),
+					string(helpers.MB3),
 				}}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var11), templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
@@ -256,8 +257,10 @@ func HelpersPage() templ.Component {
 					return nil
 				})
 				templ_7745c5c3_Err = div.Div(div.DivProps{Class: []string{
-					string(helpers.HasBackgroundInfo),
+					string(helpers.HasBackgroundInfoSoft),
+					string(helpers.HasTextInfoInvert),
 					string(helpers.P3),
+					string(helpers.MB3),
 				}}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var12), templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
@@ -282,6 +285,7 @@ func HelpersPage() templ.Component {
 				})
 				templ_7745c5c3_Err = div.Div(div.DivProps{Class: []string{
 					string(helpers.HasBackgroundWarning),
+					string(helpers.HasTextWarningInvert),
 					string(helpers.P3),
 				}}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var13), templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
@@ -289,7 +293,7 @@ func HelpersPage() templ.Component {
 				}
 				return nil
 			})
-			templ_7745c5c3_Err = Demo(DemoProps{Title: "Background colors"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var10), templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = Demo(DemoProps{Title: "Background colors", Code: backgroundColorsSnippet}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var10), templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -395,7 +399,7 @@ func HelpersPage() templ.Component {
 				}
 				return nil
 			})
-			templ_7745c5c3_Err = Demo(DemoProps{Title: "Typography"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var14), templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = Demo(DemoProps{Title: "Typography", Code: typographySnippet}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var14), templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -429,7 +433,7 @@ func HelpersPage() templ.Component {
 					}
 					return nil
 				})
-				templ_7745c5c3_Err = div.Div(div.DivProps{Class: []string{string(helpers.HasBackgroundInfo), string(helpers.P2)}}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var20), templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = div.Div(div.DivProps{Class: []string{string(helpers.HasBackgroundInfoSoft), string(helpers.P2)}}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var20), templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -452,7 +456,7 @@ func HelpersPage() templ.Component {
 					return nil
 				})
 				templ_7745c5c3_Err = div.Div(div.DivProps{Class: []string{
-					string(helpers.HasBackgroundInfo),
+					string(helpers.HasBackgroundInfoSoft),
 					string(helpers.P3),
 					string(helpers.MT4),
 				}}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var21), templ_7745c5c3_Buffer)
@@ -478,7 +482,7 @@ func HelpersPage() templ.Component {
 					return nil
 				})
 				templ_7745c5c3_Err = div.Div(div.DivProps{Class: []string{
-					string(helpers.HasBackgroundInfo),
+					string(helpers.HasBackgroundInfoSoft),
 					string(helpers.P5),
 					string(helpers.MT5),
 				}}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var22), templ_7745c5c3_Buffer)
@@ -487,7 +491,7 @@ func HelpersPage() templ.Component {
 				}
 				return nil
 			})
-			templ_7745c5c3_Err = Demo(DemoProps{Title: "Spacing"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var19), templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = Demo(DemoProps{Title: "Spacing", Code: spacingSnippet}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var19), templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -525,7 +529,7 @@ func HelpersPage() templ.Component {
 					string(helpers.IsFlex),
 					string(helpers.IsJustifyContentSpaceBetween),
 					string(helpers.IsAlignItemsCenter),
-					string(helpers.HasBackgroundInfo),
+					string(helpers.HasBackgroundInfoSoft),
 					string(helpers.P3),
 				}}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var24), templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
@@ -533,7 +537,7 @@ func HelpersPage() templ.Component {
 				}
 				return nil
 			})
-			templ_7745c5c3_Err = Demo(DemoProps{Title: "Flexbox"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var23), templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = Demo(DemoProps{Title: "Flexbox", Code: flexboxSnippet}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var23), templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -585,7 +589,7 @@ func HelpersPage() templ.Component {
 					}
 					return nil
 				})
-				templ_7745c5c3_Err = div.Div(div.DivProps{Class: []string{string(helpers.IsRelative), string(helpers.HasBackgroundInfo), string(helpers.P3)}}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var26), templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = div.Div(div.DivProps{Class: []string{string(helpers.IsRelative), string(helpers.HasBackgroundInfoSoft), string(helpers.P3)}}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var26), templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -635,7 +639,7 @@ func HelpersPage() templ.Component {
 				}
 				return nil
 			})
-			templ_7745c5c3_Err = Demo(DemoProps{Title: "Visibility, position and overflow"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var25), templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = Demo(DemoProps{Title: "Visibility, position and overflow", Code: visibilitySnippet}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var25), templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -669,7 +673,7 @@ func HelpersPage() templ.Component {
 					}
 					return nil
 				})
-				templ_7745c5c3_Err = div.Div(div.DivProps{Class: []string{string(helpers.HasRadiusLarge), string(helpers.HasBackgroundInfo), string(helpers.P3)}}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var31), templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = div.Div(div.DivProps{Class: []string{string(helpers.HasRadiusLarge), string(helpers.HasBackgroundInfoSoft), string(helpers.P3)}}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var31), templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -691,13 +695,13 @@ func HelpersPage() templ.Component {
 					}
 					return nil
 				})
-				templ_7745c5c3_Err = div.Div(div.DivProps{Class: []string{string(helpers.IsShadowless), string(helpers.HasBackgroundInfo), string(helpers.P3)}}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var32), templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = div.Div(div.DivProps{Class: []string{string(helpers.IsShadowless), string(helpers.HasBackgroundInfoSoft), string(helpers.P3)}}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var32), templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				return nil
 			})
-			templ_7745c5c3_Err = Demo(DemoProps{Title: "Borders and effects"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var30), templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = Demo(DemoProps{Title: "Borders and effects", Code: bordersSnippet}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var30), templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

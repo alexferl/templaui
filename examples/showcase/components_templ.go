@@ -110,7 +110,7 @@ func ComponentsPage() templ.Component {
 				}
 				return nil
 			})
-			templ_7745c5c3_Err = Demo(DemoProps{Title: "Breadcrumb"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var4), templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = Demo(DemoProps{Title: "Breadcrumb", Code: breadcrumbSnippet}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var4), templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -328,7 +328,7 @@ func ComponentsPage() templ.Component {
 				}
 				return nil
 			})
-			templ_7745c5c3_Err = Demo(DemoProps{Title: "Card"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var6), templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = Demo(DemoProps{Title: "Card", Code: cardSnippet}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var6), templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -452,7 +452,7 @@ func ComponentsPage() templ.Component {
 				}
 				return nil
 			})
-			templ_7745c5c3_Err = Demo(DemoProps{Title: "Menu"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var17), templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = Demo(DemoProps{Title: "Menu", Code: menuSnippet}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var17), templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -649,7 +649,7 @@ func ComponentsPage() templ.Component {
 				}
 				return nil
 			})
-			templ_7745c5c3_Err = Demo(DemoProps{Title: "Pagination"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var23), templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = Demo(DemoProps{Title: "Pagination", Code: paginationSnippet}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var23), templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -853,7 +853,7 @@ func ComponentsPage() templ.Component {
 				}
 				return nil
 			})
-			templ_7745c5c3_Err = Demo(DemoProps{Title: "Panel"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var32), templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = Demo(DemoProps{Title: "Panel", Code: panelSnippet}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var32), templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -915,7 +915,7 @@ func ComponentsPage() templ.Component {
 				}
 				return nil
 			})
-			templ_7745c5c3_Err = Demo(DemoProps{Title: "Tabs"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var42), templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = Demo(DemoProps{Title: "Tabs", Code: tabsSnippet}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var42), templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

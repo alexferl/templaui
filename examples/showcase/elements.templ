@@ -34,7 +34,7 @@ templ ElementsPage() {
 			Elements
 		}
 
-		@Demo(DemoProps{Title: "Buttons"}) {
+		@Demo(DemoProps{Title: "Buttons", Code: buttonsSnippet}) {
 			@button.Buttons() {
 				@button.Button(button.ButtonProps{Color: button.IsPrimary}) {
 					Primary
@@ -62,7 +62,7 @@ templ ElementsPage() {
 			}
 		}
 
-		@Demo(DemoProps{Title: "Tags"}) {
+		@Demo(DemoProps{Title: "Tags", Code: tagsSnippet}) {
 			@tag.Tags() {
 				@tag.Tag(tag.TagProps{Color: tag.IsPrimary}) {
 					Go
@@ -79,7 +79,7 @@ templ ElementsPage() {
 			}
 		}
 
-		@Demo(DemoProps{Title: "Notification"}) {
+		@Demo(DemoProps{Title: "Notification", Code: notificationSnippet}) {
 			@notification.Notification(notification.NotificationProps{
 				Color: notification.IsInfo,
 				Role:  "note",
@@ -94,7 +94,7 @@ templ ElementsPage() {
 			}
 		}
 
-		@Demo(DemoProps{Title: "Message"}) {
+		@Demo(DemoProps{Title: "Message", Code: messageSnippet}) {
 			@message.Message(message.MessageProps{Color: message.IsWarning}) {
 				@message.MessageHeader() {
 					<p>Heads up</p>
@@ -105,7 +105,7 @@ templ ElementsPage() {
 			}
 		}
 
-		@Demo(DemoProps{Title: "Progress"}) {
+		@Demo(DemoProps{Title: "Progress", Code: progressSnippet}) {
 			@progress.Progress(progress.ProgressProps{
 				Value:     new(65),
 				AriaLabel: "Example progress",
@@ -117,30 +117,34 @@ templ ElementsPage() {
 			})
 		}
 
-		@Demo(DemoProps{Title: "Skeleton"}) {
+		@Demo(DemoProps{Title: "Skeleton", Code: skeletonSnippet}) {
 			@skeleton.Block()
 			@skeleton.Lines(skeleton.LinesProps{Count: 3})
 		}
 
-		@Demo(DemoProps{Title: "Icons"}) {
-			@icon.Icon(icon.IconProps{Color: helpers.IsPrimary, Size: icon.IsMedium}) {
-				<i class="bx bx-home"></i>
-			}
-			@icon.IconText() {
-				@icon.Icon() {
-					<i class="bx bx-check"></i>
+		@Demo(DemoProps{Title: "Icons", Code: iconSnippet}) {
+			<div class="is-flex is-align-items-center is-gap-4">
+				@icon.Icon(icon.IconProps{Color: helpers.IsPrimary, Size: icon.IsMedium}) {
+					<i class="bx bx-home"></i>
 				}
-				<span>Icon with text</span>
-			}
+				@icon.IconText() {
+					@icon.Icon() {
+						<i class="bx bx-check"></i>
+					}
+					<span>Icon with text</span>
+				}
+			</div>
 		}
 
-		@Demo(DemoProps{Title: "Loader and delete"}) {
-			@loader.Loader()
-			@delete.Delete()
-			@delete.Delete(delete.DeleteProps{Size: delete.IsLarge, AriaLabel: "Remove item"})
+		@Demo(DemoProps{Title: "Loader and delete", Code: loaderSnippet}) {
+			<div class="is-flex is-align-items-center is-gap-4">
+				@loader.Loader()
+				@delete.Delete()
+				@delete.Delete(delete.DeleteProps{Size: delete.IsLarge, AriaLabel: "Remove item"})
+			</div>
 		}
 
-		@Demo(DemoProps{Title: "Image"}) {
+		@Demo(DemoProps{Title: "Image", Code: imageSnippet}) {
 			@image.Image(image.ImageProps{Size: image.Is128x128, IsRounded: true}) {
 				<img src="https://bulma.io/assets/images/placeholders/128x128.png" alt="Placeholder avatar"/>
 			}
@@ -149,7 +153,7 @@ templ ElementsPage() {
 			}
 		}
 
-		@Demo(DemoProps{Title: "Titles and text"}) {
+		@Demo(DemoProps{Title: "Titles and text", Code: titlesSnippet}) {
 			@title.Title(title.TitleProps{Size: title.Is3}) {
 				Title 3
 			}
@@ -177,12 +181,14 @@ templ ElementsPage() {
 			}
 		}
 
-		@Demo(DemoProps{Title: "Links"}) {
-			@anchor.Anchor(anchor.AnchorProps{Href: "/elements", TextColor: anchor.HasTextPrimary}) {
-				Internal link
-			}
-			@anchor.ExternalLink("https://bulma.io", "Bulma")
-			@anchor.EmailLink("me@example.com", "Hello", "Sent from the gallery", "Email us")
+		@Demo(DemoProps{Title: "Links", Code: linksSnippet}) {
+			<div class="is-flex is-flex-wrap-wrap is-gap-4">
+				@anchor.Anchor(anchor.AnchorProps{Href: "/elements", TextColor: anchor.HasTextPrimary}) {
+					Internal link
+				}
+				@anchor.ExternalLink("https://bulma.io", "Bulma")
+				@anchor.EmailLink("me@example.com", "Hello", "Sent from the gallery", "Email us")
+			</div>
 		}
 
 		@Demo(DemoProps{Title: "Table", Code: `@table.Table(table.TableProps{Caption: "People"}) {
@@ -231,7 +237,7 @@ templ ElementsPage() {
 			}
 		}
 
-		@Demo(DemoProps{Title: "List"}) {
+		@Demo(DemoProps{Title: "List", Code: listSnippet}) {
 			@list.List(list.ListProps[string]{
 				Items: []string{"One", "Two", "Three"},
 			})

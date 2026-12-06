@@ -22,7 +22,7 @@ templ FormPage() {
 			Form
 		}
 
-		@Demo(DemoProps{Title: "Input"}) {
+		@Demo(DemoProps{Title: "Input", Code: inputSnippet}) {
 			@form.Field() {
 				@form.Label(form.LabelProps{For: "email"}) {
 					Email
@@ -70,7 +70,7 @@ templ FormPage() {
 			}
 		}
 
-		@Demo(DemoProps{Title: "Textarea and select"}) {
+		@Demo(DemoProps{Title: "Textarea and select", Code: textareaSelectSnippet}) {
 			@form.Field() {
 				@form.Label(form.LabelProps{For: "message"}) {
 					Message
@@ -106,7 +106,7 @@ templ FormPage() {
 			}
 		}
 
-		@Demo(DemoProps{Title: "File upload"}) {
+		@Demo(DemoProps{Title: "File upload", Code: fileSnippet}) {
 			@file.File(file.FileProps{HasName: true, IsBoxed: true}) {
 				@file.FileLabel() {
 					@file.FileInput(file.FileInputProps{Name: "attachment"})
@@ -125,14 +125,16 @@ templ FormPage() {
 			}
 		}
 
-		@Demo(DemoProps{Title: "Checkboxes and radios"}) {
+		@Demo(DemoProps{Title: "Checkboxes and radios", Code: checkboxesRadiosSnippet}) {
 			@form.Field() {
 				@form.Control() {
-					@checkbox.Checkbox(checkbox.CheckboxProps{Name: "terms"}) {
-						I agree to the terms
-					}
-					@checkbox.Checkbox(checkbox.CheckboxProps{Name: "newsletter", Checked: true}) {
-						Send me the newsletter
+					@checkbox.Checkboxes() {
+						@checkbox.Checkbox(checkbox.CheckboxProps{Name: "terms"}) {
+							I agree to the terms
+						}
+						@checkbox.Checkbox(checkbox.CheckboxProps{Name: "newsletter", Checked: true}) {
+							Send me the newsletter
+						}
 					}
 				}
 			}
@@ -150,7 +152,7 @@ templ FormPage() {
 			}
 		}
 
-		@Demo(DemoProps{Title: "Horizontal field"}) {
+		@Demo(DemoProps{Title: "Horizontal field", Code: horizontalFieldSnippet}) {
 			@form.Field(form.FieldProps{IsHorizontal: true}) {
 				@form.FieldLabel() {
 					@form.Label(form.LabelProps{For: "name"}) {
@@ -165,7 +167,7 @@ templ FormPage() {
 			}
 		}
 
-		@Demo(DemoProps{Title: "Fieldset"}) {
+		@Demo(DemoProps{Title: "Fieldset", Code: fieldsetSnippet}) {
 			@form.Fieldset(form.FieldsetProps{}) {
 				@form.Legend() {
 					Preferences
@@ -180,7 +182,7 @@ templ FormPage() {
 			}
 		}
 
-		@Demo(DemoProps{Title: "Loading and skeleton states"}) {
+		@Demo(DemoProps{Title: "Loading and skeleton states", Code: loadingSkeletonSnippet}) {
 			@form.Field() {
 				@form.Control(form.ControlProps{IsLoading: true}) {
 					@input.Input(input.InputProps{Placeholder: "Saving..."})

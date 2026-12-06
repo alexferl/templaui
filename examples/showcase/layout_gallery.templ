@@ -23,7 +23,7 @@ templ LayoutPage() {
 			Layout
 		}
 
-		@Demo(DemoProps{Title: "Container"}) {
+		@Demo(DemoProps{Title: "Container", Code: containerSnippet}) {
 			@container.Container(container.ContainerProps{Responsive: container.IsMaxDesktop}) {
 				<div class="box">
 					<p>Containers center content and cap its width. This one uses <code>IsMaxDesktop</code>.</p>
@@ -31,7 +31,7 @@ templ LayoutPage() {
 			}
 		}
 
-		@Demo(DemoProps{Title: "Section"}) {
+		@Demo(DemoProps{Title: "Section", Code: sectionSnippet}) {
 			@section.Section(section.SectionProps{Size: section.IsMedium}) {
 				<div class="box">
 					<p>Sections provide responsive vertical padding. This one is medium sized.</p>
@@ -39,7 +39,7 @@ templ LayoutPage() {
 			}
 		}
 
-		@Demo(DemoProps{Title: "Hero"}) {
+		@Demo(DemoProps{Title: "Hero", Code: heroSnippet}) {
 			@hero.Hero(hero.HeroProps{Color: hero.IsInfo, Size: hero.IsSmall}) {
 				@hero.HeroBody() {
 					@container.Container() {
@@ -57,22 +57,26 @@ templ LayoutPage() {
 			}
 		}
 
-		@Demo(DemoProps{Title: "Footer"}) {
+		@Demo(DemoProps{Title: "Footer", Code: footerSnippet}) {
 			@footer.Footer() {
 				<p class="has-text-centered">A footer with centered content.</p>
 			}
 		}
 
-		@Demo(DemoProps{Title: "Level"}) {
+		@Demo(DemoProps{Title: "Level", Code: levelSnippet}) {
 			@level.Level() {
 				@level.LevelLeft() {
 					@level.LevelItem() {
-						<p class="is-size-7 has-text-weight-semibold">Downloads</p>
-						<p class="title is-4">1,024</p>
+						<div class="has-text-centered">
+							<p class="is-size-7 has-text-weight-semibold">Downloads</p>
+							<p class="title is-4">1,024</p>
+						</div>
 					}
 					@level.LevelItem() {
-						<p class="is-size-7 has-text-weight-semibold">Stars</p>
-						<p class="title is-4">512</p>
+						<div class="has-text-centered">
+							<p class="is-size-7 has-text-weight-semibold">Stars</p>
+							<p class="title is-4">512</p>
+						</div>
 					}
 				}
 				@level.LevelRight() {
@@ -85,7 +89,7 @@ templ LayoutPage() {
 			}
 		}
 
-		@Demo(DemoProps{Title: "Media object"}) {
+		@Demo(DemoProps{Title: "Media object", Code: mediaSnippet}) {
 			@media.Media() {
 				@media.MediaLeft() {
 					@image.Image(image.ImageProps{Size: image.Is64x64}) {
