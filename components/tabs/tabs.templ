@@ -2,6 +2,7 @@ package tabs
 
 import (
 	propsutil "github.com/alexferl/templaui/internal/props"
+	style "github.com/alexferl/templaui/internal/style"
 )
 
 // Size represents tab text and element size modifiers
@@ -76,7 +77,7 @@ templ Tabs(props ...TabsProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={ propsutil.NewClass("tabs").Add(p.Size, p.Size != "").Add(p.Alignment, p.Alignment != "").Add("is-boxed", p.IsBoxed).Add("is-toggle", p.IsToggle).Add("is-toggle-rounded", p.IsToggleRounded).Add("is-fullwidth", p.IsFullwidth).Add("is-active", p.IsActive).AddAll(p.Class).CSS() }
+		class={ style.New("tabs").Add(p.Size, p.Size != "").Add(p.Alignment, p.Alignment != "").Add("is-boxed", p.IsBoxed).Add("is-toggle", p.IsToggle).Add("is-toggle-rounded", p.IsToggleRounded).Add("is-fullwidth", p.IsFullwidth).Add("is-active", p.IsActive).AddAll(p.Class).String() }
 		{ p.Attributes... }
 	>
 		{ children... }

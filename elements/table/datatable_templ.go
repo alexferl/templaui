@@ -9,7 +9,10 @@ package table
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
-import propsutil "github.com/alexferl/templaui/internal/props"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+	style "github.com/alexferl/templaui/internal/style"
+)
 
 // Column describes one column of a DataTable.
 //
@@ -105,7 +108,7 @@ func DataTable[T ~string | ~int | ~uint | ~int64 | ~uint64 | ~float64 | ~bool](p
 				var templ_7745c5c3_Var2 string
 				templ_7745c5c3_Var2, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/table/datatable.templ`, Line: 69, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/table/datatable.templ`, Line: 72, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var2)
 				if templ_7745c5c3_Err != nil {
@@ -120,7 +123,7 @@ func DataTable[T ~string | ~int | ~uint | ~int64 | ~uint64 | ~float64 | ~bool](p
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var3 = []any{propsutil.NewClass("table").Add("is-bordered", p.IsBordered).Add("is-fullwidth", p.IsFullwidth).Add("is-narrow", p.IsNarrow).Add("is-striped", p.IsStriped).Add("is-hoverable", p.IsHoverable).Add("is-vcentered", p.IsVCentered).AddAll(p.Class).CSS()}
+			var templ_7745c5c3_Var3 = []any{style.New("table").Add("is-bordered", p.IsBordered).Add("is-fullwidth", p.IsFullwidth).Add("is-narrow", p.IsNarrow).Add("is-striped", p.IsStriped).Add("is-hoverable", p.IsHoverable).Add("is-vcentered", p.IsVCentered).AddAll(p.Class).String()}
 			templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var3...)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
@@ -164,7 +167,7 @@ func DataTable[T ~string | ~int | ~uint | ~int64 | ~uint64 | ~float64 | ~bool](p
 			var templ_7745c5c3_Var5 string
 			templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinStringErrs(p.Caption)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/table/datatable.templ`, Line: 75, Col: 23}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/table/datatable.templ`, Line: 78, Col: 23}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var5))
 			if templ_7745c5c3_Err != nil {
@@ -188,7 +191,7 @@ func DataTable[T ~string | ~int | ~uint | ~int64 | ~uint64 | ~float64 | ~bool](p
 				var templ_7745c5c3_Var6 string
 				templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinStringErrs(column.Header)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/table/datatable.templ`, Line: 81, Col: 37}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/table/datatable.templ`, Line: 84, Col: 37}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
 				if templ_7745c5c3_Err != nil {
@@ -227,7 +230,7 @@ func DataTable[T ~string | ~int | ~uint | ~int64 | ~uint64 | ~float64 | ~bool](p
 					var templ_7745c5c3_Var7 string
 					templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.JoinStringErrs(row)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/table/datatable.templ`, Line: 94, Col: 13}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/table/datatable.templ`, Line: 97, Col: 13}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var7))
 					if templ_7745c5c3_Err != nil {

@@ -11,6 +11,7 @@ import templruntime "github.com/a-h/templ/runtime"
 
 import (
 	propsutil "github.com/alexferl/templaui/internal/props"
+	style "github.com/alexferl/templaui/internal/style"
 )
 
 // Size represents breadcrumb text size modifiers
@@ -107,7 +108,7 @@ func Breadcrumb(props ...BreadcrumbProps) templ.Component {
 				var templ_7745c5c3_Var2 string
 				templ_7745c5c3_Var2, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/breadcrumb/breadcrumb.templ`, Line: 70, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/breadcrumb/breadcrumb.templ`, Line: 71, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var2)
 				if templ_7745c5c3_Err != nil {
@@ -122,7 +123,7 @@ func Breadcrumb(props ...BreadcrumbProps) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var3 = []any{propsutil.NewClass("breadcrumb").Add("is-centered", p.IsCentered).Add("is-right", p.IsRight).Add(p.Size, p.Size != "").Add(p.Style, p.Style != "").Add("is-active", p.IsActive).AddAll(p.Class).CSS()}
+			var templ_7745c5c3_Var3 = []any{style.New("breadcrumb").Add("is-centered", p.IsCentered).Add("is-right", p.IsRight).Add(p.Size, p.Size != "").Add(p.Style, p.Style != "").Add("is-active", p.IsActive).AddAll(p.Class).String()}
 			templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var3...)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err

@@ -1,6 +1,9 @@
 package list
 
-import propsutil "github.com/alexferl/templaui/internal/props"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+	style "github.com/alexferl/templaui/internal/style"
+)
 
 // ItemProps defines configuration for a single generic list item.
 type ItemProps struct {
@@ -24,7 +27,7 @@ templ ListItem(props ...ItemProps) {
 			id={ p.ID }
 		}
 		if len(p.Class) > 0 {
-			class={ propsutil.NewClass().AddAll(p.Class).CSS() }
+			class={ style.New().AddAll(p.Class).String() }
 		}
 		{ p.Attributes... }
 	>
@@ -69,7 +72,7 @@ templ List[T ~string | ~int | ~uint | ~int64 | ~uint64 | ~float64 | ~bool](props
 				id={ p.ID }
 			}
 			if len(p.Class) > 0 {
-				class={ propsutil.NewClass().AddAll(p.Class).CSS() }
+				class={ style.New().AddAll(p.Class).String() }
 			}
 			{ p.Attributes... }
 		>
@@ -89,7 +92,7 @@ templ List[T ~string | ~int | ~uint | ~int64 | ~uint64 | ~float64 | ~bool](props
 				id={ p.ID }
 			}
 			if len(p.Class) > 0 {
-				class={ propsutil.NewClass().AddAll(p.Class).CSS() }
+				class={ style.New().AddAll(p.Class).String() }
 			}
 			{ p.Attributes... }
 		>

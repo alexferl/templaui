@@ -11,6 +11,7 @@ import templruntime "github.com/a-h/templ/runtime"
 
 import (
 	propsutil "github.com/alexferl/templaui/internal/props"
+	style "github.com/alexferl/templaui/internal/style"
 )
 
 // Size represents column size types for Bulma's flexbox system
@@ -193,7 +194,7 @@ func Columns(props ...ColumnsProps) templ.Component {
 				var templ_7745c5c3_Var2 string
 				templ_7745c5c3_Var2, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `columns/columns.templ`, Line: 156, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `columns/columns.templ`, Line: 157, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var2)
 				if templ_7745c5c3_Err != nil {
@@ -208,7 +209,7 @@ func Columns(props ...ColumnsProps) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var3 = []any{propsutil.NewClass("columns").Add("is-mobile", p.IsMobile).Add("is-multiline", p.IsMultiline).Add("is-desktop", p.IsDesktop).Add("is-gapless", p.IsGapless).Add("is-centered", p.IsCentered).Add("is-vcentered", p.IsVCentered).Add(gapClass, hasGap).Add(gapMobileClass, hasGapMobile).Add(gapTabletClass, hasGapTablet).Add(gapTabletOnlyClass, hasGapTabletOnly).Add(gapTouchClass, hasGapTouch).Add(gapDesktopClass, hasGapDesktop).Add(gapDesktopOnlyClass, hasGapDesktopOnly).Add(gapWidescreenClass, hasGapWidescreen).Add(gapWidescreenOnlyClass, hasGapWidescreenOnly).Add(gapFullHDClass, hasGapFullHD).AddAll(p.Class).CSS()}
+			var templ_7745c5c3_Var3 = []any{style.New("columns").Add("is-mobile", p.IsMobile).Add("is-multiline", p.IsMultiline).Add("is-desktop", p.IsDesktop).Add("is-gapless", p.IsGapless).Add("is-centered", p.IsCentered).Add("is-vcentered", p.IsVCentered).Add(gapClass, hasGap).Add(gapMobileClass, hasGapMobile).Add(gapTabletClass, hasGapTablet).Add(gapTabletOnlyClass, hasGapTabletOnly).Add(gapTouchClass, hasGapTouch).Add(gapDesktopClass, hasGapDesktop).Add(gapDesktopOnlyClass, hasGapDesktopOnly).Add(gapWidescreenClass, hasGapWidescreen).Add(gapWidescreenOnlyClass, hasGapWidescreenOnly).Add(gapFullHDClass, hasGapFullHD).AddAll(p.Class).String()}
 			templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var3...)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
@@ -367,7 +368,7 @@ func Column(props ...ColumnProps) templ.Component {
 				var templ_7745c5c3_Var6 string
 				templ_7745c5c3_Var6, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `columns/columns.templ`, Line: 245, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `columns/columns.templ`, Line: 246, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var6)
 				if templ_7745c5c3_Err != nil {
@@ -382,7 +383,7 @@ func Column(props ...ColumnProps) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var7 = []any{propsutil.NewClass("column").Add(sizeClass, hasSize).Add(offsetClass, hasOffset).Add(sizeMobileClass, hasSizeMobile).Add(offsetMobileClass, hasOffsetMobile).Add(sizeTabletClass, hasSizeTablet).Add(offsetTabletClass, hasOffsetTablet).Add(sizeTouchClass, hasSizeTouch).Add(offsetTouchClass, hasOffsetTouch).Add(sizeDesktopClass, hasSizeDesktop).Add(offsetDesktopClass, hasOffsetDesktop).Add(sizeWidescreenClass, hasSizeWidescreen).Add(offsetWidescreenClass, hasOffsetWidescreen).Add(sizeFullHDClass, hasSizeFullHD).Add(offsetFullHDClass, hasOffsetFullHD).AddAll(p.Class).CSS()}
+			var templ_7745c5c3_Var7 = []any{style.New("column").Add(sizeClass, hasSize).Add(offsetClass, hasOffset).Add(sizeMobileClass, hasSizeMobile).Add(offsetMobileClass, hasOffsetMobile).Add(sizeTabletClass, hasSizeTablet).Add(offsetTabletClass, hasOffsetTablet).Add(sizeTouchClass, hasSizeTouch).Add(offsetTouchClass, hasOffsetTouch).Add(sizeDesktopClass, hasSizeDesktop).Add(offsetDesktopClass, hasOffsetDesktop).Add(sizeWidescreenClass, hasSizeWidescreen).Add(offsetWidescreenClass, hasOffsetWidescreen).Add(sizeFullHDClass, hasSizeFullHD).Add(offsetFullHDClass, hasOffsetFullHD).AddAll(p.Class).String()}
 			templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var7...)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err

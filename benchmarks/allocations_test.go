@@ -1,0 +1,74 @@
+package benchmarks_test
+
+import (
+	"context"
+	"io"
+	"testing"
+
+	"github.com/alexferl/templaui/elements/button"
+	"github.com/alexferl/templaui/internal/style"
+
+	"github.com/a-h/templ"
+)
+
+// allocsPerRender returns the number of allocations for one render.
+func allocsPerRender(c templ.Component) float64 {
+	return testing.AllocsPerRun(100, func() {
+		_ = c.Render(context.Background(), io.Discard)
+	})
+}
+
+// These limits are regression guards rather than targets. Allocation
+// counts are deterministic, unlike wall-clock timings, so they can be
+// asserted in CI. Raise a limit only together with a measured reason.
+func TestAllocationBudget(t *testing.T) {
+	tests := []struct {
+		name  string
+		comp  templ.Component
+		limit float64
+	}{
+		{
+			name:  "button zero props",
+			comp:  button.Button(),
+			limit: 10,
+		},
+		{
+			name: "button full",
+			comp: button.Button(button.ButtonProps{
+				ID:          "submit",
+				Color:       button.IsPrimary,
+				Size:        button.IsLarge,
+				IsRounded:   true,
+				IsFullwidth: true,
+				Class:       []string{"a", "b"},
+			}),
+			limit: 15,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := allocsPerRender(tt.comp); got > tt.limit {
+				t.Errorf("%s allocates %.0f objects per render, budget is %.0f", tt.name, got, tt.limit)
+			}
+		})
+	}
+}
+
+// TestClassBuilderAllocations guards the shared class helper, which is on
+// the hot path of every component. An earlier version routed through
+// templ.CSSClasses and cost about 21 allocations per class attribute.
+func TestClassBuilderAllocations(t *testing.T) {
+	const limit = 8
+	got := testing.AllocsPerRun(100, func() {
+		_ = style.New("button").
+			Add("is-primary", true).
+			Add("is-large", true).
+			Add("is-loading", false).
+			AddAll([]string{"a", "b"}).
+			String()
+	})
+	if got > limit {
+		t.Errorf("class builder allocates %.0f objects, budget is %d", got, limit)
+	}
+}

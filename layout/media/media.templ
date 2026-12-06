@@ -2,6 +2,7 @@ package media
 
 import (
 	propsutil "github.com/alexferl/templaui/internal/props"
+	style "github.com/alexferl/templaui/internal/style"
 )
 
 // MediaProps defines configuration for media object containers.
@@ -39,7 +40,7 @@ templ Media(props ...MediaProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={ propsutil.NewClass("media").Add("is-large", p.IsLarge).AddAll(p.Class).CSS() }
+		class={ style.New("media").Add("is-large", p.IsLarge).AddAll(p.Class).String() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -75,7 +76,7 @@ templ MediaLeft(props ...MediaLeftProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={ propsutil.NewClass("media-left").AddAll(p.Class).CSS() }
+		class={ style.New("media-left").AddAll(p.Class).String() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -112,7 +113,7 @@ templ MediaContent(props ...MediaContentProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={ propsutil.NewClass("media-content").AddAll(p.Class).CSS() }
+		class={ style.New("media-content").AddAll(p.Class).String() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -148,7 +149,7 @@ templ MediaRight(props ...MediaRightProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={ propsutil.NewClass("media-right").AddAll(p.Class).CSS() }
+		class={ style.New("media-right").AddAll(p.Class).String() }
 		{ p.Attributes... }
 	>
 		{ children... }

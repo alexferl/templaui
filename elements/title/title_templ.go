@@ -11,6 +11,7 @@ import templruntime "github.com/a-h/templ/runtime"
 
 import (
 	propsutil "github.com/alexferl/templaui/internal/props"
+	style "github.com/alexferl/templaui/internal/style"
 	"strconv"
 )
 
@@ -116,7 +117,7 @@ func Title(props ...TitleProps) templ.Component {
 					var templ_7745c5c3_Var2 string
 					templ_7745c5c3_Var2, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/title/title.templ`, Line: 81, Col: 13}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/title/title.templ`, Line: 82, Col: 13}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var2)
 					if templ_7745c5c3_Err != nil {
@@ -131,7 +132,7 @@ func Title(props ...TitleProps) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var3 = []any{propsutil.NewClass("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS()}
+				var templ_7745c5c3_Var3 = []any{style.New("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String()}
 				templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var3...)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
@@ -192,7 +193,7 @@ func Title(props ...TitleProps) templ.Component {
 					var templ_7745c5c3_Var5 string
 					templ_7745c5c3_Var5, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/title/title.templ`, Line: 91, Col: 13}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/title/title.templ`, Line: 92, Col: 13}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var5)
 					if templ_7745c5c3_Err != nil {
@@ -207,7 +208,7 @@ func Title(props ...TitleProps) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var6 = []any{propsutil.NewClass("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS()}
+				var templ_7745c5c3_Var6 = []any{style.New("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String()}
 				templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var6...)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
@@ -268,7 +269,7 @@ func Title(props ...TitleProps) templ.Component {
 					var templ_7745c5c3_Var8 string
 					templ_7745c5c3_Var8, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/title/title.templ`, Line: 101, Col: 13}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/title/title.templ`, Line: 102, Col: 13}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var8)
 					if templ_7745c5c3_Err != nil {
@@ -283,7 +284,7 @@ func Title(props ...TitleProps) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var9 = []any{propsutil.NewClass("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS()}
+				var templ_7745c5c3_Var9 = []any{style.New("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String()}
 				templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var9...)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
@@ -344,7 +345,7 @@ func Title(props ...TitleProps) templ.Component {
 					var templ_7745c5c3_Var11 string
 					templ_7745c5c3_Var11, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/title/title.templ`, Line: 111, Col: 13}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/title/title.templ`, Line: 112, Col: 13}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var11)
 					if templ_7745c5c3_Err != nil {
@@ -359,7 +360,7 @@ func Title(props ...TitleProps) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var12 = []any{propsutil.NewClass("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS()}
+				var templ_7745c5c3_Var12 = []any{style.New("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String()}
 				templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var12...)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
@@ -420,7 +421,7 @@ func Title(props ...TitleProps) templ.Component {
 					var templ_7745c5c3_Var14 string
 					templ_7745c5c3_Var14, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/title/title.templ`, Line: 121, Col: 13}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/title/title.templ`, Line: 122, Col: 13}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var14)
 					if templ_7745c5c3_Err != nil {
@@ -435,7 +436,7 @@ func Title(props ...TitleProps) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var15 = []any{propsutil.NewClass("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS()}
+				var templ_7745c5c3_Var15 = []any{style.New("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String()}
 				templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var15...)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
@@ -496,7 +497,7 @@ func Title(props ...TitleProps) templ.Component {
 					var templ_7745c5c3_Var17 string
 					templ_7745c5c3_Var17, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/title/title.templ`, Line: 131, Col: 13}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/title/title.templ`, Line: 132, Col: 13}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var17)
 					if templ_7745c5c3_Err != nil {
@@ -511,7 +512,7 @@ func Title(props ...TitleProps) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var18 = []any{propsutil.NewClass("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS()}
+				var templ_7745c5c3_Var18 = []any{style.New("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String()}
 				templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var18...)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
@@ -648,7 +649,7 @@ func Subtitle(props ...SubtitleProps) templ.Component {
 					var templ_7745c5c3_Var21 string
 					templ_7745c5c3_Var21, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/title/title.templ`, Line: 200, Col: 13}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/title/title.templ`, Line: 201, Col: 13}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var21)
 					if templ_7745c5c3_Err != nil {
@@ -663,7 +664,7 @@ func Subtitle(props ...SubtitleProps) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var22 = []any{propsutil.NewClass("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS()}
+				var templ_7745c5c3_Var22 = []any{style.New("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String()}
 				templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var22...)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
@@ -724,7 +725,7 @@ func Subtitle(props ...SubtitleProps) templ.Component {
 					var templ_7745c5c3_Var24 string
 					templ_7745c5c3_Var24, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/title/title.templ`, Line: 210, Col: 13}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/title/title.templ`, Line: 211, Col: 13}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var24)
 					if templ_7745c5c3_Err != nil {
@@ -739,7 +740,7 @@ func Subtitle(props ...SubtitleProps) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var25 = []any{propsutil.NewClass("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS()}
+				var templ_7745c5c3_Var25 = []any{style.New("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String()}
 				templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var25...)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
@@ -800,7 +801,7 @@ func Subtitle(props ...SubtitleProps) templ.Component {
 					var templ_7745c5c3_Var27 string
 					templ_7745c5c3_Var27, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/title/title.templ`, Line: 220, Col: 13}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/title/title.templ`, Line: 221, Col: 13}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var27)
 					if templ_7745c5c3_Err != nil {
@@ -815,7 +816,7 @@ func Subtitle(props ...SubtitleProps) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var28 = []any{propsutil.NewClass("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS()}
+				var templ_7745c5c3_Var28 = []any{style.New("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String()}
 				templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var28...)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
@@ -876,7 +877,7 @@ func Subtitle(props ...SubtitleProps) templ.Component {
 					var templ_7745c5c3_Var30 string
 					templ_7745c5c3_Var30, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/title/title.templ`, Line: 230, Col: 13}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/title/title.templ`, Line: 231, Col: 13}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var30)
 					if templ_7745c5c3_Err != nil {
@@ -891,7 +892,7 @@ func Subtitle(props ...SubtitleProps) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var31 = []any{propsutil.NewClass("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS()}
+				var templ_7745c5c3_Var31 = []any{style.New("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String()}
 				templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var31...)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
@@ -952,7 +953,7 @@ func Subtitle(props ...SubtitleProps) templ.Component {
 					var templ_7745c5c3_Var33 string
 					templ_7745c5c3_Var33, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/title/title.templ`, Line: 240, Col: 13}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/title/title.templ`, Line: 241, Col: 13}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var33)
 					if templ_7745c5c3_Err != nil {
@@ -967,7 +968,7 @@ func Subtitle(props ...SubtitleProps) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var34 = []any{propsutil.NewClass("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS()}
+				var templ_7745c5c3_Var34 = []any{style.New("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String()}
 				templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var34...)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
@@ -1028,7 +1029,7 @@ func Subtitle(props ...SubtitleProps) templ.Component {
 					var templ_7745c5c3_Var36 string
 					templ_7745c5c3_Var36, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/title/title.templ`, Line: 250, Col: 13}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/title/title.templ`, Line: 251, Col: 13}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var36)
 					if templ_7745c5c3_Err != nil {
@@ -1043,7 +1044,7 @@ func Subtitle(props ...SubtitleProps) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var37 = []any{propsutil.NewClass("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS()}
+				var templ_7745c5c3_Var37 = []any{style.New("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String()}
 				templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var37...)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
