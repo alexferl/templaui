@@ -26,23 +26,18 @@ func TestTag(t *testing.T) {
 		},
 		{
 			name:   "As button",
-			props:  TagProps{IsButton: true},
+			props:  TagProps{Kind: KindButton},
 			expect: `<button class="tag"></button>`,
 		},
 		{
 			name:   "As anchor",
-			props:  TagProps{IsAnchor: true},
+			props:  TagProps{Kind: KindAnchor},
 			expect: `<a class="tag"></a>`,
 		},
 		{
 			name:   "With color",
 			props:  TagProps{Color: IsPrimary},
 			expect: `<span class="tag is-primary"></span>`,
-		},
-		{
-			name:   "With light variant",
-			props:  TagProps{Color: IsDanger, IsLightVariant: true},
-			expect: `<span class="tag is-danger is-light"></span>`,
 		},
 		{
 			name:   "With size",
@@ -81,12 +76,12 @@ func TestTag(t *testing.T) {
 		},
 		{
 			name:   "Button with color and size",
-			props:  TagProps{IsButton: true, Color: IsSuccess, Size: IsMedium},
+			props:  TagProps{Kind: KindButton, Color: IsSuccess, Size: IsMedium},
 			expect: `<button class="tag is-medium is-success"></button>`,
 		},
 		{
 			name:   "Anchor with hover and rounded",
-			props:  TagProps{IsAnchor: true, IsHoverable: true, IsRounded: true},
+			props:  TagProps{Kind: KindAnchor, IsHoverable: true, IsRounded: true},
 			expect: `<a class="tag is-rounded is-hoverable"></a>`,
 		},
 		{
@@ -95,7 +90,6 @@ func TestTag(t *testing.T) {
 				ID:              "main-tag",
 				Class:           []string{"foo", "bar"},
 				Color:           IsInfo,
-				IsLightVariant:  true,
 				Size:            IsLarge,
 				IsRounded:       true,
 				IsHoverable:     true,
@@ -103,7 +97,7 @@ func TestTag(t *testing.T) {
 				DeleteAriaLabel: "Remove item tag",
 				Attributes:      templ.Attributes{"data-value": "react"},
 			},
-			expect: `<span id="main-tag" class="tag is-large is-info is-light is-rounded is-hoverable foo bar" data-value="react"><button class="delete is-small" aria-label="Remove item tag"></button></span>`,
+			expect: `<span id="main-tag" class="tag is-large is-info is-rounded is-hoverable foo bar" data-value="react"><button class="delete is-small" aria-label="Remove item tag"></button></span>`,
 		},
 		{
 			name:   "With skeleton",
@@ -200,22 +194,22 @@ func TestTagElements(t *testing.T) {
 		},
 		{
 			name:   "Button element",
-			props:  TagProps{IsButton: true, Color: IsPrimary},
+			props:  TagProps{Kind: KindButton, Color: IsPrimary},
 			expect: `<button class="tag is-primary"></button>`,
 		},
 		{
 			name:   "Anchor element",
-			props:  TagProps{IsAnchor: true, Color: IsSuccess},
+			props:  TagProps{Kind: KindAnchor, Color: IsSuccess},
 			expect: `<a class="tag is-success"></a>`,
 		},
 		{
 			name:   "Button with delete",
-			props:  TagProps{IsButton: true, HasDelete: true},
+			props:  TagProps{Kind: KindButton, HasDelete: true},
 			expect: `<button class="tag"><button class="delete is-small" aria-label="Remove tag"></button></button>`,
 		},
 		{
 			name:   "Anchor with delete",
-			props:  TagProps{IsAnchor: true, HasDelete: true, DeleteAriaLabel: "Remove link"},
+			props:  TagProps{Kind: KindAnchor, HasDelete: true, DeleteAriaLabel: "Remove link"},
 			expect: `<a class="tag"><button class="delete is-small" aria-label="Remove link"></button></a>`,
 		},
 	}
@@ -299,44 +293,6 @@ func TestTags(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			var buf strings.Builder
 			err := Tags(tt.props).Render(context.Background(), &buf)
-			if err != nil {
-				t.Fatalf("render failed: %v", err)
-			}
-			got := strings.TrimSpace(buf.String())
-			if got != tt.expect {
-				t.Errorf("expected:\n%s\ngot:\n%s", tt.expect, got)
-			}
-		})
-	}
-}
-
-func TestTagLightVariants(t *testing.T) {
-	tests := []struct {
-		name   string
-		color  Color
-		expect string
-	}{
-		{
-			name:   "Primary light",
-			color:  IsPrimary,
-			expect: `<span class="tag is-primary is-light"></span>`,
-		},
-		{
-			name:   "Danger light",
-			color:  IsDanger,
-			expect: `<span class="tag is-danger is-light"></span>`,
-		},
-		{
-			name:   "Success light",
-			color:  IsSuccess,
-			expect: `<span class="tag is-success is-light"></span>`,
-		},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			var buf strings.Builder
-			err := Tag(TagProps{Color: tt.color, IsLightVariant: true}).Render(context.Background(), &buf)
 			if err != nil {
 				t.Fatalf("render failed: %v", err)
 			}

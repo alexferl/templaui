@@ -29,8 +29,6 @@ type Alignment = style.Alignment
 const (
 	IsCentered Alignment = style.IsCentered // Center align tabs
 	IsRight    Alignment = style.IsRight    // Right align tabs
-	IsCenter   Alignment = "is-center"      // Center align tabs (alias for is-centered)
-	IsLeft     Alignment = "is-left"        // Left align tabs (default)
 )
 
 // TabsProps defines configuration for tab navigation containers.
@@ -115,7 +113,7 @@ func Tabs(props ...TabsProps) templ.Component {
 				var templ_7745c5c3_Var2 string
 				templ_7745c5c3_Var2, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/tabs/tabs.templ`, Line: 78, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/tabs/tabs.templ`, Line: 76, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var2)
 				if templ_7745c5c3_Err != nil {

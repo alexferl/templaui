@@ -40,13 +40,13 @@ const (
 	IsRight    Alignment = style.IsRight    // Right align buttons
 )
 
-// ButtonsSize represents size modifiers for button groups
-type ButtonsSize string
+// ButtonsSize represents size modifiers for button groups.
+type ButtonsSize = style.GroupSize
 
 const (
-	AreSmall  ButtonsSize = "are-small"  // All buttons in group are small
-	AreMedium ButtonsSize = "are-medium" // All buttons in group are medium
-	AreLarge  ButtonsSize = "are-large"  // All buttons in group are large
+	AreSmall  ButtonsSize = style.AreSmall  // All buttons in group are small
+	AreMedium ButtonsSize = style.AreMedium // All buttons in group are medium
+	AreLarge  ButtonsSize = style.AreLarge  // All buttons in group are large
 )
 
 // Kind selects the HTML element a Button renders as.

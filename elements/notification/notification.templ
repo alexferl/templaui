@@ -21,11 +21,12 @@ const (
 	IsWhite   Color = style.IsWhite
 )
 
-type Variant string
+// Variant represents a light or dark variant of a notification color.
+type Variant = style.Variant
 
 const (
-	IsLightVariant Variant = "is-light"
-	IsDarkVariant  Variant = "is-dark"
+	IsLightVariant Variant = style.IsLightVariant
+	IsDarkVariant  Variant = style.IsDarkVariant
 )
 
 type NotificationProps struct {

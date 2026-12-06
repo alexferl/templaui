@@ -401,6 +401,15 @@ func PanelTabs(props ...PanelTabsProps) templ.Component {
 	})
 }
 
+// Kind represents the HTML element a panel block renders as.
+type Kind string
+
+const (
+	KindDiv    Kind = "div"   // Render as <div> (default)
+	KindAnchor Kind = "a"     // Render as <a>
+	KindLabel  Kind = "label" // Render as <label>
+)
+
 // PanelBlockProps defines configuration for panel content blocks.
 // Use this type to configure .panel-block elements which serve as
 // versatile containers for panel content. Can render as div, anchor,
@@ -410,7 +419,7 @@ type PanelBlockProps struct {
 	// Optional HTML id attribute for the panel block
 	ID string
 
-	// URL to link to when IsAnchor is set
+	// URL to link to when Kind is KindAnchor
 	Href string
 
 	// List of additional CSS classes to apply to the block
@@ -419,11 +428,8 @@ type PanelBlockProps struct {
 	// Additional arbitrary HTML attributes
 	Attributes templ.Attributes
 
-	// Render as anchor element for clickable blocks
-	IsAnchor bool
-
-	// Render as label element for form controls with checkboxes
-	IsLabel bool
+	// Element kind to render. Defaults to KindDiv.
+	Kind Kind
 
 	// Apply active state styling to the block
 	IsActive bool
@@ -454,7 +460,11 @@ func PanelBlock(props ...PanelBlockProps) templ.Component {
 		templ_7745c5c3_Var13 := templ.GetChildren(ctx)
 		ctx = templ.ClearChildren(ctx)
 		p := propsutil.First(props...)
-		if p.IsAnchor {
+		kind := p.Kind
+		if kind == "" {
+			kind = KindDiv
+		}
+		if kind == KindAnchor {
 			{
 				templ_7745c5c3_ElementWriter := templ_7745c5c3_Buffer
 				templ_7745c5c3_Buffer := templ.GetBuffer()
@@ -471,7 +481,7 @@ func PanelBlock(props ...PanelBlockProps) templ.Component {
 					var templ_7745c5c3_Var14 string
 					templ_7745c5c3_Var14, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/panel/panel.templ`, Line: 179, Col: 13}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/panel/panel.templ`, Line: 190, Col: 13}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var14)
 					if templ_7745c5c3_Err != nil {
@@ -490,7 +500,7 @@ func PanelBlock(props ...PanelBlockProps) templ.Component {
 					var templ_7745c5c3_Var15 string
 					templ_7745c5c3_Var15, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.SafeURL(p.Href)).ResolveURL(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/panel/panel.templ`, Line: 182, Col: 32}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/panel/panel.templ`, Line: 193, Col: 32}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var15)
 					if templ_7745c5c3_Err != nil {
@@ -549,7 +559,7 @@ func PanelBlock(props ...PanelBlockProps) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-		} else if p.IsLabel {
+		} else if kind == KindLabel {
 			{
 				templ_7745c5c3_ElementWriter := templ_7745c5c3_Buffer
 				templ_7745c5c3_Buffer := templ.GetBuffer()
@@ -566,7 +576,7 @@ func PanelBlock(props ...PanelBlockProps) templ.Component {
 					var templ_7745c5c3_Var18 string
 					templ_7745c5c3_Var18, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/panel/panel.templ`, Line: 192, Col: 13}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/panel/panel.templ`, Line: 203, Col: 13}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var18)
 					if templ_7745c5c3_Err != nil {
@@ -642,7 +652,7 @@ func PanelBlock(props ...PanelBlockProps) templ.Component {
 					var templ_7745c5c3_Var21 string
 					templ_7745c5c3_Var21, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/panel/panel.templ`, Line: 202, Col: 13}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/panel/panel.templ`, Line: 213, Col: 13}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var21)
 					if templ_7745c5c3_Err != nil {
@@ -763,7 +773,7 @@ func PanelIcon(props ...PanelIconProps) templ.Component {
 				var templ_7745c5c3_Var25 string
 				templ_7745c5c3_Var25, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/panel/panel.templ`, Line: 238, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/panel/panel.templ`, Line: 249, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var25)
 				if templ_7745c5c3_Err != nil {

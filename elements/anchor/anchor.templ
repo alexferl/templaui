@@ -4,6 +4,7 @@ import (
 	"net/url"
 	"strings"
 
+	"github.com/alexferl/templaui/helpers"
 	propsutil "github.com/alexferl/templaui/internal/props"
 )
 
@@ -33,18 +34,18 @@ const (
 	RelTag        Rel = "tag"        // Tag/keyword for current document
 )
 
-// TextColor represents Bulma text color modifiers for anchors
-type TextColor string
+// TextColor represents Bulma text color helpers.
+type TextColor = helpers.Color
 
 const (
-	HasTextPrimary TextColor = "has-text-primary"
-	HasTextInfo    TextColor = "has-text-info"
-	HasTextSuccess TextColor = "has-text-success"
-	HasTextWarning TextColor = "has-text-warning"
-	HasTextDanger  TextColor = "has-text-danger"
-	HasTextDark    TextColor = "has-text-dark"
-	HasTextLight   TextColor = "has-text-light"
-	HasTextWhite   TextColor = "has-text-white"
+	HasTextPrimary TextColor = helpers.HasTextPrimary
+	HasTextInfo    TextColor = helpers.HasTextInfo
+	HasTextSuccess TextColor = helpers.HasTextSuccess
+	HasTextWarning TextColor = helpers.HasTextWarning
+	HasTextDanger  TextColor = helpers.HasTextDanger
+	HasTextDark    TextColor = helpers.HasTextDark
+	HasTextLight   TextColor = helpers.HasTextLight
+	HasTextWhite   TextColor = helpers.HasTextWhite
 )
 
 // AnchorProps defines properties for anchor elements.

@@ -141,14 +141,16 @@ func GettingStartedPage() templ.Component {
 					}()
 				}
 				ctx = templ.InitializeContext(ctx)
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<p>By default Bulma is loaded from a CDN. Use <code>UseLocalCSS</code> and <code>LocalCSSPath</code> to serve it from your own assets.</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<p>By default Bulma is loaded from a CDN. Set <code>Bulma</code> with <code>BulmaCSSProps</code> to serve it from your own assets.</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				templ_7745c5c3_Err = Snippet(`@templaui.Document(templaui.DocumentProps{
-	Title:        "My App",
-	UseLocalCSS:  true,
-	LocalCSSPath: "/static/css/bulma.min.css",
+	Title: "My App",
+	Bulma: templaui.BulmaCSSProps{
+		UseLocal:  true,
+		LocalPath: "/static/css/bulma.min.css",
+	},
 }) {
 	// ...
 }`).Render(ctx, templ_7745c5c3_Buffer)
@@ -1148,7 +1150,7 @@ func AccessibilityPage() templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 37, "<div class=\"content\"><p>Components render the semantics their markup can carry. Explicit attributes passed through <code>Attributes</code> always win and are never emitted twice.</p><ul><li>Breadcrumb and pagination label their navigation landmarks; navbar, menu and modal accept <code>AriaLabel</code>.</li><li><code>dropdown.DropdownButton</code> renders <code>aria-haspopup</code>, <code>aria-expanded</code> and <code>aria-controls</code>, and the dropdown script keeps the state current.</li><li><code>modal.Modal</code> renders <code>role=\"dialog\"</code> and <code>aria-modal=\"true\"</code>. Set <code>AriaLabel</code> or <code>AriaLabelledBy</code> to name it.</li><li><code>delete.Delete</code> and <code>modal.ModalClose</code> default to \"Delete\" and \"Close\" labels.</li><li>Icons and skeleton placeholders are hidden from screen readers unless you give an icon a label.</li><li>Loading buttons set <code>aria-busy</code>; file name outputs are live regions.</li></ul><p>With <code>IsInteractive</code>, a modal moves focus into the dialog, traps Tab, closes on Escape and restores focus to the element that opened it.</p></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 37, "<div class=\"content\"><p>Components render the semantics their markup can carry. Explicit attributes passed through <code>Attributes</code> always win and are never emitted twice.</p><ul><li>Breadcrumb and pagination label their navigation landmarks; navbar, menu and modal accept <code>AriaLabel</code>.</li><li><code>dropdown.DropdownButton</code> renders <code>aria-haspopup</code>, <code>aria-expanded</code> and <code>aria-controls</code>, and the dropdown script keeps the state current.</li><li><code>modal.Modal</code> renders <code>role=\"dialog\"</code> and <code>aria-modal=\"true\"</code>. Set <code>AriaLabel</code> or <code>AriaLabelledBy</code> to name it.</li><li><code>deletebutton.Delete</code> and <code>modal.ModalClose</code> default to \"Delete\" and \"Close\" labels.</li><li>Icons and skeleton placeholders are hidden from screen readers unless you give an icon a label.</li><li>Loading buttons set <code>aria-busy</code>; file name outputs are live regions.</li></ul><p>With <code>IsInteractive</code>, a modal moves focus into the dialog, traps Tab, closes on Escape and restores focus to the element that opened it.</p></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

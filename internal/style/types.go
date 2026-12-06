@@ -42,3 +42,20 @@ const (
 	IsCentered Alignment = "is-centered" // Center aligned
 	IsRight    Alignment = "is-right"    // Right aligned
 )
+
+// GroupSize is a Bulma size modifier for grouped elements.
+type GroupSize string
+
+const (
+	AreSmall  GroupSize = "are-small"  // Small group items
+	AreMedium GroupSize = "are-medium" // Medium group items
+	AreLarge  GroupSize = "are-large"  // Large group items
+)
+
+// Variant is a light or dark variant of a component's color.
+type Variant string
+
+const (
+	IsLightVariant Variant = "is-light" // Light variant
+	IsDarkVariant  Variant = "is-dark"  // Dark variant
+)

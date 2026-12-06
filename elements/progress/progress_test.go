@@ -6,8 +6,6 @@ import (
 	"testing"
 
 	"github.com/a-h/templ"
-
-	propsutil "github.com/alexferl/templaui/internal/props"
 )
 
 func TestProgress(t *testing.T) {
@@ -53,22 +51,22 @@ func TestProgress(t *testing.T) {
 		},
 		{
 			name:   "Determinate progress (30%)",
-			props:  ProgressProps{Value: propsutil.Some(30)},
+			props:  ProgressProps{Value: 30, HasValue: true},
 			expect: `<progress class="progress" max="100" value="30"></progress>`,
 		},
 		{
 			name:   "Determinate progress with custom max",
-			props:  ProgressProps{Value: propsutil.Some(7), Max: 10},
+			props:  ProgressProps{Value: 7, HasValue: true, Max: 10},
 			expect: `<progress class="progress" max="10" value="7"></progress>`,
 		},
 		{
 			name:   "Zero progress",
-			props:  ProgressProps{Value: propsutil.Some(0)},
+			props:  ProgressProps{Value: 0, HasValue: true},
 			expect: `<progress class="progress" max="100" value="0"></progress>`,
 		},
 		{
 			name:   "Full progress",
-			props:  ProgressProps{Value: propsutil.Some(100)},
+			props:  ProgressProps{Value: 100, HasValue: true},
 			expect: `<progress class="progress" max="100" value="100"></progress>`,
 		},
 		{
@@ -78,7 +76,7 @@ func TestProgress(t *testing.T) {
 		},
 		{
 			name:   "With aria-valuetext",
-			props:  ProgressProps{Value: propsutil.Some(3), Max: 10, AriaValueText: "3 of 10 files"},
+			props:  ProgressProps{Value: 3, HasValue: true, Max: 10, AriaValueText: "3 of 10 files"},
 			expect: `<progress class="progress" max="10" value="3" aria-valuetext="3 of 10 files"></progress>`,
 		},
 		{
@@ -89,11 +87,11 @@ func TestProgress(t *testing.T) {
 		{
 			name: "All fields combined",
 			props: ProgressProps{
-				ID:            "main-progress",
-				Class:         []string{"foo", "bar"},
-				Size:          IsMedium,
-				Color:         IsInfo,
-				Value:         propsutil.Some(75),
+				ID:    "main-progress",
+				Class: []string{"foo", "bar"},
+				Size:  IsMedium,
+				Color: IsInfo,
+				Value: 75, HasValue: true,
 				Max:           100,
 				AriaLabel:     "Download progress",
 				AriaValueText: "75 percent complete",
@@ -191,32 +189,32 @@ func TestProgressValues(t *testing.T) {
 		},
 		{
 			name:   "Zero progress",
-			props:  ProgressProps{Value: propsutil.Some(0)},
+			props:  ProgressProps{Value: 0, HasValue: true},
 			expect: `<progress class="progress" max="100" value="0"></progress>`,
 		},
 		{
 			name:   "25% progress",
-			props:  ProgressProps{Value: propsutil.Some(25)},
+			props:  ProgressProps{Value: 25, HasValue: true},
 			expect: `<progress class="progress" max="100" value="25"></progress>`,
 		},
 		{
 			name:   "50% progress",
-			props:  ProgressProps{Value: propsutil.Some(50)},
+			props:  ProgressProps{Value: 50, HasValue: true},
 			expect: `<progress class="progress" max="100" value="50"></progress>`,
 		},
 		{
 			name:   "100% progress",
-			props:  ProgressProps{Value: propsutil.Some(100)},
+			props:  ProgressProps{Value: 100, HasValue: true},
 			expect: `<progress class="progress" max="100" value="100"></progress>`,
 		},
 		{
 			name:   "Custom max (3 of 5)",
-			props:  ProgressProps{Value: propsutil.Some(3), Max: 5},
+			props:  ProgressProps{Value: 3, HasValue: true, Max: 5},
 			expect: `<progress class="progress" max="5" value="3"></progress>`,
 		},
 		{
 			name:   "Custom max (7 of 10)",
-			props:  ProgressProps{Value: propsutil.Some(7), Max: 10},
+			props:  ProgressProps{Value: 7, HasValue: true, Max: 10},
 			expect: `<progress class="progress" max="10" value="7"></progress>`,
 		},
 		{
@@ -288,33 +286,21 @@ func TestProgressAccessibility(t *testing.T) {
 	}
 }
 
-// Helper function for creating pointer values in tests
-func intPtr(i int) *int {
-	return &i
-}
-
-func TestProgressWithHelperFunction(t *testing.T) {
+func TestProgressIndeterminate(t *testing.T) {
 	tests := []struct {
 		name   string
-		value  *int
+		props  ProgressProps
 		expect string
 	}{
-		{
-			name:   "Using helper - nil value",
-			value:  nil,
-			expect: `<progress class="progress" max="100"></progress>`,
-		},
-		{
-			name:   "Using helper - 45% progress",
-			value:  intPtr(45),
-			expect: `<progress class="progress" max="100" value="45"></progress>`,
-		},
+		{"Unset value", ProgressProps{}, `<progress class="progress" max="100"></progress>`},
+		{"Value without HasValue", ProgressProps{Value: 45}, `<progress class="progress" max="100"></progress>`},
+		{"Explicit zero", ProgressProps{Value: 0, HasValue: true}, `<progress class="progress" max="100" value="0"></progress>`},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			var buf strings.Builder
-			err := Progress(ProgressProps{Value: tt.value}).Render(context.Background(), &buf)
+			err := Progress(tt.props).Render(context.Background(), &buf)
 			if err != nil {
 				t.Fatalf("render failed: %v", err)
 			}

@@ -16,7 +16,7 @@ import (
 	"github.com/alexferl/templaui/form/file"
 	"github.com/alexferl/templaui/form/input"
 	"github.com/alexferl/templaui/form/radio"
-	"github.com/alexferl/templaui/form/selectbox"
+	"github.com/alexferl/templaui/form/selectfield"
 	"github.com/alexferl/templaui/form/textarea"
 )
 
@@ -502,7 +502,7 @@ func FormPage() templ.Component {
 									}
 									return nil
 								})
-								templ_7745c5c3_Err = selectbox.Option(selectbox.OptionProps{Value: "go"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var25), templ_7745c5c3_Buffer)
+								templ_7745c5c3_Err = selectfield.Option(selectfield.OptionProps{Value: "go"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var25), templ_7745c5c3_Buffer)
 								if templ_7745c5c3_Err != nil {
 									return templ_7745c5c3_Err
 								}
@@ -524,7 +524,7 @@ func FormPage() templ.Component {
 									}
 									return nil
 								})
-								templ_7745c5c3_Err = selectbox.Option(selectbox.OptionProps{Value: "rust"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var26), templ_7745c5c3_Buffer)
+								templ_7745c5c3_Err = selectfield.Option(selectfield.OptionProps{Value: "rust"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var26), templ_7745c5c3_Buffer)
 								if templ_7745c5c3_Err != nil {
 									return templ_7745c5c3_Err
 								}
@@ -546,19 +546,19 @@ func FormPage() templ.Component {
 									}
 									return nil
 								})
-								templ_7745c5c3_Err = selectbox.Option(selectbox.OptionProps{Value: "zig"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var27), templ_7745c5c3_Buffer)
+								templ_7745c5c3_Err = selectfield.Option(selectfield.OptionProps{Value: "zig"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var27), templ_7745c5c3_Buffer)
 								if templ_7745c5c3_Err != nil {
 									return templ_7745c5c3_Err
 								}
 								return nil
 							})
-							templ_7745c5c3_Err = selectbox.SelectElement(selectbox.SelectElementProps{ID: "country", Name: "country"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var24), templ_7745c5c3_Buffer)
+							templ_7745c5c3_Err = selectfield.SelectElement(selectfield.SelectElementProps{ID: "country", Name: "country"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var24), templ_7745c5c3_Buffer)
 							if templ_7745c5c3_Err != nil {
 								return templ_7745c5c3_Err
 							}
 							return nil
 						})
-						templ_7745c5c3_Err = selectbox.Select().Render(templ.WithChildren(ctx, templ_7745c5c3_Var23), templ_7745c5c3_Buffer)
+						templ_7745c5c3_Err = selectfield.Select().Render(templ.WithChildren(ctx, templ_7745c5c3_Var23), templ_7745c5c3_Buffer)
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}

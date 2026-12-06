@@ -46,8 +46,8 @@ type IconProps struct {
 	// Additional arbitrary HTML attributes
 	Attributes templ.Attributes
 
-	// Icon color using Bulma color helpers
-	Color helpers.Color
+	// Text color using Bulma color helpers
+	TextColor helpers.Color
 
 	// Size of the icon container (small, default, medium, large)
 	Size Size
@@ -115,7 +115,7 @@ func Icon(props ...IconProps) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var3 = []any{style.New("icon").Add(p.Color, p.Color != "").Add(p.Size, p.Size != "").Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String()}
+			var templ_7745c5c3_Var3 = []any{style.New("icon").Add(p.TextColor, p.TextColor != "").Add(p.Size, p.Size != "").Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String()}
 			templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var3...)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
@@ -203,8 +203,8 @@ type IconTextProps struct {
 	// Additional arbitrary HTML attributes
 	Attributes templ.Attributes
 
-	// Color for both icons and text using Bulma color helpers
-	Color helpers.Color
+	// Text color for both icons and text using Bulma color helpers
+	TextColor helpers.Color
 
 	// Size for the icon containers within the text group
 	Size Size
@@ -267,7 +267,7 @@ func IconText(props ...IconTextProps) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var8 = []any{style.New("icon-text").Add(p.Color, p.Color != "").Add(p.Size, p.Size != "").AddAll(p.Class).String()}
+			var templ_7745c5c3_Var8 = []any{style.New("icon-text").Add(p.TextColor, p.TextColor != "").Add(p.Size, p.Size != "").AddAll(p.Class).String()}
 			templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var8...)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err

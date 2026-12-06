@@ -31,12 +31,22 @@ const (
 	IsWhite   Color = style.IsWhite   // White tag
 )
 
-// TagsSize represents size modifiers for tag groups
-type TagsSize string
+// TagsSize represents size modifiers for tag groups.
+type TagsSize = style.GroupSize
 
 const (
-	AreMedium TagsSize = "are-medium" // All tags in group are medium
-	AreLarge  TagsSize = "are-large"  // All tags in group are large
+	AreSmall  TagsSize = style.AreSmall  // All tags in group are small
+	AreMedium TagsSize = style.AreMedium // All tags in group are medium
+	AreLarge  TagsSize = style.AreLarge  // All tags in group are large
+)
+
+// Kind represents the HTML element a tag renders as.
+type Kind string
+
+const (
+	KindSpan   Kind = "span"   // Render as <span> (default)
+	KindAnchor Kind = "a"      // Render as <a>
+	KindButton Kind = "button" // Render as <button>
 )
 
 // Alignment represents tag group alignment options
@@ -63,17 +73,11 @@ type TagProps struct {
 	// Additional arbitrary HTML attributes
 	Attributes templ.Attributes
 
+	// Element kind to render. Defaults to KindSpan.
+	Kind Kind
+
 	// Tag color variant (primary, success, danger, etc.)
 	Color Color
-
-	// Use light version of the selected color
-	IsLightVariant bool
-
-	// Render as <a> element instead of <span>
-	IsAnchor bool
-
-	// Render as <button> element instead of <span>
-	IsButton bool
 
 	// Include a delete button inside the tag for removal
 	HasDelete bool
@@ -106,16 +110,18 @@ type TagProps struct {
 // Supports interactive features like hover effects and delete functionality.
 templ Tag(props ...TagProps) {
 	{{ p := propsutil.First(props...) }}
-	if p.IsButton {
+	{{ kind := p.Kind }}
+	{{if kind == "" {
+	kind = KindSpan
+}
+	}}
+	{{ class := style.New("tag").Add(p.Size, p.Size != "").Add(p.Color, p.Color != "").Add("is-delete", p.IsDelete).Add("is-rounded", p.IsRounded).Add("is-hoverable", p.IsHoverable).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String() }}
+	if kind == KindButton {
 		<button
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			if p.Color == IsLight {
-				class={ style.New("tag", "is-light").Add(p.Size, p.Size != "").Add("is-delete", p.IsDelete).Add("is-rounded", p.IsRounded).Add("is-hoverable", p.IsHoverable).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String() }
-			} else {
-				class={ style.New("tag").Add(p.Size, p.Size != "").Add(p.Color, p.Color != "").Add("is-light", p.IsLightVariant).Add("is-delete", p.IsDelete).Add("is-rounded", p.IsRounded).Add("is-hoverable", p.IsHoverable).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String() }
-			}
+			class={ class }
 			{ p.Attributes... }
 		>
 			if !p.IsDelete {
@@ -132,16 +138,12 @@ templ Tag(props ...TagProps) {
 				></button>
 			}
 		</button>
-	} else if p.IsAnchor {
+	} else if kind == KindAnchor {
 		<a
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			if p.Color == IsLight {
-				class={ style.New("tag", "is-light").Add(p.Size, p.Size != "").Add("is-delete", p.IsDelete).Add("is-rounded", p.IsRounded).Add("is-hoverable", p.IsHoverable).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String() }
-			} else {
-				class={ style.New("tag").Add(p.Size, p.Size != "").Add(p.Color, p.Color != "").Add("is-light", p.IsLightVariant).Add("is-delete", p.IsDelete).Add("is-rounded", p.IsRounded).Add("is-hoverable", p.IsHoverable).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String() }
-			}
+			class={ class }
 			{ p.Attributes... }
 		>
 			if !p.IsDelete {
@@ -163,11 +165,7 @@ templ Tag(props ...TagProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			if p.Color == IsLight {
-				class={ style.New("tag", "is-light").Add(p.Size, p.Size != "").Add("is-delete", p.IsDelete).Add("is-rounded", p.IsRounded).Add("is-hoverable", p.IsHoverable).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String() }
-			} else {
-				class={ style.New("tag").Add(p.Size, p.Size != "").Add(p.Color, p.Color != "").Add("is-light", p.IsLightVariant).Add("is-delete", p.IsDelete).Add("is-rounded", p.IsRounded).Add("is-hoverable", p.IsHoverable).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String() }
-			}
+			class={ class }
 			{ p.Attributes... }
 		>
 			if !p.IsDelete {

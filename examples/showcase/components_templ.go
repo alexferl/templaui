@@ -16,7 +16,7 @@ import (
 	"github.com/alexferl/templaui/components/pagination"
 	"github.com/alexferl/templaui/components/panel"
 	"github.com/alexferl/templaui/components/tabs"
-	"github.com/alexferl/templaui/elements/delete"
+	"github.com/alexferl/templaui/elements/deletebutton"
 	"github.com/alexferl/templaui/elements/icon"
 	"github.com/alexferl/templaui/elements/title"
 )
@@ -183,7 +183,7 @@ func ComponentsPage() templ.Component {
 								}()
 							}
 							ctx = templ.InitializeContext(ctx)
-							templ_7745c5c3_Err = delete.Delete().Render(ctx, templ_7745c5c3_Buffer)
+							templ_7745c5c3_Err = deletebutton.Delete().Render(ctx, templ_7745c5c3_Buffer)
 							if templ_7745c5c3_Err != nil {
 								return templ_7745c5c3_Err
 							}
@@ -796,7 +796,7 @@ func ComponentsPage() templ.Component {
 						}
 						return nil
 					})
-					templ_7745c5c3_Err = panel.PanelBlock(panel.PanelBlockProps{IsAnchor: true, Href: "#"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var37), templ_7745c5c3_Buffer)
+					templ_7745c5c3_Err = panel.PanelBlock(panel.PanelBlockProps{Kind: panel.KindAnchor, Href: "#"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var37), templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}

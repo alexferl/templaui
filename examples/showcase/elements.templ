@@ -8,7 +8,7 @@ import (
 	"github.com/alexferl/templaui/elements/box"
 	"github.com/alexferl/templaui/elements/button"
 	"github.com/alexferl/templaui/elements/content"
-	"github.com/alexferl/templaui/elements/delete"
+	"github.com/alexferl/templaui/elements/deletebutton"
 	"github.com/alexferl/templaui/elements/div"
 	"github.com/alexferl/templaui/elements/icon"
 	"github.com/alexferl/templaui/elements/image"
@@ -67,7 +67,7 @@ templ ElementsPage() {
 				@tag.Tag(tag.TagProps{Color: tag.IsPrimary}) {
 					Go
 				}
-				@tag.Tag(tag.TagProps{Color: tag.IsInfo, IsLightVariant: true}) {
+				@tag.Tag(tag.TagProps{Color: tag.IsLight}) {
 					templ
 				}
 				@tag.Tag(tag.TagProps{Color: tag.IsSuccess, HasDelete: true}) {
@@ -107,7 +107,8 @@ templ ElementsPage() {
 
 		@Demo(DemoProps{Title: "Progress", Code: progressSnippet}) {
 			@progress.Progress(progress.ProgressProps{
-				Value:     new(65),
+				Value:      65,
+				HasValue:   true,
 				AriaLabel: "Example progress",
 				Color:     progress.IsPrimary,
 			})
@@ -124,7 +125,7 @@ templ ElementsPage() {
 
 		@Demo(DemoProps{Title: "Icons", Code: iconSnippet}) {
 			<div class="is-flex is-align-items-center is-gap-4">
-				@icon.Icon(icon.IconProps{Color: helpers.IsPrimary, Size: icon.IsMedium}) {
+				@icon.Icon(icon.IconProps{TextColor: helpers.IsPrimary, Size: icon.IsMedium}) {
 					<i class="bx bx-home"></i>
 				}
 				@icon.IconText() {
@@ -139,8 +140,8 @@ templ ElementsPage() {
 		@Demo(DemoProps{Title: "Loader and delete", Code: loaderSnippet}) {
 			<div class="is-flex is-align-items-center is-gap-4">
 				@loader.Loader()
-				@delete.Delete()
-				@delete.Delete(delete.DeleteProps{Size: delete.IsLarge, AriaLabel: "Remove item"})
+				@deletebutton.Delete()
+				@deletebutton.Delete(deletebutton.DeleteProps{Size: deletebutton.IsLarge, AriaLabel: "Remove item"})
 			</div>
 		}
 

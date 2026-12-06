@@ -42,17 +42,17 @@ func TestIcon(t *testing.T) {
 		},
 		{
 			name:   "With color",
-			props:  IconProps{Color: helpers.IsPrimary},
+			props:  IconProps{TextColor: helpers.IsPrimary},
 			expect: `<span class="icon is-primary" aria-hidden="true"></span>`,
 		},
 		{
 			name:   "With danger color",
-			props:  IconProps{Color: helpers.IsDanger},
+			props:  IconProps{TextColor: helpers.IsDanger},
 			expect: `<span class="icon is-danger" aria-hidden="true"></span>`,
 		},
 		{
 			name:   "With color and size",
-			props:  IconProps{Color: helpers.IsSuccess, Size: IsLarge},
+			props:  IconProps{TextColor: helpers.IsSuccess, Size: IsLarge},
 			expect: `<span class="icon is-success is-large" aria-hidden="true"></span>`,
 		},
 		{
@@ -65,7 +65,7 @@ func TestIcon(t *testing.T) {
 			props: IconProps{
 				ID:         "main-icon",
 				Class:      []string{"foo", "bar"},
-				Color:      helpers.IsWarning,
+				TextColor:  helpers.IsWarning,
 				Size:       IsMedium,
 				Attributes: templ.Attributes{"aria-hidden": "true"},
 			},
@@ -116,12 +116,12 @@ func TestIconText(t *testing.T) {
 		},
 		{
 			name:   "With color",
-			props:  IconTextProps{Color: helpers.IsInfo},
+			props:  IconTextProps{TextColor: helpers.IsInfo},
 			expect: `<span class="icon-text is-info"></span>`,
 		},
 		{
 			name:   "With color and size",
-			props:  IconTextProps{Color: helpers.IsDark, Size: IsSmall},
+			props:  IconTextProps{TextColor: helpers.IsDark, Size: IsSmall},
 			expect: `<span class="icon-text is-dark is-small"></span>`,
 		},
 		{
@@ -129,7 +129,7 @@ func TestIconText(t *testing.T) {
 			props: IconTextProps{
 				ID:         "text-icon",
 				Class:      []string{"inline", "aligned"},
-				Color:      helpers.IsLink,
+				TextColor:  helpers.IsLink,
 				Size:       IsMedium,
 				Attributes: templ.Attributes{"data-inline": "true"},
 			},

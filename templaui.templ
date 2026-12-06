@@ -19,10 +19,9 @@ type DocumentProps struct {
 	Favicon string
 	// If true, completely omits favicon link tag instead of using data: URI fallback
 	NoFavicon bool
-	// If true, loads Bulma CSS from local file instead of CDN
-	UseLocalCSS bool
-	// Custom path for local Bulma CSS file
-	LocalCSSPath string
+	// Bulma configures how Bulma's stylesheet is loaded. The zero value
+	// loads the built-in version from Bulma's CDN.
+	Bulma BulmaCSSProps
 	// Character encoding (defaults to "UTF-8")
 	Charset string
 	// Viewport meta tag content (defaults to responsive viewport)
@@ -92,11 +91,7 @@ templ Document(props DocumentProps, headContents ...templ.Component) {
 				Theme:       p.BrowserThemeColor,
 				ColorScheme: p.ColorScheme,
 			})
-			@BulmaCSS(BulmaCSSProps{
-				UseLocal:  p.UseLocalCSS,
-				LocalPath: p.LocalCSSPath,
-				Preload:   true,
-			})
+			@BulmaCSS(p.Bulma)
 			// Include any additional head content passed as parameters
 			for _, content := range headContents {
 				@content

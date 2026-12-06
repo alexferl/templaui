@@ -1,4 +1,4 @@
-package selectbox
+package selectfield
 
 import (
 	"context"

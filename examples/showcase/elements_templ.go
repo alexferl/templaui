@@ -17,7 +17,7 @@ import (
 	"github.com/alexferl/templaui/elements/box"
 	"github.com/alexferl/templaui/elements/button"
 	"github.com/alexferl/templaui/elements/content"
-	"github.com/alexferl/templaui/elements/delete"
+	"github.com/alexferl/templaui/elements/deletebutton"
 	"github.com/alexferl/templaui/elements/div"
 	"github.com/alexferl/templaui/elements/icon"
 	"github.com/alexferl/templaui/elements/image"
@@ -356,7 +356,7 @@ func ElementsPage() templ.Component {
 						}
 						return nil
 					})
-					templ_7745c5c3_Err = tag.Tag(tag.TagProps{Color: tag.IsInfo, IsLightVariant: true}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var17), templ_7745c5c3_Buffer)
+					templ_7745c5c3_Err = tag.Tag(tag.TagProps{Color: tag.IsLight}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var17), templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -577,7 +577,8 @@ func ElementsPage() templ.Component {
 				}
 				ctx = templ.InitializeContext(ctx)
 				templ_7745c5c3_Err = progress.Progress(progress.ProgressProps{
-					Value:     new(65),
+					Value:     65,
+					HasValue:  true,
 					AriaLabel: "Example progress",
 					Color:     progress.IsPrimary,
 				}).Render(ctx, templ_7745c5c3_Buffer)
@@ -657,7 +658,7 @@ func ElementsPage() templ.Component {
 					}
 					return nil
 				})
-				templ_7745c5c3_Err = icon.Icon(icon.IconProps{Color: helpers.IsPrimary, Size: icon.IsMedium}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var30), templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = icon.Icon(icon.IconProps{TextColor: helpers.IsPrimary, Size: icon.IsMedium}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var30), templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -735,11 +736,11 @@ func ElementsPage() templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = delete.Delete().Render(ctx, templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = deletebutton.Delete().Render(ctx, templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = delete.Delete(delete.DeleteProps{Size: delete.IsLarge, AriaLabel: "Remove item"}).Render(ctx, templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = deletebutton.Delete(deletebutton.DeleteProps{Size: deletebutton.IsLarge, AriaLabel: "Remove item"}).Render(ctx, templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -1227,7 +1228,7 @@ func ElementsPage() templ.Component {
 									var templ_7745c5c3_Var58 string
 									templ_7745c5c3_Var58, templ_7745c5c3_Err = templ.JoinStringErrs(p.Name)
 									if templ_7745c5c3_Err != nil {
-										return templ.Error{Err: templ_7745c5c3_Err, FileName: `examples/showcase/elements.templ`, Line: 225, Col: 16}
+										return templ.Error{Err: templ_7745c5c3_Err, FileName: `examples/showcase/elements.templ`, Line: 226, Col: 16}
 									}
 									_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var58))
 									if templ_7745c5c3_Err != nil {
@@ -1254,7 +1255,7 @@ func ElementsPage() templ.Component {
 									var templ_7745c5c3_Var60 string
 									templ_7745c5c3_Var60, templ_7745c5c3_Err = templ.JoinStringErrs(p.Role)
 									if templ_7745c5c3_Err != nil {
-										return templ.Error{Err: templ_7745c5c3_Err, FileName: `examples/showcase/elements.templ`, Line: 228, Col: 16}
+										return templ.Error{Err: templ_7745c5c3_Err, FileName: `examples/showcase/elements.templ`, Line: 229, Col: 16}
 									}
 									_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var60))
 									if templ_7745c5c3_Err != nil {

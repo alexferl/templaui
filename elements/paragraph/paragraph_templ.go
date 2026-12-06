@@ -12,6 +12,7 @@ import templruntime "github.com/a-h/templ/runtime"
 import (
 	"strings"
 
+	"github.com/alexferl/templaui/helpers"
 	propsutil "github.com/alexferl/templaui/internal/props"
 	style "github.com/alexferl/templaui/internal/style"
 )
@@ -29,17 +30,18 @@ const (
 	IsSize7 Size = "is-size-7" // 0.75rem
 )
 
-// TextColor represents Bulma text color modifiers
-type TextColor string
+// TextColor represents Bulma text color helpers.
+type TextColor = helpers.Color
 
 const (
-	HasTextPrimary TextColor = "has-text-primary"
-	HasTextInfo    TextColor = "has-text-info"
-	HasTextSuccess TextColor = "has-text-success"
-	HasTextWarning TextColor = "has-text-warning"
-	HasTextDanger  TextColor = "has-text-danger"
-	HasTextDark    TextColor = "has-text-dark"
-	HasTextLight   TextColor = "has-text-light"
+	HasTextPrimary TextColor = helpers.HasTextPrimary
+	HasTextInfo    TextColor = helpers.HasTextInfo
+	HasTextSuccess TextColor = helpers.HasTextSuccess
+	HasTextWarning TextColor = helpers.HasTextWarning
+	HasTextDanger  TextColor = helpers.HasTextDanger
+	HasTextDark    TextColor = helpers.HasTextDark
+	HasTextLight   TextColor = helpers.HasTextLight
+	HasTextWhite   TextColor = helpers.HasTextWhite
 )
 
 // ParagraphProps defines properties for paragraph elements.
@@ -105,7 +107,7 @@ func Paragraph(props ...ParagraphProps) templ.Component {
 				var templ_7745c5c3_Var2 string
 				templ_7745c5c3_Var2, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/paragraph/paragraph.templ`, Line: 72, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/paragraph/paragraph.templ`, Line: 74, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var2)
 				if templ_7745c5c3_Err != nil {

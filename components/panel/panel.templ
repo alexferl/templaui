@@ -137,6 +137,15 @@ templ PanelTabs(props ...PanelTabsProps) {
 	</p>
 }
 
+// Kind represents the HTML element a panel block renders as.
+type Kind string
+
+const (
+	KindDiv    Kind = "div"    // Render as <div> (default)
+	KindAnchor Kind = "a"      // Render as <a>
+	KindLabel  Kind = "label"  // Render as <label>
+)
+
 // PanelBlockProps defines configuration for panel content blocks.
 // Use this type to configure .panel-block elements which serve as
 // versatile containers for panel content. Can render as div, anchor,
@@ -146,7 +155,7 @@ type PanelBlockProps struct {
 	// Optional HTML id attribute for the panel block
 	ID string
 
-	// URL to link to when IsAnchor is set
+	// URL to link to when Kind is KindAnchor
 	Href string
 
 	// List of additional CSS classes to apply to the block
@@ -155,11 +164,8 @@ type PanelBlockProps struct {
 	// Additional arbitrary HTML attributes
 	Attributes templ.Attributes
 
-	// Render as anchor element for clickable blocks
-	IsAnchor bool
-
-	// Render as label element for form controls with checkboxes
-	IsLabel bool
+	// Element kind to render. Defaults to KindDiv.
+	Kind Kind
 
 	// Apply active state styling to the block
 	IsActive bool
@@ -173,7 +179,12 @@ type PanelBlockProps struct {
 // active state styling and can function as clickable or form elements.
 templ PanelBlock(props ...PanelBlockProps) {
 	{{ p := propsutil.First(props...) }}
-	if p.IsAnchor {
+	{{ kind := p.Kind }}
+	{{if kind == "" {
+	kind = KindDiv
+}
+	}}
+	if kind == KindAnchor {
 		<a
 			if p.ID != "" {
 				id={ p.ID }
@@ -186,7 +197,7 @@ templ PanelBlock(props ...PanelBlockProps) {
 		>
 			{ children... }
 		</a>
-	} else if p.IsLabel {
+	} else if kind == KindLabel {
 		<label
 			if p.ID != "" {
 				id={ p.ID }

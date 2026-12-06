@@ -7,7 +7,7 @@ import (
 	"github.com/alexferl/templaui/components/pagination"
 	"github.com/alexferl/templaui/components/panel"
 	"github.com/alexferl/templaui/components/tabs"
-	"github.com/alexferl/templaui/elements/delete"
+	"github.com/alexferl/templaui/elements/deletebutton"
 	"github.com/alexferl/templaui/elements/icon"
 	"github.com/alexferl/templaui/elements/title"
 )
@@ -46,7 +46,7 @@ templ ComponentsPage() {
 						Card title
 					}
 					@card.CardHeaderIcon() {
-						@delete.Delete()
+						@deletebutton.Delete()
 					}
 				}
 				@card.CardContent() {
@@ -138,7 +138,7 @@ templ ComponentsPage() {
 					}
 					templaui
 				}
-				@panel.PanelBlock(panel.PanelBlockProps{IsAnchor: true, Href: "#"}) {
+				@panel.PanelBlock(panel.PanelBlockProps{Kind: panel.KindAnchor, Href: "#"}) {
 					@panel.PanelIcon() {
 						@icon.Icon(icon.IconProps{Size: icon.IsSmall}) {
 							<i class="bx bx-star"></i>

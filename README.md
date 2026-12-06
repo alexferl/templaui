@@ -93,9 +93,9 @@ TemplaUI implements the full Bulma 1.0.4 feature set:
 
 | Category | Packages |
 |---|---|
-| Elements | `block`, `box`, `button`, `content`, `delete`, `icon`, `image`, `loader`, `notification`, `paragraph`, `progress`, `skeleton`, `table`, `tag`, `title` |
+| Elements | `block`, `box`, `button`, `content`, `deletebutton`, `icon`, `image`, `loader`, `notification`, `paragraph`, `progress`, `skeleton`, `table`, `tag`, `title` |
 | Components | `breadcrumb`, `card`, `dropdown`, `menu`, `message`, `modal`, `navbar`, `pagination`, `panel`, `tabs` |
-| Form | `checkbox`, `file`, `input`, `radio`, `selectbox`, `textarea` plus `control`, `field`, `fieldset`, `label`, `help` |
+| Form | `checkbox`, `file`, `input`, `radio`, `selectfield`, `textarea` plus `control`, `field`, `fieldset`, `label`, `help` |
 | Columns & Grid | `columns`, `grid` (smart grid, fixed grid, cells) |
 | Layout | `container`, `footer`, `hero`, `level`, `media`, `section` |
 | Helpers | `color`, `spacing`, `typography`, `visibility`, `flexbox`, `other`, `aspect-ratio`, `border`, `float`, `gap`, `overflow`, `position`, `palette`, `navbar` |
@@ -107,9 +107,9 @@ class fixture when updating Bulma.
 
 ### Shared style types
 
-`Color`, `Size`, and `Alignment` are defined once in `internal/style`.
-Component packages alias them, so their values are interchangeable, and each
-package keeps its usual constant names:
+`Color`, `Size`, `Alignment`, `GroupSize`, and `Variant` are defined once in
+`internal/style`. Component packages alias them, so their values are
+interchangeable, and each package keeps its usual constant names:
 
 ```go
 button.Button(button.ButtonProps{Color: tag.IsPrimary}) { Save }
@@ -237,7 +237,7 @@ Components render the semantics their markup can carry:
 - `modal.Modal` renders `role="dialog"` and `aria-modal="true"`; set
   `AriaLabel` or `AriaLabelledBy` to name the dialog. With `IsInteractive`,
   it moves focus inside, traps Tab, closes on Escape, and restores focus.
-- `delete.Delete` and `modal.ModalClose` default to the accessible labels
+- `deletebutton.Delete` and `modal.ModalClose` default to the accessible labels
   "Delete" and "Close"; override them with `AriaLabel`.
 - `icon.Icon` and `form.Icon` are decorative by default (`aria-hidden`);
   give them an `AriaLabel` when they convey meaning. Skeleton placeholders

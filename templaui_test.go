@@ -37,8 +37,7 @@ func TestDocument(t *testing.T) {
 				Description:       "Test description",
 				Lang:              "es",
 				Favicon:           "/favicon.ico",
-				UseLocalCSS:       true,
-				LocalCSSPath:      "/css/custom.css",
+				Bulma:             BulmaCSSProps{UseLocal: true, LocalPath: "/css/custom.css"},
 				Charset:           "UTF-8",
 				Viewport:          "width=device-width, initial-scale=1.0",
 				BrowserThemeColor: "#ff3860",
@@ -59,8 +58,8 @@ func TestDocument(t *testing.T) {
 		{
 			name: "With local CSS default path",
 			props: DocumentProps{
-				Title:       "Test",
-				UseLocalCSS: true,
+				Title: "Test",
+				Bulma: BulmaCSSProps{UseLocal: true},
 			},
 			contains: []string{
 				`<title>Test</title>`,
