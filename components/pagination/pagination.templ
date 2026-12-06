@@ -82,7 +82,9 @@ templ Pagination(props ...PaginationProps) {
 			id={ p.ID }
 		}
 		class={ style.New("pagination").Add(p.Size, p.Size != "").Add(p.Alignment, p.Alignment != "").Add("is-disabled", p.IsDisabled).Add("is-rounded", p.IsRounded).Add("is-active", p.IsActive).Add("is-current", p.IsCurrent).Add("is-focused", p.IsFocused).Add("is-selected", p.IsSelected).AddAll(p.Class).String() }
-		role="navigation"
+		if !propsutil.Has(p.Attributes, "role") {
+			role="navigation"
+		}
 		if label != "" {
 			aria-label={ label }
 		}
@@ -99,6 +101,9 @@ templ Pagination(props ...PaginationProps) {
 type PaginationPreviousProps struct {
 	// Optional HTML id attribute for the previous button
 	ID string
+
+	// URL to link to
+	Href string
 
 	// List of additional CSS classes to apply to the button
 	Class []string
@@ -122,6 +127,9 @@ templ PaginationPrevious(props ...PaginationPreviousProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
+		if p.Href != "" {
+			href={ templ.SafeURL(p.Href) }
+		}
 		class={ style.New("pagination-previous").AddAll(p.Class).String() }
 		if p.IsDisabled {
 			disabled
@@ -139,6 +147,9 @@ templ PaginationPrevious(props ...PaginationPreviousProps) {
 type PaginationNextProps struct {
 	// Optional HTML id attribute for the next button
 	ID string
+
+	// URL to link to
+	Href string
 
 	// List of additional CSS classes to apply to the button
 	Class []string
@@ -161,6 +172,9 @@ templ PaginationNext(props ...PaginationNextProps) {
 	<a
 		if p.ID != "" {
 			id={ p.ID }
+		}
+		if p.Href != "" {
+			href={ templ.SafeURL(p.Href) }
 		}
 		class={ style.New("pagination-next").AddAll(p.Class).String() }
 		if p.IsDisabled {
@@ -214,6 +228,9 @@ type PaginationLinkProps struct {
 	// Optional HTML id attribute for the page link
 	ID string
 
+	// URL to link to
+	Href string
+
 	// List of additional CSS classes to apply to the link
 	Class []string
 
@@ -244,6 +261,9 @@ templ PaginationLink(props ...PaginationLinkProps) {
 	<a
 		if p.ID != "" {
 			id={ p.ID }
+		}
+		if p.Href != "" {
+			href={ templ.SafeURL(p.Href) }
 		}
 		class={ style.New("pagination-link").Add("is-active", p.IsActive).Add("is-current", p.IsCurrent).Add("is-focused", p.IsFocused).Add("is-selected", p.IsSelected).AddAll(p.Class).String() }
 		if p.IsCurrent {

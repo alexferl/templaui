@@ -151,8 +151,6 @@ func TestTabsConstants(t *testing.T) {
 	}{
 		{IsCentered, "is-centered"},
 		{IsRight, "is-right"},
-		{IsCenter, "is-center"},
-		{IsLeft, "is-left"},
 	}
 	for _, tt := range alignTests {
 		if string(tt.align) != tt.want {

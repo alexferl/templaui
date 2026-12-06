@@ -1,6 +1,10 @@
 package templaui
 
-import propsutil "github.com/alexferl/templaui/internal/props"
+import (
+	"strings"
+
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // DocumentProps defines the properties for a complete HTML document with Bulma CSS integration.
 // This is the primary structure for creating full HTML documents with sensible defaults.
@@ -15,35 +19,31 @@ type DocumentProps struct {
 	Favicon string
 	// If true, completely omits favicon link tag instead of using data: URI fallback
 	NoFavicon bool
-	// If true, loads Bulma CSS from local file instead of CDN
-	UseLocalCSS bool
-	// Custom path for local Bulma CSS file
-	LocalCSSPath string
+	// Bulma configures how Bulma's stylesheet is loaded. The zero value
+	// loads the built-in version from Bulma's CDN.
+	Bulma BulmaCSSProps
 	// Character encoding (defaults to "UTF-8")
 	Charset string
 	// Viewport meta tag content (defaults to responsive viewport)
 	Viewport string
-	// Theme color for mobile browsers (defaults to Bulma's primary color #00d1b2)
-	Theme string
+	// Browser theme color for mobile browsers (defaults to Bulma's primary color #00d1b2)
+	BrowserThemeColor string
 	// Color scheme support (defaults to "light dark")
 	ColorScheme string
-	// CSS classes to apply to body element
-	BodyClass string
-	// Additional attributes for body element
-	BodyAttrs templ.Attributes
+	// CSS classes to apply to the body element
+	BodyClass []string
+	// Additional attributes for the body element
+	BodyAttributes templ.Attributes
 	// Bulma color theme: "light" or "dark". Sets the data-theme attribute
-	// on the html element.
+	// on the html element. Leave empty to follow the browser's
+	// prefers-color-scheme preference.
 	DataTheme string
 	// Bulma theme treatment: "default", "dark", "light", "light-dark",
 	// or "dark-light". Sets the data-theme-treatment attribute on the html
 	// element, which controls how nested themes behave.
 	ThemeTreatment string
-	// If true, enables Bulma's automatic dark mode via prefers-color-scheme.
-	// Sets data-theme="light" so the dark scheme is applied by the
-	// browser's color-scheme preference.
-	AutoDarkMode bool
 	// Additional attributes for the html element
-	HTMLAttrs templ.Attributes
+	HTMLAttributes templ.Attributes
 }
 
 // Document generates a complete HTML document with Bulma CSS integration.
@@ -69,10 +69,6 @@ templ Document(props DocumentProps, headContents ...templ.Component) {
 	p.Viewport = "width=device-width, initial-scale=1.0"
 }
 	}}
-	{{if p.AutoDarkMode && p.DataTheme == "" {
-	p.DataTheme = "light"
-}
-	}}
 	<!DOCTYPE html>
 	<html
 		lang={ p.Lang }
@@ -82,7 +78,7 @@ templ Document(props DocumentProps, headContents ...templ.Component) {
 		if p.ThemeTreatment != "" {
 			data-theme-treatment={ p.ThemeTreatment }
 		}
-		{ p.HTMLAttrs... }
+		{ p.HTMLAttributes... }
 	>
 		<head>
 			<title>{ p.Title }</title>
@@ -92,24 +88,20 @@ templ Document(props DocumentProps, headContents ...templ.Component) {
 				NoFavicon:   p.NoFavicon,
 				Charset:     p.Charset,
 				Viewport:    p.Viewport,
-				Theme:       p.Theme,
+				Theme:       p.BrowserThemeColor,
 				ColorScheme: p.ColorScheme,
 			})
-			@BulmaCSS(BulmaConfig{
-				UseLocal:  p.UseLocalCSS,
-				LocalPath: p.LocalCSSPath,
-				Preload:   true,
-			})
+			@BulmaCSS(p.Bulma)
 			// Include any additional head content passed as parameters
 			for _, content := range headContents {
 				@content
 			}
 		</head>
 		<body
-			if p.BodyClass != "" {
-				class={ p.BodyClass }
+			if len(p.BodyClass) > 0 {
+				class={ strings.Join(p.BodyClass, " ") }
 			}
-			{ p.BodyAttrs... }
+			{ p.BodyAttributes... }
 		>
 			{ children... }
 		</body>
@@ -168,36 +160,47 @@ type MetaHeadProps struct {
 // - If NoFavicon is true: No favicon link is generated
 // - If Favicon is provided: Uses the provided favicon path
 // - If Favicon is empty and NoFavicon is false: Uses empty data URI fallback
-templ MetaHead(props MetaHeadProps) {
+templ MetaHead(props ...MetaHeadProps) {
+	{{ p := propsutil.First(props...) }}
+	{{ charset := p.Charset }}
+	{{if charset == "" {
+	charset = "UTF-8"
+}
+	}}
+	{{ viewport := p.Viewport }}
+	{{if viewport == "" {
+	viewport = "width=device-width, initial-scale=1.0"
+}
+	}}
 	// Essential meta tags - always included
-	@Meta(MetaProps{Charset: props.Charset})
-	@Meta(MetaProps{Name: "viewport", Content: props.Viewport})
+	@Meta(MetaProps{Charset: charset})
+	@Meta(MetaProps{Name: "viewport", Content: viewport})
 	// Color scheme support - defaults to light and dark mode support
-	if props.ColorScheme != "" {
-		@Meta(MetaProps{Name: "color-scheme", Content: props.ColorScheme})
+	if p.ColorScheme != "" {
+		@Meta(MetaProps{Name: "color-scheme", Content: p.ColorScheme})
 	} else {
 		@Meta(MetaProps{Name: "color-scheme", Content: "light dark"})
 	}
 	// Optional SEO and metadata tags
-	if props.Description != "" {
-		@Meta(MetaProps{Name: "description", Content: props.Description})
+	if p.Description != "" {
+		@Meta(MetaProps{Name: "description", Content: p.Description})
 	}
-	if props.Keywords != "" {
-		@Meta(MetaProps{Name: "keywords", Content: props.Keywords})
+	if p.Keywords != "" {
+		@Meta(MetaProps{Name: "keywords", Content: p.Keywords})
 	}
-	if props.Author != "" {
-		@Meta(MetaProps{Name: "author", Content: props.Author})
+	if p.Author != "" {
+		@Meta(MetaProps{Name: "author", Content: p.Author})
 	}
 	// Theme color - defaults to Bulma's primary color if not specified
-	if props.Theme != "" {
-		@Meta(MetaProps{Name: "theme-color", Content: props.Theme})
+	if p.Theme != "" {
+		@Meta(MetaProps{Name: "theme-color", Content: p.Theme})
 	} else {
 		@Meta(MetaProps{Name: "theme-color", Content: "#00d1b2"})
 	}
 	// Favicon handling - can be completely omitted, use custom path, or fallback to data URI
-	if !props.NoFavicon {
-		if props.Favicon != "" {
-			@Link(LinkProps{Rel: "icon", Href: props.Favicon})
+	if !p.NoFavicon {
+		if p.Favicon != "" {
+			@Link(LinkProps{Rel: "icon", Href: p.Favicon})
 		} else {
 			@Link(LinkProps{Rel: "icon", Href: "data:,"})
 		}
@@ -210,7 +213,7 @@ type BodyProps struct {
 	// HTML id attribute
 	ID string
 	// CSS class names
-	Class string
+	Class []string
 	// Additional HTML attributes
 	Attributes templ.Attributes
 }
@@ -224,8 +227,8 @@ templ Body(props ...BodyProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		if p.Class != "" {
-			class={ p.Class }
+		if len(p.Class) > 0 {
+			class={ strings.Join(p.Class, " ") }
 		}
 		{ p.Attributes... }
 	>
@@ -241,9 +244,9 @@ templ PreloadCSS() {
 	@Link(LinkProps{Rel: "dns-prefetch", Href: "https://cdnjs.cloudflare.com"})
 }
 
-// BulmaConfig defines configuration options for Bulma CSS loading.
+// BulmaCSSProps defines configuration options for Bulma CSS loading.
 // Supports both local and CDN loading with version management and security.
-type BulmaConfig struct {
+type BulmaCSSProps struct {
 	// If true, loads from local file instead of CDN
 	UseLocal bool
 	// Custom path for local Bulma CSS file
@@ -252,7 +255,8 @@ type BulmaConfig struct {
 	Version string
 	// Enable DNS prefetch and preconnect for CDN
 	Preload bool
-	// Subresource Integrity (SRI) hash for security
+	// Subresource Integrity (SRI) hash for security. Defaults to the hash
+	// for the built-in version; set it when overriding Version.
 	Integrity string
 }
 
@@ -261,19 +265,20 @@ type BulmaConfig struct {
 // Automatically sets current stable version (1.0.4) and SRI hash if not provided.
 //
 // For local loading:
-//   @BulmaCSS(BulmaConfig{UseLocal: true, LocalPath: "/css/bulma.min.css"})
+//   @BulmaCSS(BulmaCSSProps{UseLocal: true, LocalPath: "/css/bulma.min.css"})
 //
 // For CDN loading with preload optimization:
-//   @BulmaCSS(BulmaConfig{Preload: true})
-templ BulmaCSS(config BulmaConfig) {
-	// Set default version if not specified (current stable: 1.0.4)
+//   @BulmaCSS(BulmaCSSProps{Preload: true})
+templ BulmaCSS(props ...BulmaCSSProps) {
+	{{ config := propsutil.First(props...) }}
+	// Set default version and its SRI hash if not specified (current
+	// stable: 1.0.4). A custom version without Integrity emits no
+	// integrity attribute rather than the wrong hash.
 	{{if config.Version == "" {
 	config.Version = "1.0.4"
-}
-	}}
-	// Set default SRI integrity hash for version 1.0.4
-	{{if config.Integrity == "" {
-	config.Integrity = "sha512-yh2RE0wZCVZeysGiqTwDTO/dKelCbS9bP2L94UvOFtl/FKXcNAje3Y2oBg/ZMZ3LS1sicYk4dYVGtDex75fvvA=="
+	if config.Integrity == "" {
+		config.Integrity = "sha512-yh2RE0wZCVZeysGiqTwDTO/dKelCbS9bP2L94UvOFtl/FKXcNAje3Y2oBg/ZMZ3LS1sicYk4dYVGtDex75fvvA=="
+	}
 }
 	}}
 	if config.UseLocal {
@@ -309,7 +314,7 @@ type MetaProps struct {
 	// Meta tag property attribute (for Open Graph and similar meta tags)
 	Property string
 	// Meta tag http-equiv attribute (for HTTP header simulation)
-	HttpEquiv string
+	HTTPEquiv string
 	// Meta tag charset attribute (for character encoding specification)
 	Charset string
 }
@@ -318,15 +323,16 @@ type MetaProps struct {
 // Automatically determines the appropriate meta tag format based on which
 // properties are provided. Supports charset, http-equiv, property (Open Graph),
 // and standard name-based meta tags.
-templ Meta(props MetaProps) {
-	if props.Charset != "" {
-		<meta charset={ props.Charset }/>
-	} else if props.HttpEquiv != "" {
-		<meta http-equiv={ props.HttpEquiv } content={ props.Content }/>
-	} else if props.Property != "" {
-		<meta property={ props.Property } content={ props.Content }/>
-	} else if props.Name != "" {
-		<meta name={ props.Name } content={ props.Content }/>
+templ Meta(props ...MetaProps) {
+	{{ p := propsutil.First(props...) }}
+	if p.Charset != "" {
+		<meta charset={ p.Charset }/>
+	} else if p.HTTPEquiv != "" {
+		<meta http-equiv={ p.HTTPEquiv } content={ p.Content }/>
+	} else if p.Property != "" {
+		<meta property={ p.Property } content={ p.Content }/>
+	} else if p.Name != "" {
+		<meta name={ p.Name } content={ p.Content }/>
 	}
 }
 
@@ -352,6 +358,8 @@ type LinkProps struct {
 	As string
 	// Media query for conditional loading
 	Media string
+	// Additional CSS classes to apply
+	Class []string
 	// Additional HTML attributes
 	Attributes templ.Attributes
 }
@@ -359,32 +367,36 @@ type LinkProps struct {
 // Link generates flexible HTML link tags for stylesheets, icons, manifests, and preloading.
 // Supports all standard link attributes and automatically handles optional attributes.
 // Essential for loading CSS, favicons, web app manifests, and resource preloading.
-templ Link(props LinkProps) {
+templ Link(props ...LinkProps) {
+	{{ p := propsutil.First(props...) }}
 	<link
-		rel={ props.Rel }
-		href={ templ.SafeURL(props.Href) }
-		if props.Type != "" {
-			type={ props.Type }
+		rel={ p.Rel }
+		href={ templ.SafeURL(p.Href) }
+		if len(p.Class) > 0 {
+			class={ strings.Join(p.Class, " ") }
 		}
-		if props.Sizes != "" {
-			sizes={ props.Sizes }
+		if p.Type != "" {
+			type={ p.Type }
 		}
-		if props.Integrity != "" {
-			integrity={ props.Integrity }
+		if p.Sizes != "" {
+			sizes={ p.Sizes }
 		}
-		if props.CrossOrigin != "" {
-			crossorigin={ props.CrossOrigin }
+		if p.Integrity != "" {
+			integrity={ p.Integrity }
 		}
-		if props.ReferrerPolicy != "" {
-			referrerpolicy={ props.ReferrerPolicy }
+		if p.CrossOrigin != "" {
+			crossorigin={ p.CrossOrigin }
 		}
-		if props.As != "" {
-			as={ props.As }
+		if p.ReferrerPolicy != "" {
+			referrerpolicy={ p.ReferrerPolicy }
 		}
-		if props.Media != "" {
-			media={ props.Media }
+		if p.As != "" {
+			as={ p.As }
 		}
-		{ props.Attributes... }
+		if p.Media != "" {
+			media={ p.Media }
+		}
+		{ p.Attributes... }
 	/>
 }
 

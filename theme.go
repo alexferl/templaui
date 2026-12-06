@@ -15,15 +15,20 @@ import (
 // The zero value means "leave this color unchanged". Build a value with
 // HSL, Hex or ParseHex.
 type ThemeColor struct {
-	// Hue in degrees.
-	H float64
-	// Saturation in percent.
-	S float64
-	// Lightness in percent.
-	L float64
-
+	h   float64
+	s   float64
+	l   float64
 	set bool
 }
+
+// H returns the hue in degrees.
+func (c ThemeColor) H() float64 { return c.h }
+
+// S returns the saturation in percent.
+func (c ThemeColor) S() float64 { return c.s }
+
+// L returns the lightness in percent.
+func (c ThemeColor) L() float64 { return c.l }
 
 // HSL returns a ThemeColor with the given hue (degrees) and saturation and
 // lightness (percent). The hue is wrapped into [0, 360) and saturation and
@@ -34,9 +39,9 @@ func HSL(h, s, l float64) ThemeColor {
 		h += 360
 	}
 	return ThemeColor{
-		H:   h,
-		S:   clamp(s, 0, 100),
-		L:   clamp(l, 0, 100),
+		h:   h,
+		s:   clamp(s, 0, 100),
+		l:   clamp(l, 0, 100),
 		set: true,
 	}
 }
@@ -90,16 +95,16 @@ func ParseHex(value string) (ThemeColor, error) {
 	}
 
 	return ThemeColor{
-		H:   math.Round(h*100) / 100,
-		S:   math.Round(saturation*1000) / 10,
-		L:   math.Round(l*1000) / 10,
+		h:   math.Round(h*100) / 100,
+		s:   math.Round(saturation*1000) / 10,
+		l:   math.Round(l*1000) / 10,
 		set: true,
 	}, nil
 }
 
-// Hex parses a #rgb or #rrggbb color into a ThemeColor and panics if s is
+// MustHex parses a #rgb or #rrggbb color into a ThemeColor and panics if s is
 // invalid. Use ParseHex when the value is not a constant.
-func Hex(s string) ThemeColor {
+func MustHex(s string) ThemeColor {
 	c, err := ParseHex(s)
 	if err != nil {
 		panic(err)
@@ -166,9 +171,9 @@ func ThemeCSS(props ThemeProps) string {
 			return
 		}
 		declarations = append(declarations,
-			fmt.Sprintf("--bulma-%s-h: %sdeg;", name, formatThemeNumber(c.H)),
-			fmt.Sprintf("--bulma-%s-s: %s%%;", name, formatThemeNumber(c.S)),
-			fmt.Sprintf("--bulma-%s-l: %s%%;", name, formatThemeNumber(c.L)),
+			fmt.Sprintf("--bulma-%s-h: %sdeg;", name, formatThemeNumber(c.h)),
+			fmt.Sprintf("--bulma-%s-s: %s%%;", name, formatThemeNumber(c.s)),
+			fmt.Sprintf("--bulma-%s-l: %s%%;", name, formatThemeNumber(c.l)),
 		)
 	}
 	addColor("primary", props.Primary)

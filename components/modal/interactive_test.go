@@ -15,12 +15,12 @@ func TestModalInteractive(t *testing.T) {
 	}{
 		{
 			name:  "installs modal behavior",
-			props: ModalProps{ID: "confirm-modal", Interactive: true},
+			props: ModalProps{ID: "confirm-modal", IsInteractive: true},
 			want:  []string{"<script>", "MutationObserver", "'Escape'", "modal-background", "modal-close"},
 		},
 		{
 			name:   "requires an ID",
-			props:  ModalProps{Interactive: true},
+			props:  ModalProps{IsInteractive: true},
 			absent: []string{"<script>"},
 		},
 		{
@@ -60,7 +60,7 @@ func TestModalCloseInteractive(t *testing.T) {
 	}{
 		{
 			name:  "removes active from target",
-			props: ModalCloseProps{Interactive: true, TargetID: "confirm-modal"},
+			props: ModalCloseProps{IsInteractive: true, TargetID: "confirm-modal"},
 			want:  []string{"onclick=", `&#34;confirm-modal&#34;`, "classList.remove('is-active')"},
 		},
 		{

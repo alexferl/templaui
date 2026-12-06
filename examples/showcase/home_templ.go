@@ -231,7 +231,7 @@ func HomePage() templ.Component {
 						}()
 					}
 					ctx = templ.InitializeContext(ctx)
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<div class=\"box\"><h2 class=\"title is-5\">No JavaScript required</h2><p>Components render plain HTML. Scripts are added only when you enable an Interactive option.</p></div>")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<div class=\"box\"><h2 class=\"title is-5\">No JavaScript required</h2><p>Components render plain HTML. Scripts are added only when you enable an IsInteractive option.</p></div>")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}

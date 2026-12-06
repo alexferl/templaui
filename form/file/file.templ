@@ -69,10 +69,10 @@ type FileProps struct {
 	// Render a script that mirrors the selected file names into the
 	// FileName element. Requires IDs on both the file container and the
 	// file input.
-	Interactive bool
+	IsInteractive bool
 
 	// ID of the FileName element that receives the selected file names
-	// when Interactive is set.
+	// when IsInteractive is set.
 	TargetID string
 
 	// File upload component size (small, normal, medium, large)
@@ -98,7 +98,7 @@ templ File(props ...FileProps) {
 		class={ style.New("file").Add("has-name", p.HasName).Add("is-boxed", p.IsBoxed).Add("is-fullwidth", p.IsFullwidth).Add("is-centered", p.IsCentered).Add("is-right", p.IsRight).Add("is-empty", p.IsEmpty && p.HasName).Add(p.Size, p.Size != "").Add(p.Color, p.Color != "").AddAll(p.Class).String() }
 		{ p.Attributes... }
 	>
-		if p.Interactive && p.TargetID != "" {
+		if p.IsInteractive && p.TargetID != "" {
 			@interactive.FileName(p.ID, p.TargetID)
 		}
 		{ children... }

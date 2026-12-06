@@ -18,8 +18,8 @@ func TestTagIDPerElement(t *testing.T) {
 		expect string
 	}{
 		{"span", TagProps{ID: "s1"}, `<span id="s1" class="tag"></span>`},
-		{"anchor", TagProps{ID: "a1", IsAnchor: true}, `<a id="a1" class="tag"></a>`},
-		{"button", TagProps{ID: "b1", IsButton: true}, `<button id="b1" class="tag"></button>`},
+		{"anchor", TagProps{ID: "a1", Kind: KindAnchor}, `<a id="a1" class="tag"></a>`},
+		{"button", TagProps{ID: "b1", Kind: KindButton}, `<button id="b1" class="tag"></button>`},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -49,22 +49,22 @@ func TestTagLightColorPerElement(t *testing.T) {
 		},
 		{
 			name:   "anchor light",
-			props:  TagProps{Color: IsLight, IsAnchor: true, Size: IsMedium, IsDelete: true},
-			expect: `<a class="tag is-light is-medium is-delete"></a>`,
+			props:  TagProps{Color: IsLight, Kind: KindAnchor, Size: IsMedium, IsDelete: true},
+			expect: `<a class="tag is-medium is-light is-delete"></a>`,
 		},
 		{
 			name:   "button light",
-			props:  TagProps{Color: IsLight, IsButton: true, IsRounded: true, IsHoverable: true},
+			props:  TagProps{Color: IsLight, Kind: KindButton, IsRounded: true, IsHoverable: true},
 			expect: `<button class="tag is-light is-rounded is-hoverable"></button>`,
 		},
 		{
 			name:   "button delete without content",
-			props:  TagProps{IsButton: true, IsDelete: true},
+			props:  TagProps{Kind: KindButton, IsDelete: true},
 			expect: `<button class="tag is-delete"></button>`,
 		},
 		{
 			name:   "anchor delete without content",
-			props:  TagProps{IsAnchor: true, IsDelete: true},
+			props:  TagProps{Kind: KindAnchor, IsDelete: true},
 			expect: `<a class="tag is-delete"></a>`,
 		},
 	}
@@ -91,22 +91,22 @@ func TestTagDeleteAriaLabelPerElement(t *testing.T) {
 	}{
 		{
 			name:   "button default aria",
-			props:  TagProps{IsButton: true, HasDelete: true},
+			props:  TagProps{Kind: KindButton, HasDelete: true},
 			expect: `<button class="tag"><button class="delete is-small" aria-label="Remove tag"></button></button>`,
 		},
 		{
 			name:   "button custom aria",
-			props:  TagProps{IsButton: true, HasDelete: true, DeleteAriaLabel: "Remove button"},
+			props:  TagProps{Kind: KindButton, HasDelete: true, DeleteAriaLabel: "Remove button"},
 			expect: `<button class="tag"><button class="delete is-small" aria-label="Remove button"></button></button>`,
 		},
 		{
 			name:   "anchor default aria",
-			props:  TagProps{IsAnchor: true, HasDelete: true},
+			props:  TagProps{Kind: KindAnchor, HasDelete: true},
 			expect: `<a class="tag"><button class="delete is-small" aria-label="Remove tag"></button></a>`,
 		},
 		{
 			name:   "anchor custom aria",
-			props:  TagProps{IsAnchor: true, HasDelete: true, DeleteAriaLabel: "Remove link"},
+			props:  TagProps{Kind: KindAnchor, HasDelete: true, DeleteAriaLabel: "Remove link"},
 			expect: `<a class="tag"><button class="delete is-small" aria-label="Remove link"></button></a>`,
 		},
 	}

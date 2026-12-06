@@ -31,17 +31,17 @@ func TestButton(t *testing.T) {
 		},
 		{
 			name:   "As anchor",
-			props:  ButtonProps{IsAnchor: true},
+			props:  ButtonProps{Kind: KindAnchor},
 			expect: `<a class="button"></a>`,
 		},
 		{
 			name:   "As input",
-			props:  ButtonProps{IsInput: true},
+			props:  ButtonProps{Kind: KindInput},
 			expect: `<input type="button" class="button">`,
 		},
 		{
 			name:   "As input with submit type",
-			props:  ButtonProps{IsInput: true, Type: "submit"},
+			props:  ButtonProps{Kind: KindInput, Type: "submit"},
 			expect: `<input type="submit" class="button">`,
 		},
 		{
@@ -86,7 +86,7 @@ func TestButton(t *testing.T) {
 		},
 		{
 			name:   "Anchor with all modifiers",
-			props:  ButtonProps{IsAnchor: true, Size: IsMedium, Color: IsDanger, IsOutlined: true, IsActive: true},
+			props:  ButtonProps{Kind: KindAnchor, Size: IsMedium, Color: IsDanger, IsOutlined: true, IsActive: true},
 			expect: `<a class="button is-medium is-danger is-outlined is-active"></a>`,
 		},
 		{
@@ -138,23 +138,7 @@ func TestButtonKindPrecedence(t *testing.T) {
 		name   string
 		props  ButtonProps
 		expect string
-	}{
-		{
-			name:   "Kind anchor overrides deprecated IsInput",
-			props:  ButtonProps{Kind: KindAnchor, IsInput: true},
-			expect: `<a class="button"></a>`,
-		},
-		{
-			name:   "Explicit KindButton overrides deprecated IsAnchor",
-			props:  ButtonProps{Kind: KindButton, IsAnchor: true},
-			expect: `<button type="button" class="button"></button>`,
-		},
-		{
-			name:   "Legacy IsInput wins over legacy IsAnchor",
-			props:  ButtonProps{IsInput: true, IsAnchor: true},
-			expect: `<input type="button" class="button">`,
-		},
-	}
+	}{}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

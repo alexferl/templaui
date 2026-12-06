@@ -40,13 +40,13 @@ const (
 	IsRight    Alignment = style.IsRight    // Right align buttons
 )
 
-// ButtonsSize represents size modifiers for button groups
-type ButtonsSize string
+// ButtonsSize represents size modifiers for button groups.
+type ButtonsSize = style.GroupSize
 
 const (
-	AreSmall  ButtonsSize = "are-small"  // All buttons in group are small
-	AreMedium ButtonsSize = "are-medium" // All buttons in group are medium
-	AreLarge  ButtonsSize = "are-large"  // All buttons in group are large
+	AreSmall  ButtonsSize = style.AreSmall  // All buttons in group are small
+	AreMedium ButtonsSize = style.AreMedium // All buttons in group are medium
+	AreLarge  ButtonsSize = style.AreLarge  // All buttons in group are large
 )
 
 // Kind selects the HTML element a Button renders as.
@@ -76,15 +76,8 @@ type ButtonProps struct {
 	// Button color variant (primary, success, danger, etc.)
 	Color Color
 
-	// Element kind to render. Defaults to KindButton and takes precedence
-	// over the deprecated IsAnchor and IsInput fields.
+	// Element kind to render. Defaults to KindButton.
 	Kind Kind
-
-	// Deprecated: use Kind: KindAnchor instead.
-	IsAnchor bool
-
-	// Deprecated: use Kind: KindInput instead.
-	IsInput bool
 
 	// HTML type attribute (button, submit, reset, etc.)
 	Type string
@@ -146,18 +139,10 @@ func buttonBusy(p ButtonProps) bool {
 	return p.IsLoading && !propsutil.Has(p.Attributes, "aria-busy")
 }
 
-// resolvedKind returns the element kind, falling back to the deprecated
-// IsAnchor and IsInput booleans when Kind is unset. IsInput wins when both
-// legacy booleans are set, matching the previous render order.
+// resolvedKind returns the element kind, defaulting to KindButton.
 func resolvedKind(p ButtonProps) Kind {
 	if p.Kind != "" {
 		return p.Kind
-	}
-	if p.IsInput {
-		return KindInput
-	}
-	if p.IsAnchor {
-		return KindAnchor
 	}
 	return KindButton
 }

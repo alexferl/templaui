@@ -71,8 +71,8 @@ func TestInput(t *testing.T) {
 			expect: `<input type="text" disabled class="input">`,
 		},
 		{
-			name:   "Readonly",
-			props:  InputProps{Readonly: true},
+			name:   "ReadOnly",
+			props:  InputProps{ReadOnly: true},
 			expect: `<input type="text" readonly class="input">`,
 		},
 		{
@@ -92,7 +92,7 @@ func TestInput(t *testing.T) {
 		},
 		{
 			name:   "Static appearance",
-			props:  InputProps{IsStatic: true, Readonly: true},
+			props:  InputProps{IsStatic: true, ReadOnly: true},
 			expect: `<input type="text" readonly class="input is-static">`,
 		},
 		{

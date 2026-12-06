@@ -52,13 +52,14 @@ type MenuProps struct {
 // Essential for sidebars and vertical navigation systems.
 templ Menu(props ...MenuProps) {
 	{{ p := propsutil.First(props...) }}
+	{{ label := propsutil.ARIAValue(p.AriaLabel, p.Attributes, "aria-label", "") }}
 	<aside
 		if p.ID != "" {
 			id={ p.ID }
 		}
 		class={ style.New("menu").Add(p.Size, p.Size != "").Add("is-active", p.IsActive).Add("is-selected", p.IsSelected).AddAll(p.Class).String() }
-		if p.AriaLabel != "" {
-			aria-label={ p.AriaLabel }
+		if label != "" {
+			aria-label={ label }
 		}
 		{ p.Attributes... }
 	>

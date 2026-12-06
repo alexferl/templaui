@@ -81,7 +81,7 @@ func TestList(t *testing.T) {
 
 func TestListItem(t *testing.T) {
 	var buf strings.Builder
-	err := ListItem(ItemProps{ID: "i1", Class: []string{"foo"}, Attributes: templ.Attributes{"data-x": "y"}}).
+	err := ListItem(ListItemProps{ID: "i1", Class: []string{"foo"}, Attributes: templ.Attributes{"data-x": "y"}}).
 		Render(templ.WithChildren(context.Background(), templ.Raw("text")), &buf)
 	if err != nil {
 		t.Fatalf("render failed: %v", err)

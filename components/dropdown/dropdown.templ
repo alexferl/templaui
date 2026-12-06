@@ -74,9 +74,9 @@ type DropdownTriggerProps struct {
 	// Render an onclick handler on this trigger that toggles the
 	// is-active class on the dropdown container with TargetID and closes
 	// it on item click, outside click, or Escape.
-	Interactive bool
+	IsInteractive bool
 
-	// ID of the dropdown container to toggle when Interactive is set.
+	// ID of the dropdown container to toggle when IsInteractive is set.
 	TargetID string
 
 }
@@ -92,7 +92,7 @@ templ DropdownTrigger(props ...DropdownTriggerProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-			if p.Interactive && p.TargetID != "" {
+			if p.IsInteractive && p.TargetID != "" {
 			onclick={ interactive.DropdownScript(p.TargetID) }
 		}
 	class={ style.New("dropdown-trigger").AddAll(p.Class).String() }
@@ -133,7 +133,7 @@ type DropdownButtonProps struct {
 // aria-expanded and aria-controls wired to the dropdown container.
 // Place it inside a DropdownTrigger:
 //
-//	@dropdown.DropdownTrigger(dropdown.DropdownTriggerProps{Interactive: true, TargetID: "menu"}) {
+//	@dropdown.DropdownTrigger(dropdown.DropdownTriggerProps{IsInteractive: true, TargetID: "menu"}) {
 //		@dropdown.DropdownButton(dropdown.DropdownButtonProps{TargetID: "menu"}) { Actions }
 //	}
 templ DropdownButton(props ...DropdownButtonProps) {
@@ -246,6 +246,9 @@ type DropdownItemProps struct {
 	// Optional HTML id attribute for the dropdown item
 	ID string
 
+	// URL to link to
+	Href string
+
 	// List of additional CSS classes to apply to the item
 	Class []string
 
@@ -267,6 +270,9 @@ templ DropdownItem(props ...DropdownItemProps) {
 	<a
 		if p.ID != "" {
 			id={ p.ID }
+		}
+		if p.Href != "" {
+			href={ templ.SafeURL(p.Href) }
 		}
 		class={ style.New("dropdown-item").Add("is-active", p.IsActive).AddAll(p.Class).String() }
 		{ p.Attributes... }

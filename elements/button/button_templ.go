@@ -49,13 +49,13 @@ const (
 	IsRight    Alignment = style.IsRight    // Right align buttons
 )
 
-// ButtonsSize represents size modifiers for button groups
-type ButtonsSize string
+// ButtonsSize represents size modifiers for button groups.
+type ButtonsSize = style.GroupSize
 
 const (
-	AreSmall  ButtonsSize = "are-small"  // All buttons in group are small
-	AreMedium ButtonsSize = "are-medium" // All buttons in group are medium
-	AreLarge  ButtonsSize = "are-large"  // All buttons in group are large
+	AreSmall  ButtonsSize = style.AreSmall  // All buttons in group are small
+	AreMedium ButtonsSize = style.AreMedium // All buttons in group are medium
+	AreLarge  ButtonsSize = style.AreLarge  // All buttons in group are large
 )
 
 // Kind selects the HTML element a Button renders as.
@@ -85,15 +85,8 @@ type ButtonProps struct {
 	// Button color variant (primary, success, danger, etc.)
 	Color Color
 
-	// Element kind to render. Defaults to KindButton and takes precedence
-	// over the deprecated IsAnchor and IsInput fields.
+	// Element kind to render. Defaults to KindButton.
 	Kind Kind
-
-	// Deprecated: use Kind: KindAnchor instead.
-	IsAnchor bool
-
-	// Deprecated: use Kind: KindInput instead.
-	IsInput bool
 
 	// HTML type attribute (button, submit, reset, etc.)
 	Type string
@@ -155,18 +148,10 @@ func buttonBusy(p ButtonProps) bool {
 	return p.IsLoading && !propsutil.Has(p.Attributes, "aria-busy")
 }
 
-// resolvedKind returns the element kind, falling back to the deprecated
-// IsAnchor and IsInput booleans when Kind is unset. IsInput wins when both
-// legacy booleans are set, matching the previous render order.
+// resolvedKind returns the element kind, defaulting to KindButton.
 func resolvedKind(p ButtonProps) Kind {
 	if p.Kind != "" {
 		return p.Kind
-	}
-	if p.IsInput {
-		return KindInput
-	}
-	if p.IsAnchor {
-		return KindAnchor
 	}
 	return KindButton
 }
@@ -240,7 +225,7 @@ func Button(props ...ButtonProps) templ.Component {
 					var templ_7745c5c3_Var2 string
 					templ_7745c5c3_Var2, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/button/button.templ`, Line: 203, Col: 13}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/button/button.templ`, Line: 188, Col: 13}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var2)
 					if templ_7745c5c3_Err != nil {
@@ -259,7 +244,7 @@ func Button(props ...ButtonProps) templ.Component {
 					var templ_7745c5c3_Var3 string
 					templ_7745c5c3_Var3, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.Type).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/button/button.templ`, Line: 206, Col: 17}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/button/button.templ`, Line: 191, Col: 17}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var3)
 					if templ_7745c5c3_Err != nil {
@@ -338,7 +323,7 @@ func Button(props ...ButtonProps) templ.Component {
 					var templ_7745c5c3_Var6 string
 					templ_7745c5c3_Var6, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/button/button.templ`, Line: 219, Col: 13}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/button/button.templ`, Line: 204, Col: 13}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var6)
 					if templ_7745c5c3_Err != nil {
@@ -420,7 +405,7 @@ func Button(props ...ButtonProps) templ.Component {
 					var templ_7745c5c3_Var9 string
 					templ_7745c5c3_Var9, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/button/button.templ`, Line: 232, Col: 13}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/button/button.templ`, Line: 217, Col: 13}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var9)
 					if templ_7745c5c3_Err != nil {
@@ -439,7 +424,7 @@ func Button(props ...ButtonProps) templ.Component {
 					var templ_7745c5c3_Var10 string
 					templ_7745c5c3_Var10, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.Type).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/button/button.templ`, Line: 235, Col: 17}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/button/button.templ`, Line: 220, Col: 17}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var10)
 					if templ_7745c5c3_Err != nil {
@@ -580,7 +565,7 @@ func Buttons(props ...ButtonsProps) templ.Component {
 				var templ_7745c5c3_Var14 string
 				templ_7745c5c3_Var14, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/button/button.templ`, Line: 285, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/button/button.templ`, Line: 270, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var14)
 				if templ_7745c5c3_Err != nil {

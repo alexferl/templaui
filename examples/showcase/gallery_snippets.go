@@ -18,7 +18,7 @@ const buttonsSnippet = `@button.Buttons() {
 
 const tagsSnippet = `@tag.Tags() {
 	@tag.Tag(tag.TagProps{Color: tag.IsPrimary}) { Go }
-	@tag.Tag(tag.TagProps{Color: tag.IsInfo, IsLightVariant: true}) { templ }
+	@tag.Tag(tag.TagProps{Color: tag.IsLight}) { templ }
 	@tag.Tag(tag.TagProps{Color: tag.IsSuccess, HasDelete: true}) { Bulma }
 	@tag.Tag(tag.TagProps{Color: tag.IsLink, IsRounded: true}) { Rounded }
 }`
@@ -46,7 +46,8 @@ const messageSnippet = `@message.Message(message.MessageProps{Color: message.IsW
 }`
 
 const progressSnippet = `@progress.Progress(progress.ProgressProps{
-	Value:     new(65),
+	Value:    65,
+	HasValue: true,
 	AriaLabel: "Example progress",
 	Color:     progress.IsPrimary,
 })
@@ -60,7 +61,7 @@ const progressSnippet = `@progress.Progress(progress.ProgressProps{
 const skeletonSnippet = `@skeleton.Block()
 @skeleton.Lines(skeleton.LinesProps{Count: 3})`
 
-const iconSnippet = `@icon.Icon(icon.IconProps{Color: helpers.IsPrimary, Size: icon.IsMedium}) {
+const iconSnippet = `@icon.Icon(icon.IconProps{TextColor: helpers.IsPrimary, Size: icon.IsMedium}) {
 	<i class="bx bx-home"></i>
 }
 
@@ -72,8 +73,8 @@ const iconSnippet = `@icon.Icon(icon.IconProps{Color: helpers.IsPrimary, Size: i
 }`
 
 const loaderSnippet = `@loader.Loader()
-@delete.Delete()
-@delete.Delete(delete.DeleteProps{Size: delete.IsLarge, AriaLabel: "Remove item"})`
+@deletebutton.Delete()
+@deletebutton.Delete(deletebutton.DeleteProps{Size: deletebutton.IsLarge, AriaLabel: "Remove item"})`
 
 const imageSnippet = `@image.Image(image.ImageProps{Size: image.Is128x128, IsRounded: true}) {
 	<img src="/avatar.png" alt="Placeholder avatar"/>
@@ -104,8 +105,17 @@ const linksSnippet = `@anchor.Anchor(anchor.AnchorProps{
 	Internal link
 }
 
-@anchor.ExternalLink("https://bulma.io", "Bulma")
-@anchor.EmailLink("me@example.com", "Hello", "Sent from the gallery", "Email us")`
+@anchor.ExternalLink(anchor.ExternalLinkProps{Href: "https://bulma.io"}) {
+	Bulma
+}
+
+@anchor.EmailLink(anchor.EmailLinkProps{
+	Email:   "me@example.com",
+	Subject: "Hello",
+	Body:    "Sent from the gallery",
+}) {
+	Email us
+}`
 
 const listSnippet = `@list.List(list.ListProps[string]{
 	Items: []string{"One", "Two", "Three"},
@@ -130,7 +140,7 @@ const cardSnippet = `@card.Card() {
 	@card.CardHeader() {
 		@card.CardHeaderTitle() { Card title }
 		@card.CardHeaderIcon() {
-			@delete.Delete()
+			@deletebutton.Delete()
 		}
 	}
 	@card.CardContent() {
@@ -154,16 +164,12 @@ const menuSnippet = `@menu.Menu(menu.MenuProps{AriaLabel: "Example menu"}) {
 }`
 
 const paginationSnippet = `@pagination.Pagination() {
-	@pagination.PaginationPrevious(pagination.PaginationPreviousProps{
-		Attributes: templ.Attributes{"href": "#"},
-	}) { Previous }
-	@pagination.PaginationNext(pagination.PaginationNextProps{
-		Attributes: templ.Attributes{"href": "#"},
-	}) { Next }
+	@pagination.PaginationPrevious(pagination.PaginationPreviousProps{Href: "#"}) { Previous }
+	@pagination.PaginationNext(pagination.PaginationNextProps{Href: "#"}) { Next }
 	@pagination.PaginationList() {
 		@pagination.PaginationLink(pagination.PaginationLinkProps{
-			IsCurrent:  true,
-			Attributes: templ.Attributes{"href": "#"},
+			IsCurrent: true,
+			Href:      "#",
 		}) { 1 }
 		@pagination.PaginationEllipsis() { … }
 	}
@@ -232,9 +238,9 @@ const textareaSelectSnippet = `@form.Field() {
 
 @form.Field() {
 	@form.Control() {
-		@selectbox.Select() {
-			@selectbox.SelectElement(selectbox.SelectElementProps{ID: "country"}) {
-				@selectbox.Option(selectbox.OptionProps{Value: "go"}) { Go }
+		@selectfield.Select() {
+			@selectfield.SelectElement(selectfield.SelectElementProps{ID: "country"}) {
+				@selectfield.Option(selectfield.OptionProps{Value: "go"}) { Go }
 			}
 		}
 	}

@@ -251,6 +251,9 @@ type CardFooterItemProps struct {
 	// Optional HTML id attribute for the footer item
 	ID string
 
+	// URL to link to
+	Href string
+
 	// List of additional CSS classes to apply to the item
 	Class []string
 
@@ -268,6 +271,9 @@ templ CardFooterItem(props ...CardFooterItemProps) {
 	<a
 		if p.ID != "" {
 			id={ p.ID }
+		}
+		if p.Href != "" {
+			href={ templ.SafeURL(p.Href) }
 		}
 		class={ style.New("card-footer-item").AddAll(p.Class).String() }
 		{ p.Attributes... }

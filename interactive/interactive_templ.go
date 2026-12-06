@@ -18,7 +18,7 @@
 
 //
 
-// Components in this library opt in through their Interactive properties,
+// Components in this library opt in through their IsInteractive properties,
 
 // so default markup stays script-free. The exported ToggleScript,
 
@@ -189,7 +189,7 @@ func NavbarScript(id string) templ.ComponentScript {
 // previously focused element when it closes.
 //
 // Render it inside the modal container. modal.Modal does this when its
-// Interactive property is set.
+// IsInteractive property is set.
 func ModalScript(id string) templ.ComponentScript {
 	return templ.ComponentScript{
 		Name: `__templ_ModalScript_d3d9`,

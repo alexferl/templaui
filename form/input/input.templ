@@ -73,7 +73,7 @@ type InputProps struct {
 	Disabled bool
 
 	// Make input read-only (visible but not editable)
-	Readonly bool
+	ReadOnly bool
 
 	// Mark input as required for form validation
 	Required bool
@@ -164,7 +164,7 @@ templ Input(props ...InputProps) {
 		if p.Disabled {
 			disabled
 		}
-		if p.Readonly {
+		if p.ReadOnly {
 			readonly
 		}
 		if p.Required {

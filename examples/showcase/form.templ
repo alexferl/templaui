@@ -7,7 +7,7 @@ import (
 	"github.com/alexferl/templaui/form/file"
 	"github.com/alexferl/templaui/form/input"
 	"github.com/alexferl/templaui/form/radio"
-	"github.com/alexferl/templaui/form/selectbox"
+	"github.com/alexferl/templaui/form/selectfield"
 	"github.com/alexferl/templaui/form/textarea"
 )
 
@@ -89,15 +89,15 @@ templ FormPage() {
 					Country
 				}
 				@form.Control() {
-					@selectbox.Select() {
-						@selectbox.SelectElement(selectbox.SelectElementProps{ID: "country", Name: "country"}) {
-							@selectbox.Option(selectbox.OptionProps{Value: "go"}) {
+					@selectfield.Select() {
+						@selectfield.SelectElement(selectfield.SelectElementProps{ID: "country", Name: "country"}) {
+							@selectfield.Option(selectfield.OptionProps{Value: "go"}) {
 								Go
 							}
-							@selectbox.Option(selectbox.OptionProps{Value: "rust"}) {
+							@selectfield.Option(selectfield.OptionProps{Value: "rust"}) {
 								Rust
 							}
-							@selectbox.Option(selectbox.OptionProps{Value: "zig"}) {
+							@selectfield.Option(selectfield.OptionProps{Value: "zig"}) {
 								Zig
 							}
 						}

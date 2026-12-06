@@ -33,17 +33,16 @@ func TestDocument(t *testing.T) {
 		{
 			name: "With all fields",
 			props: DocumentProps{
-				Title:        "Test App",
-				Description:  "Test description",
-				Lang:         "es",
-				Favicon:      "/favicon.ico",
-				UseLocalCSS:  true,
-				LocalCSSPath: "/css/custom.css",
-				Charset:      "UTF-8",
-				Viewport:     "width=device-width, initial-scale=1.0",
-				Theme:        "#ff3860",
-				ColorScheme:  "dark",
-				BodyClass:    "has-navbar-fixed-top",
+				Title:             "Test App",
+				Description:       "Test description",
+				Lang:              "es",
+				Favicon:           "/favicon.ico",
+				Bulma:             BulmaCSSProps{UseLocal: true, LocalPath: "/css/custom.css"},
+				Charset:           "UTF-8",
+				Viewport:          "width=device-width, initial-scale=1.0",
+				BrowserThemeColor: "#ff3860",
+				ColorScheme:       "dark",
+				BodyClass:         []string{"has-navbar-fixed-top"},
 			},
 			contains: []string{
 				`<html lang="es">`,
@@ -59,8 +58,8 @@ func TestDocument(t *testing.T) {
 		{
 			name: "With local CSS default path",
 			props: DocumentProps{
-				Title:       "Test",
-				UseLocalCSS: true,
+				Title: "Test",
+				Bulma: BulmaCSSProps{UseLocal: true},
 			},
 			contains: []string{
 				`<title>Test</title>`,
@@ -113,28 +112,9 @@ func TestDocument(t *testing.T) {
 			},
 		},
 		{
-			name: "Auto dark mode sets light theme",
-			props: DocumentProps{
-				AutoDarkMode: true,
-			},
-			contains: []string{
-				`<html lang="en" data-theme="light">`,
-			},
-		},
-		{
-			name: "Auto dark mode respects explicit theme",
-			props: DocumentProps{
-				AutoDarkMode: true,
-				DataTheme:    "dark",
-			},
-			contains: []string{
-				`<html lang="en" data-theme="dark">`,
-			},
-		},
-		{
 			name: "With HTML attributes",
 			props: DocumentProps{
-				HTMLAttrs: templ.Attributes{"data-app": "demo", "dir": "rtl"},
+				HTMLAttributes: templ.Attributes{"data-app": "demo", "dir": "rtl"},
 			},
 			contains: []string{
 				`data-app="demo"`,
@@ -177,9 +157,9 @@ func TestDocument(t *testing.T) {
 
 func TestDocumentWithAttributes(t *testing.T) {
 	props := DocumentProps{
-		Title:     "Test App",
-		BodyClass: "dark-theme",
-		BodyAttrs: templ.Attributes{"data-theme": "dark", "data-version": "1.0"},
+		Title:          "Test App",
+		BodyClass:      []string{"dark-theme"},
+		BodyAttributes: templ.Attributes{"data-theme": "dark", "data-version": "1.0"},
 	}
 
 	var buf strings.Builder
@@ -467,8 +447,8 @@ func TestMeta(t *testing.T) {
 			expect: `<meta property="og:title" content="Page Title">`,
 		},
 		{
-			name:   "HttpEquiv meta",
-			props:  MetaProps{HttpEquiv: "refresh", Content: "30"},
+			name:   "HTTPEquiv meta",
+			props:  MetaProps{HTTPEquiv: "refresh", Content: "30"},
 			expect: `<meta http-equiv="refresh" content="30">`,
 		},
 		{
@@ -649,7 +629,7 @@ func TestBody(t *testing.T) {
 		},
 		{
 			name:   "With ID and class",
-			props:  []BodyProps{{ID: "main-body", Class: "custom-body"}},
+			props:  []BodyProps{{ID: "main-body", Class: []string{"custom-body"}}},
 			expect: `<body id="main-body" class="custom-body"></body>`,
 		},
 		{
@@ -677,7 +657,7 @@ func TestBody(t *testing.T) {
 func TestBodyWithAttributes(t *testing.T) {
 	props := BodyProps{
 		ID:         "main-body",
-		Class:      "custom-body dark-theme",
+		Class:      []string{"custom-body", "dark-theme"},
 		Attributes: templ.Attributes{"data-role": "main", "data-theme": "dark"},
 	}
 
@@ -727,12 +707,13 @@ func TestPreloadCSS(t *testing.T) {
 func TestBulmaCSS(t *testing.T) {
 	tests := []struct {
 		name     string
-		config   BulmaConfig
+		config   BulmaCSSProps
 		contains []string
+		excludes []string
 	}{
 		{
 			name:   "Default CDN configuration",
-			config: BulmaConfig{},
+			config: BulmaCSSProps{},
 			contains: []string{
 				`<link rel="stylesheet"`,
 				`href="https://cdnjs.cloudflare.com/ajax/libs/bulma/1.0.4/css/bulma.min.css"`,
@@ -742,8 +723,16 @@ func TestBulmaCSS(t *testing.T) {
 			},
 		},
 		{
+			name:   "Custom CDN version without integrity",
+			config: BulmaCSSProps{Version: "1.0.5"},
+			contains: []string{
+				`href="https://cdnjs.cloudflare.com/ajax/libs/bulma/1.0.5/css/bulma.min.css"`,
+			},
+			excludes: []string{`integrity=`},
+		},
+		{
 			name: "Local CSS with custom path",
-			config: BulmaConfig{
+			config: BulmaCSSProps{
 				UseLocal:  true,
 				LocalPath: "/css/custom-bulma.css",
 			},
@@ -753,7 +742,7 @@ func TestBulmaCSS(t *testing.T) {
 		},
 		{
 			name: "Local CSS with default path",
-			config: BulmaConfig{
+			config: BulmaCSSProps{
 				UseLocal: true,
 			},
 			contains: []string{
@@ -762,7 +751,7 @@ func TestBulmaCSS(t *testing.T) {
 		},
 		{
 			name: "CDN with preload",
-			config: BulmaConfig{
+			config: BulmaCSSProps{
 				Preload: true,
 			},
 			contains: []string{
@@ -785,6 +774,11 @@ func TestBulmaCSS(t *testing.T) {
 			for _, expected := range tt.contains {
 				if !strings.Contains(got, expected) {
 					t.Errorf("expected to contain %q, got: %s", expected, got)
+				}
+			}
+			for _, excluded := range tt.excludes {
+				if strings.Contains(got, excluded) {
+					t.Errorf("expected not to contain %q, got: %s", excluded, got)
 				}
 			}
 		})

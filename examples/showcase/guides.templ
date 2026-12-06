@@ -46,13 +46,15 @@ templ GettingStartedPage() {
 
 		@Demo(DemoProps{Title: "Local CSS"}) {
 			<p>
-				By default Bulma is loaded from a CDN. Use <code>UseLocalCSS</code> and
-				<code>LocalCSSPath</code> to serve it from your own assets.
+				By default Bulma is loaded from a CDN. Set <code>Bulma</code> with
+				<code>BulmaCSSProps</code> to serve it from your own assets.
 			</p>
 			@Snippet(`@templaui.Document(templaui.DocumentProps{
-	Title:        "My App",
-	UseLocalCSS:  true,
-	LocalCSSPath: "/static/css/bulma.min.css",
+	Title: "My App",
+	Bulma: templaui.BulmaCSSProps{
+		UseLocal:  true,
+		LocalPath: "/static/css/bulma.min.css",
+	},
 }) {
 	// ...
 }`)
@@ -61,9 +63,11 @@ templ GettingStartedPage() {
 		@Demo(DemoProps{Title: "Optional props"}) {
 			<div class="content">
 				<p>
-					Every component takes optional props variadically:
-					<code>Button(props ...ButtonProps)</code>. Calling it with no props
-					uses a usable zero value, so both forms work:
+					Most components take optional props variadically:
+					<code>Button(props ...ButtonProps)</code>. Calling one with no props
+					uses a usable zero value, so both forms work. Document, Head and
+					HTML instead take a required props value because their variadic
+					slot carries head content.
 				</p>
 			</div>
 			@Snippet(`@button.Button() { Default }
@@ -79,9 +83,8 @@ templ GettingStartedPage() {
 		@Demo(DemoProps{Title: "Typed kinds"}) {
 			<div class="content">
 				<p>
-					One component can render more than one element. <code>button.Kind</code>
-					selects it explicitly; <code>IsAnchor</code> and <code>IsInput</code>
-					remain as deprecated aliases.
+					One component can render more than one element.
+					<code>button.Kind</code> selects it explicitly.
 				</p>
 			</div>
 			@button.Buttons() {
@@ -142,7 +145,7 @@ templ ThemingPage() {
 			</div>
 			@templaui.Theme(templaui.ThemeProps{
 				Selector: "#theme-demo",
-				Primary:  templaui.Hex("#ff3860"),
+				Primary:  templaui.MustHex("#ff3860"),
 			})
 			<div id="theme-demo">
 				@button.Button(button.ButtonProps{Color: button.IsPrimary}) {
@@ -178,7 +181,7 @@ templ InteractivityPage() {
 		<div class="content">
 			<p>
 				Bulma is CSS-only. Components render working markup by default, and add
-				a small script only when you set an <code>Interactive</code> option.
+				a small script only when you set an <code>IsInteractive</code> option.
 				TemplaUI's scripts are templ <code>ComponentScript</code> values, so
 				templ deduplicates them per page and applies your CSP nonce.
 			</p>
@@ -187,7 +190,7 @@ templ InteractivityPage() {
 		@Demo(DemoProps{Title: "Dropdown", Code: dropdownSnippet}) {
 			@dropdown.Dropdown(dropdown.DropdownProps{ID: "docs-dropdown"}) {
 				@dropdown.DropdownTrigger(dropdown.DropdownTriggerProps{
-					Interactive: true,
+					IsInteractive: true,
 					TargetID:    "docs-dropdown",
 				}) {
 					@dropdown.DropdownButton(dropdown.DropdownButtonProps{TargetID: "docs-dropdown"}) {
@@ -223,7 +226,7 @@ templ InteractivityPage() {
 			</button>
 			@modal.Modal(modal.ModalProps{
 				ID:             "docs-modal",
-				Interactive:    true,
+				IsInteractive:    true,
 				AriaLabelledBy: "docs-modal-title",
 			}) {
 				@modal.ModalBackground()
@@ -240,14 +243,14 @@ templ InteractivityPage() {
 						Close from inside
 					</button>
 				}
-				@modal.ModalClose(modal.ModalCloseProps{Interactive: true, TargetID: "docs-modal"})
+				@modal.ModalClose(modal.ModalCloseProps{IsInteractive: true, TargetID: "docs-modal"})
 			}
 		}
 
 		@Demo(DemoProps{Title: "File upload", Code: `@file.File(file.FileProps{
 	ID:          "upload",
 	HasName:     true,
-	Interactive: true,
+	IsInteractive: true,
 	TargetID:    "upload-name",
 }) {
 	// FileLabel, FileInput, FileCTA, FileIcon, FileText, FileName
@@ -255,7 +258,7 @@ templ InteractivityPage() {
 			@file.File(file.FileProps{
 				ID:          "docs-file",
 				HasName:     true,
-				Interactive: true,
+				IsInteractive: true,
 				TargetID:    "docs-file-name",
 			}) {
 				@file.FileLabel() {
@@ -279,7 +282,7 @@ templ InteractivityPage() {
 			<div class="content">
 				<p>
 					The navbar at the top of this page uses
-					<code>NavbarBurger(Interactive: true)</code>. On mobile it opens the
+					<code>NavbarBurger(IsInteractive: true)</code>. On mobile it opens the
 					menu and keeps <code>aria-expanded</code> in sync. The menu closes when
 					a link is clicked, when clicking outside, or on Escape.
 				</p>
@@ -323,12 +326,12 @@ templ AccessibilityPage() {
 				<li>Breadcrumb and pagination label their navigation landmarks; navbar, menu and modal accept <code>AriaLabel</code>.</li>
 				<li><code>dropdown.DropdownButton</code> renders <code>aria-haspopup</code>, <code>aria-expanded</code> and <code>aria-controls</code>, and the dropdown script keeps the state current.</li>
 				<li><code>modal.Modal</code> renders <code>role="dialog"</code> and <code>aria-modal="true"</code>. Set <code>AriaLabel</code> or <code>AriaLabelledBy</code> to name it.</li>
-				<li><code>delete.Delete</code> and <code>modal.ModalClose</code> default to "Delete" and "Close" labels.</li>
+				<li><code>deletebutton.Delete</code> and <code>modal.ModalClose</code> default to "Delete" and "Close" labels.</li>
 				<li>Icons and skeleton placeholders are hidden from screen readers unless you give an icon a label.</li>
 				<li>Loading buttons set <code>aria-busy</code>; file name outputs are live regions.</li>
 			</ul>
 			<p>
-				With <code>Interactive</code>, a modal moves focus into the dialog, traps
+				With <code>IsInteractive</code>, a modal moves focus into the dialog, traps
 				Tab, closes on Escape and restores focus to the element that opened it.
 			</p>
 		</div>

@@ -36,7 +36,7 @@ const (
 //
 // Use this type to configure Bulma .progress elements which style
 // native HTML <progress> elements. Supports determinate progress
-// (with Value) and indeterminate progress (without Value) for
+// (with HasValue) and indeterminate progress (without it) for
 // loading states, file uploads, form completion, and task progress.
 type ProgressProps struct {
 	// Optional HTML id attribute for the progress bar
@@ -60,8 +60,12 @@ type ProgressProps struct {
 	// Progress bar size (small, default, medium, large)
 	Size Size
 
-	// Current progress value (0 to Max), nil creates indeterminate progress
-	Value *int
+	// Current progress value (0 to Max). Set HasValue to render it;
+	// otherwise the progress bar is indeterminate.
+	Value int
+
+	// Render Value. When false the progress bar is indeterminate.
+	HasValue bool
 
 	// Maximum progress value (defaults to 100)
 	Max int
@@ -88,8 +92,8 @@ templ Progress(props ...ProgressProps) {
 		}
 		class={ style.New("progress").Add(p.Size, p.Size != "").Add(p.Color, p.Color != "").AddAll(p.Class).String() }
 		max={ strconv.Itoa(maxValue) }
-		if p.Value != nil {
-			value={ strconv.Itoa(*p.Value) }
+		if p.HasValue {
+			value={ strconv.Itoa(p.Value) }
 		}
 		if p.AriaLabel != "" {
 			aria-label={ p.AriaLabel }

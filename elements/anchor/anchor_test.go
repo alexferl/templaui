@@ -246,7 +246,11 @@ func TestAnchorTextColors(t *testing.T) {
 
 func TestExternalLink(t *testing.T) {
 	var buf strings.Builder
-	err := ExternalLink("https://github.com", "Visit GitHub").Render(context.Background(), &buf)
+	ctx := templ.WithChildren(context.Background(), templ.Raw("Visit GitHub"))
+	err := ExternalLink(ExternalLinkProps{
+		Href:      "https://github.com",
+		AriaLabel: "Visit GitHub on GitHub",
+	}).Render(ctx, &buf)
 	if err != nil {
 		t.Fatalf("render failed: %v", err)
 	}
@@ -256,30 +260,8 @@ func TestExternalLink(t *testing.T) {
 		`href="https://github.com"`,
 		`target="_blank"`,
 		`rel="noopener noreferrer"`,
+		`aria-label="Visit GitHub on GitHub"`,
 		`Visit GitHub`,
-	}
-
-	for _, part := range requiredParts {
-		if !strings.Contains(got, part) {
-			t.Errorf("missing required part %q in output: %s", part, got)
-		}
-	}
-}
-
-func TestExternalLinkWithLabel(t *testing.T) {
-	var buf strings.Builder
-	err := ExternalLinkWithLabel("https://twitter.com/user", "Twitter", "Follow us on Twitter").Render(context.Background(), &buf)
-	if err != nil {
-		t.Fatalf("render failed: %v", err)
-	}
-
-	got := buf.String()
-	requiredParts := []string{
-		`href="https://twitter.com/user"`,
-		`target="_blank"`,
-		`rel="noopener noreferrer"`,
-		`aria-label="Follow us on Twitter"`,
-		`Twitter`,
 	}
 
 	for _, part := range requiredParts {
@@ -291,53 +273,69 @@ func TestExternalLinkWithLabel(t *testing.T) {
 
 func TestEmailLink(t *testing.T) {
 	tests := []struct {
-		name    string
-		email   string
-		subject string
-		body    string
-		text    string
-		expect  string
+		name  string
+		props EmailLinkProps
+		text  string
 	}{
 		{
-			name:   "Basic email",
-			email:  "test@example.com",
-			text:   "Contact Us",
-			expect: `<a href="mailto:test@example.com">Contact Us</a>`,
+			name:  "Basic email",
+			props: EmailLinkProps{Email: "test@example.com"},
+			text:  "Contact Us",
 		},
 		{
-			name:    "Email with subject",
-			email:   "support@example.com",
-			subject: "Help Request",
-			text:    "Get Help",
-			expect:  `<a href="mailto:support@example.com?subject=Help Request">Get Help</a>`,
+			name:  "Email with subject",
+			props: EmailLinkProps{Email: "support@example.com", Subject: "Help Request"},
+			text:  "Get Help",
 		},
 		{
-			name:   "Email with body",
-			email:  "info@example.com",
-			body:   "Please send more information",
-			text:   "More Info",
-			expect: `<a href="mailto:info@example.com?body=Please send more information">More Info</a>`,
+			name:  "Email with body",
+			props: EmailLinkProps{Email: "info@example.com", Body: "Please send more information"},
+			text:  "More Info",
 		},
 		{
-			name:    "Email with subject and body",
-			email:   "contact@example.com",
-			subject: "Question",
-			body:    "I have a question about...",
-			text:    "Ask Question",
-			expect:  `<a href="mailto:contact@example.com?subject=Question&amp;body=I have a question about...">Ask Question</a>`,
+			name:  "Email with subject and body",
+			props: EmailLinkProps{Email: "contact@example.com", Subject: "Question", Body: "I have a question about..."},
+			text:  "Ask Question",
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			var buf strings.Builder
-			err := EmailLink(tt.email, tt.subject, tt.body, tt.text).Render(context.Background(), &buf)
+			ctx := templ.WithChildren(context.Background(), templ.Raw(tt.text))
+			err := EmailLink(tt.props).Render(ctx, &buf)
 			if err != nil {
 				t.Fatalf("render failed: %v", err)
 			}
 			got := strings.TrimSpace(buf.String())
-			if got != tt.expect {
-				t.Errorf("expected: %s, got: %s", tt.expect, got)
+			for _, part := range []string{
+				`href="mailto:` + tt.props.Email,
+				tt.text,
+			} {
+				if !strings.Contains(got, part) {
+					t.Errorf("missing %q in %s", part, got)
+				}
+			}
+		})
+	}
+}
+
+func TestMailtoHref(t *testing.T) {
+	tests := []struct {
+		name    string
+		subject string
+		body    string
+		want    string
+	}{
+		{"empty", "", "", "mailto:a@example.com"},
+		{"subject", "Help Request", "", "mailto:a@example.com?subject=Help%20Request"},
+		{"body", "", "Hi & bye", "mailto:a@example.com?body=Hi%20%26%20bye"},
+		{"both", "Q&A", "1 + 1 = 2", "mailto:a@example.com?subject=Q%26A&body=1%20%2B%201%20%3D%202"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := mailtoHref("a@example.com", tt.subject, tt.body); got != tt.want {
+				t.Errorf("mailtoHref() = %q, want %q", got, tt.want)
 			}
 		})
 	}

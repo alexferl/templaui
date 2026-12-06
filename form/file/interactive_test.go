@@ -15,7 +15,7 @@ func TestFileInteractive(t *testing.T) {
 	}{
 		{
 			name:  "mirrors file names",
-			props: FileProps{ID: "upload", HasName: true, Interactive: true, TargetID: "upload-name"},
+			props: FileProps{ID: "upload", HasName: true, IsInteractive: true, TargetID: "upload-name"},
 			want:  []string{"<script>", `"upload"`, `"upload-name"`, "input.files"},
 		},
 		{
@@ -25,7 +25,7 @@ func TestFileInteractive(t *testing.T) {
 		},
 		{
 			name:   "interactive without target renders no script",
-			props:  FileProps{ID: "upload", Interactive: true},
+			props:  FileProps{ID: "upload", IsInteractive: true},
 			absent: []string{"<script>"},
 		},
 	}

@@ -178,22 +178,22 @@ func TestPanelBlock(t *testing.T) {
 		},
 		{
 			name:   "As anchor",
-			props:  PanelBlockProps{IsAnchor: true},
+			props:  PanelBlockProps{Kind: KindAnchor},
 			expect: `<a class="panel-block"></a>`,
 		},
 		{
 			name:   "As label",
-			props:  PanelBlockProps{IsLabel: true},
+			props:  PanelBlockProps{Kind: KindLabel},
 			expect: `<label class="panel-block"></label>`,
 		},
 		{
 			name:   "Anchor with active state",
-			props:  PanelBlockProps{IsAnchor: true, IsActive: true},
+			props:  PanelBlockProps{Kind: KindAnchor, IsActive: true},
 			expect: `<a class="panel-block is-active"></a>`,
 		},
 		{
 			name:   "Label with ID and classes",
-			props:  PanelBlockProps{ID: "checkbox-block", IsLabel: true, Class: []string{"with-checkbox"}},
+			props:  PanelBlockProps{ID: "checkbox-block", Kind: KindLabel, Class: []string{"with-checkbox"}},
 			expect: `<label id="checkbox-block" class="panel-block with-checkbox"></label>`,
 		},
 		{
@@ -212,7 +212,7 @@ func TestPanelBlock(t *testing.T) {
 				ID:         "link-block",
 				Class:      []string{"clickable"},
 				IsActive:   true,
-				IsAnchor:   true,
+				Kind:       KindAnchor,
 				Attributes: templ.Attributes{"href": "/path"},
 			},
 			expect: `<a id="link-block" class="panel-block is-active clickable" href="/path"></a>`,

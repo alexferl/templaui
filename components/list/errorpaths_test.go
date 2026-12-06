@@ -37,7 +37,7 @@ func renderFailing(c templ.Component) {
 }
 
 func TestListItemErrorPaths(t *testing.T) {
-	for _, p := range []ItemProps{
+	for _, p := range []ListItemProps{
 		{},
 		{ID: "i", Class: []string{"c"}, Attributes: templ.Attributes{"data-k": "v"}},
 	} {
@@ -66,5 +66,5 @@ func TestListCancelledContext(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
 	_ = List(ListProps[string]{Items: []string{"a"}}).Render(ctx, stickyBuffer())
-	_ = ListItem(ItemProps{}).Render(ctx, stickyBuffer())
+	_ = ListItem(ListItemProps{}).Render(ctx, stickyBuffer())
 }

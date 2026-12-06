@@ -15,12 +15,12 @@ func TestNavbarBurgerInteractive(t *testing.T) {
 	}{
 		{
 			name:  "defaults to navbar-menu",
-			props: NavbarBurgerProps{Interactive: true},
+			props: NavbarBurgerProps{IsInteractive: true},
 			want:  []string{"onclick=", `&#34;navbar-menu&#34;`, "is-active", "'Escape'", "closest('.navbar-item')"},
 		},
 		{
 			name:  "custom target",
-			props: NavbarBurgerProps{Interactive: true, TargetID: "main-menu"},
+			props: NavbarBurgerProps{IsInteractive: true, TargetID: "main-menu"},
 			want:  []string{`&#34;main-menu&#34;`},
 		},
 		{

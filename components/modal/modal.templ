@@ -47,7 +47,7 @@ type ModalProps struct {
 
 	// Enable closing on background click or Escape, trap focus inside the
 	// dialog, and restore focus when it closes. Requires ID.
-	Interactive bool
+	IsInteractive bool
 }
 
 // Modal renders overlay dialog containers.
@@ -78,7 +78,7 @@ templ Modal(props ...ModalProps) {
 		}
 		{ p.Attributes... }
 	>
-		if p.Interactive && p.ID != "" {
+		if p.IsInteractive && p.ID != "" {
 			@interactive.ModalScript(p.ID)
 		}
 		{ children... }
@@ -171,9 +171,9 @@ type ModalCloseProps struct {
 	Attributes templ.Attributes
 	// Render an onclick handler that removes the is-active class from the
 	// modal with TargetID.
-	Interactive bool
+	IsInteractive bool
 
-	// ID of the modal to close when Interactive is set.
+	// ID of the modal to close when IsInteractive is set.
 	TargetID string
 
 }
@@ -191,7 +191,7 @@ templ ModalClose(props ...ModalCloseProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-			if p.Interactive && p.TargetID != "" {
+			if p.IsInteractive && p.TargetID != "" {
 			onclick={ interactive.RemoveScript(p.TargetID) }
 		}
 	class={ style.New("modal-close").AddAll(p.Class).String() }

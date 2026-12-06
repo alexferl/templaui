@@ -78,10 +78,10 @@ type FileProps struct {
 	// Render a script that mirrors the selected file names into the
 	// FileName element. Requires IDs on both the file container and the
 	// file input.
-	Interactive bool
+	IsInteractive bool
 
 	// ID of the FileName element that receives the selected file names
-	// when Interactive is set.
+	// when IsInteractive is set.
 	TargetID string
 
 	// File upload component size (small, normal, medium, large)
@@ -184,7 +184,7 @@ func File(props ...FileProps) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		if p.Interactive && p.TargetID != "" {
+		if p.IsInteractive && p.TargetID != "" {
 			templ_7745c5c3_Err = interactive.FileName(p.ID, p.TargetID).Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err

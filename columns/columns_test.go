@@ -548,7 +548,7 @@ func TestGapValidation(t *testing.T) {
 		{"Gap 1 valid", Gap1, `<div class="columns is-1"></div>`},
 		{"Gap 4 valid", Gap4, `<div class="columns is-4"></div>`},
 		{"Gap 8 valid", Gap8, `<div class="columns is-8"></div>`},
-		{"Gap nil (unset)", nil, `<div class="columns"></div>`},
+		{"Gap unset", "", `<div class="columns"></div>`},
 	}
 
 	for _, tt := range tests {
@@ -580,11 +580,7 @@ func TestFormatGapClass(t *testing.T) {
 		{"Valid gap with mobile suffix", Gap2, "mobile", "is-2-mobile", true},
 		{"Valid gap with tablet suffix", Gap5, "tablet", "is-5-tablet", true},
 		{"Valid gap with desktop suffix", Gap7, "desktop", "is-7-desktop", true},
-		{"Nil gap", nil, "", "", false},
-		{"Nil gap with suffix", nil, "mobile", "", false},
-		{"Negative gap", someGap(-1), "", "", false},
-		{"Gap above maximum", someGap(9), "", "", false},
-		{"Gap far above maximum with suffix", someGap(100), "tablet", "", false},
+		{"Unset gap", "", "", "", false},
 	}
 
 	for _, tt := range tests {
@@ -680,7 +676,3 @@ func TestColumnsResponsiveGaps(t *testing.T) {
 		})
 	}
 }
-
-// someGap returns a pointer to v. Only the exported Gap constants are valid
-// for real use; this exists to exercise the out-of-range guard.
-func someGap(v int) Gap { return Gap(&v) }
