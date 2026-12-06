@@ -10,14 +10,14 @@ import (
 templ HomePage() {
 	@Page(PageProps{
 		Title:       "Introduction",
-		Description: "Bulma 1.0.4 components for the templ templating language.",
+		Description: "Bulma components for the templ templating language.",
 		Active:      "/",
 	}) {
 		@title.Title(title.TitleProps{Size: title.Is1}) {
 			TemplaUI
 		}
 		@title.Subtitle(title.SubtitleProps{Size: title.Is4}) {
-			Bulma 1.0.4 components for templ.
+			Bulma components for templ.
 		}
 		<div class="content">
 			<p>
@@ -26,7 +26,7 @@ templ HomePage() {
 				plain HTML and CSS; JavaScript behavior is opt-in.
 			</p>
 			<ul>
-				<li>All of Bulma 1.0.4, with no runtime JavaScript dependency.</li>
+				<li>All of Bulma, with no runtime JavaScript dependency.</li>
 				<li>Typed props with optional variadic configuration.</li>
 				<li>A typed theming API built on Bulma's CSS variables.</li>
 				<li>Accessible defaults: landmarks, dialog semantics and focus handling.</li>

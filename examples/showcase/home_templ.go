@@ -79,7 +79,7 @@ func HomePage() templ.Component {
 					}()
 				}
 				ctx = templ.InitializeContext(ctx)
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "Bulma 1.0.4 components for templ.")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "Bulma components for templ.")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -89,7 +89,7 @@ func HomePage() templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"content\"><p>TemplaUI renders Bulma's elements, components, forms, columns, grid and layout helpers as type-safe templ components. The default markup is plain HTML and CSS; JavaScript behavior is opt-in.</p><ul><li>All of Bulma 1.0.4, with no runtime JavaScript dependency.</li><li>Typed props with optional variadic configuration.</li><li>A typed theming API built on Bulma's CSS variables.</li><li>Accessible defaults: landmarks, dialog semantics and focus handling.</li><li>Generic <code>DataTable[T]</code> and <code>List[T]</code> render data-driven pages.</li></ul></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"content\"><p>TemplaUI renders Bulma's elements, components, forms, columns, grid and layout helpers as type-safe templ components. The default markup is plain HTML and CSS; JavaScript behavior is opt-in.</p><ul><li>All of Bulma, with no runtime JavaScript dependency.</li><li>Typed props with optional variadic configuration.</li><li>A typed theming API built on Bulma's CSS variables.</li><li>Accessible defaults: landmarks, dialog semantics and focus handling.</li><li>Generic <code>DataTable[T]</code> and <code>List[T]</code> render data-driven pages.</li></ul></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -295,7 +295,7 @@ func HomePage() templ.Component {
 		})
 		templ_7745c5c3_Err = Page(PageProps{
 			Title:       "Introduction",
-			Description: "Bulma 1.0.4 components for the templ templating language.",
+			Description: "Bulma components for the templ templating language.",
 			Active:      "/",
 		}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
