@@ -27,7 +27,6 @@ templ GettingStartedPage() {
 			</p>
 		</div>
 		@Snippet("go get github.com/a-h/templ@v0.3.1118\ngo get github.com/alexferl/templaui@v0.5.0")
-
 		@Demo(DemoProps{Title: "A complete document", Code: documentSnippet}) {
 			<p>
 				<code>Document</code> renders the HTML skeleton, meta tags and Bulma's
@@ -43,7 +42,6 @@ templ GettingStartedPage() {
 				Document API
 			}
 		}
-
 		@Demo(DemoProps{Title: "Local CSS"}) {
 			<p>
 				By default Bulma is loaded from a CDN. Set <code>Bulma</code> with
@@ -59,7 +57,6 @@ templ GettingStartedPage() {
 	// ...
 }`)
 		}
-
 		@Demo(DemoProps{Title: "Optional props"}) {
 			<div class="content">
 				<p>
@@ -79,7 +76,6 @@ templ GettingStartedPage() {
 	Configured
 }`)
 		}
-
 		@Demo(DemoProps{Title: "Typed kinds"}) {
 			<div class="content">
 				<p>
@@ -88,7 +84,9 @@ templ GettingStartedPage() {
 				</p>
 			</div>
 			@button.Buttons() {
-				@button.Button(button.ButtonProps{Kind: button.KindButton}) { Button }
+				@button.Button(button.ButtonProps{Kind: button.KindButton}) {
+					Button 
+				}
 				@button.Button(button.ButtonProps{
 					Kind:       button.KindAnchor,
 					Attributes: templ.Attributes{"href": "#"},
@@ -122,7 +120,6 @@ templ ThemingPage() {
 				want to serve it as an external stylesheet.
 			</p>
 		</div>
-
 		@Demo(DemoProps{Title: "Brand colors", Code: themeSnippet}) {
 			<div class="content">
 				<p>
@@ -134,7 +131,6 @@ templ ThemingPage() {
 				</p>
 			</div>
 		}
-
 		@Demo(DemoProps{Title: "Scoped themes"}) {
 			<div class="content">
 				<p>
@@ -154,7 +150,6 @@ templ ThemingPage() {
 			</div>
 			@Snippet(scopedThemeSnippet)
 		}
-
 		@Demo(DemoProps{Title: "Nested schemes", Code: themedSnippet}) {
 			<div class="content">
 				<p>
@@ -175,7 +170,6 @@ templ ThemingPage() {
 				</div>
 			}
 		}
-
 		@Demo(DemoProps{Title: "CSP and external stylesheets"}) {
 			<div class="content">
 				<p>
@@ -207,12 +201,11 @@ templ InteractivityPage() {
 				templ deduplicates them per page and applies your CSP nonce.
 			</p>
 		</div>
-
 		@Demo(DemoProps{Title: "Dropdown", Code: dropdownSnippet}) {
 			@dropdown.Dropdown(dropdown.DropdownProps{ID: "docs-dropdown"}) {
 				@dropdown.DropdownTrigger(dropdown.DropdownTriggerProps{
 					IsInteractive: true,
-					TargetID:    "docs-dropdown",
+					TargetID:      "docs-dropdown",
 				}) {
 					@dropdown.DropdownButton(dropdown.DropdownButtonProps{TargetID: "docs-dropdown"}) {
 						Actions
@@ -240,14 +233,13 @@ templ InteractivityPage() {
 				}
 			}
 		}
-
 		@Demo(DemoProps{Title: "Modal", Code: modalSnippet}) {
 			<button class="button is-primary" onclick={ interactive.AddScript("docs-modal") }>
 				Open modal
 			</button>
 			@modal.Modal(modal.ModalProps{
 				ID:             "docs-modal",
-				IsInteractive:    true,
+				IsInteractive:  true,
 				AriaLabelledBy: "docs-modal-title",
 			}) {
 				@modal.ModalBackground()
@@ -267,7 +259,6 @@ templ InteractivityPage() {
 				@modal.ModalClose(modal.ModalCloseProps{IsInteractive: true, TargetID: "docs-modal"})
 			}
 		}
-
 		@Demo(DemoProps{Title: "File upload", Code: `@file.File(file.FileProps{
 	ID:          "upload",
 	HasName:     true,
@@ -277,10 +268,10 @@ templ InteractivityPage() {
 	// FileLabel, FileInput, FileCTA, FileIcon, FileText, FileName
 }`}) {
 			@file.File(file.FileProps{
-				ID:          "docs-file",
-				HasName:     true,
+				ID:            "docs-file",
+				HasName:       true,
 				IsInteractive: true,
-				TargetID:    "docs-file-name",
+				TargetID:      "docs-file-name",
 			}) {
 				@file.FileLabel() {
 					@file.FileInput(file.FileInputProps{ID: "docs-file-input", Name: "attachment"})
@@ -298,7 +289,6 @@ templ InteractivityPage() {
 				}
 			}
 		}
-
 		@Demo(DemoProps{Title: "Navbar", Code: interactiveNavbarSnippet}) {
 			<div class="content">
 				<p>
@@ -309,7 +299,6 @@ templ InteractivityPage() {
 				</p>
 			</div>
 		}
-
 		@Demo(DemoProps{Title: "Custom controls"}) {
 			<div class="content">
 				<p>

@@ -13,6 +13,7 @@ import (
 	"github.com/alexferl/templaui/elements/button"
 	"github.com/alexferl/templaui/elements/image"
 	"github.com/alexferl/templaui/elements/title"
+	"github.com/alexferl/templaui/helpers"
 	"github.com/alexferl/templaui/layout/container"
 	"github.com/alexferl/templaui/layout/footer"
 	"github.com/alexferl/templaui/layout/hero"
@@ -343,6 +344,10 @@ func LayoutPage() templ.Component {
 					}()
 				}
 				ctx = templ.InitializeContext(ctx)
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<div class=\"content\"><p><code>hero.Video</code> renders Bulma's <code>.hero-video</code>, an absolutely positioned overlay that fills its nearest positioned ancestor. The hero must be that ancestor, so set <code>IsRelative</code> on it; the overlay is hidden below the tablet breakpoint.</p></div>")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
 				templ_7745c5c3_Var18 := templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 					templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
 					templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
@@ -367,17 +372,13 @@ func LayoutPage() templ.Component {
 							}()
 						}
 						ctx = templ.InitializeContext(ctx)
-						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<div class=\"has-text-centered\" style=\"padding: 6rem 1rem; color: #00d1b2;\">Background video area</div>")
+						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "<img src=\"https://bulma.io/assets/images/placeholders/1280x720.png\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover;\">")
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
 						return nil
 					})
-					templ_7745c5c3_Err = hero.Video(hero.VideoProps{
-						Attributes: templ.Attributes{
-							"style": "background-color: #1b1b1b;",
-						},
-					}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var19), templ_7745c5c3_Buffer)
+					templ_7745c5c3_Err = hero.Video(hero.VideoProps{IsTransparent: true}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var19), templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -417,7 +418,7 @@ func LayoutPage() templ.Component {
 									}()
 								}
 								ctx = templ.InitializeContext(ctx)
-								templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "Full-bleed background")
+								templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "Overlaid background")
 								if templ_7745c5c3_Err != nil {
 									return templ_7745c5c3_Err
 								}
@@ -439,7 +440,7 @@ func LayoutPage() templ.Component {
 									}()
 								}
 								ctx = templ.InitializeContext(ctx)
-								templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "Bulma hides the video below the tablet breakpoint.")
+								templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "The overlay sits behind the hero body, not in the layout.")
 								if templ_7745c5c3_Err != nil {
 									return templ_7745c5c3_Err
 								}
@@ -463,7 +464,11 @@ func LayoutPage() templ.Component {
 					}
 					return nil
 				})
-				templ_7745c5c3_Err = hero.Hero(hero.HeroProps{Color: hero.IsDark, Size: hero.IsMedium}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var18), templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = hero.Hero(hero.HeroProps{
+					Color: hero.IsDark,
+					Size:  hero.IsMedium,
+					Class: []string{string(helpers.IsRelative)},
+				}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var18), templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -519,7 +524,7 @@ func LayoutPage() templ.Component {
 						}()
 					}
 					ctx = templ.InitializeContext(ctx)
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "<p class=\"has-text-centered\">A footer with centered content.</p>")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "<p class=\"has-text-centered\">A footer with centered content.</p>")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -583,7 +588,7 @@ func LayoutPage() templ.Component {
 								}()
 							}
 							ctx = templ.InitializeContext(ctx)
-							templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "<div class=\"has-text-centered\"><p class=\"is-size-7 has-text-weight-semibold\">Downloads</p><p class=\"title is-4\">1,024</p></div>")
+							templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "<div class=\"has-text-centered\"><p class=\"is-size-7 has-text-weight-semibold\">Downloads</p><p class=\"title is-4\">1,024</p></div>")
 							if templ_7745c5c3_Err != nil {
 								return templ_7745c5c3_Err
 							}
@@ -605,7 +610,7 @@ func LayoutPage() templ.Component {
 								}()
 							}
 							ctx = templ.InitializeContext(ctx)
-							templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "<div class=\"has-text-centered\"><p class=\"is-size-7 has-text-weight-semibold\">Stars</p><p class=\"title is-4\">512</p></div>")
+							templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "<div class=\"has-text-centered\"><p class=\"is-size-7 has-text-weight-semibold\">Stars</p><p class=\"title is-4\">512</p></div>")
 							if templ_7745c5c3_Err != nil {
 								return templ_7745c5c3_Err
 							}
@@ -657,7 +662,7 @@ func LayoutPage() templ.Component {
 									}()
 								}
 								ctx = templ.InitializeContext(ctx)
-								templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "View repository")
+								templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "View repository")
 								if templ_7745c5c3_Err != nil {
 									return templ_7745c5c3_Err
 								}
@@ -739,7 +744,7 @@ func LayoutPage() templ.Component {
 								}()
 							}
 							ctx = templ.InitializeContext(ctx)
-							templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "<img src=\"https://bulma.io/assets/images/placeholders/128x128.png\" alt=\"Placeholder avatar\">")
+							templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "<img src=\"https://bulma.io/assets/images/placeholders/128x128.png\" alt=\"Placeholder avatar\">")
 							if templ_7745c5c3_Err != nil {
 								return templ_7745c5c3_Err
 							}
@@ -767,7 +772,7 @@ func LayoutPage() templ.Component {
 							}()
 						}
 						ctx = templ.InitializeContext(ctx)
-						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "<p class=\"title is-5\">TemplaUI</p><p>The media object pairs an image with content. It nests to create comment threads and activity feeds.</p>")
+						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "<p class=\"title is-5\">TemplaUI</p><p>The media object pairs an image with content. It nests to create comment threads and activity feeds.</p>")
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}

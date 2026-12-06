@@ -133,9 +133,12 @@ templ NavbarStructureDemo() {
 			@navbar.NavbarItem() {
 				Structure
 			}
-			@navbar.NavbarBurger(navbar.NavbarBurgerProps{IsInteractive: true})
+			@navbar.NavbarBurger(navbar.NavbarBurgerProps{
+				IsInteractive: true,
+				TargetID:      "structure-menu",
+			})
 		}
-		@navbar.NavbarMenu() {
+		@navbar.NavbarMenu(navbar.NavbarMenuProps{ID: "structure-menu"}) {
 			@navbar.NavbarStart() {
 				@navbar.NavbarItem(navbar.NavbarItemProps{IsActive: true}) {
 					Item

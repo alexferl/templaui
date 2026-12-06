@@ -317,7 +317,11 @@ const heroSnippet = `@hero.Hero(hero.HeroProps{Color: hero.IsInfo, Size: hero.Is
 	}
 }`
 
-const heroVideoSnippet = `@hero.Hero(hero.HeroProps{Color: hero.IsDark, Size: hero.IsMedium}) {
+const heroVideoSnippet = `@hero.Hero(hero.HeroProps{
+	Color: hero.IsDark,
+	Size:  hero.IsMedium,
+	Class: []string{string(helpers.IsRelative)},
+}) {
 	@hero.Video(hero.VideoProps{IsTransparent: true}) {
 		<video autoplay loop muted playsinline>
 			<source src="/bg.mp4" type="video/mp4"/>
@@ -333,8 +337,12 @@ const navbarStructureSnippet = `@navbar.Navbar() {
 		@navbar.NavbarTabs() {
 			@navbar.NavbarItem(navbar.NavbarItemProps{IsTab: true}) { Tab }
 		}
+		@navbar.NavbarBurger(navbar.NavbarBurgerProps{
+			IsInteractive: true,
+			TargetID:      "structure-menu",
+		})
 	}
-	@navbar.NavbarMenu() {
+	@navbar.NavbarMenu(navbar.NavbarMenuProps{ID: "structure-menu"}) {
 		@navbar.NavbarStart() { /* links */ }
 		@navbar.NavbarContent() {
 			<input class="input" type="search"/>

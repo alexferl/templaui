@@ -34,7 +34,6 @@ templ ElementsPage() {
 		@title.Title(title.TitleProps{Size: title.Is2}) {
 			Elements
 		}
-
 		@Demo(DemoProps{Title: "Buttons", Code: buttonsSnippet}) {
 			@button.Buttons() {
 				@button.Button(button.ButtonProps{Color: button.IsPrimary}) {
@@ -62,7 +61,6 @@ templ ElementsPage() {
 				}
 			}
 		}
-
 		@Demo(DemoProps{Title: "Tags", Code: tagsSnippet}) {
 			@tag.Tags() {
 				@tag.Tag(tag.TagProps{Color: tag.IsPrimary}) {
@@ -79,7 +77,6 @@ templ ElementsPage() {
 				}
 			}
 		}
-
 		@Demo(DemoProps{Title: "Notification", Code: notificationSnippet}) {
 			@notification.Notification(notification.NotificationProps{
 				Color: notification.IsInfo,
@@ -94,7 +91,6 @@ templ ElementsPage() {
 				<p>This content is still loading.</p>
 			}
 		}
-
 		@Demo(DemoProps{Title: "Message", Code: messageSnippet}) {
 			@message.Message(message.MessageProps{Color: message.IsWarning}) {
 				@message.MessageHeader() {
@@ -105,11 +101,10 @@ templ ElementsPage() {
 				}
 			}
 		}
-
 		@Demo(DemoProps{Title: "Progress", Code: progressSnippet}) {
 			@progress.Progress(progress.ProgressProps{
-				Value:      65,
-				HasValue:   true,
+				Value:     65,
+				HasValue:  true,
 				AriaLabel: "Example progress",
 				Color:     progress.IsPrimary,
 			})
@@ -118,12 +113,10 @@ templ ElementsPage() {
 				Color:     progress.IsInfo,
 			})
 		}
-
 		@Demo(DemoProps{Title: "Skeleton", Code: skeletonSnippet}) {
 			@skeleton.Block()
 			@skeleton.Lines(skeleton.LinesProps{Count: 3})
 		}
-
 		@Demo(DemoProps{Title: "Icons", Code: iconSnippet}) {
 			<div class="is-flex is-align-items-center is-gap-4">
 				@icon.Icon(icon.IconProps{TextColor: helpers.IsPrimary, Size: icon.IsMedium}) {
@@ -137,7 +130,6 @@ templ ElementsPage() {
 				}
 			</div>
 		}
-
 		@Demo(DemoProps{Title: "Loader and delete", Code: loaderSnippet}) {
 			<div class="is-flex is-align-items-center is-gap-4">
 				@loader.Loader()
@@ -145,7 +137,6 @@ templ ElementsPage() {
 				@deletebutton.Delete(deletebutton.DeleteProps{Size: deletebutton.IsLarge, AriaLabel: "Remove item"})
 			</div>
 		}
-
 		@Demo(DemoProps{Title: "Image", Code: imageSnippet}) {
 			@image.Image(image.ImageProps{Size: image.Is128x128, IsRounded: true}) {
 				<img src="https://bulma.io/assets/images/placeholders/128x128.png" alt="Placeholder avatar"/>
@@ -154,7 +145,6 @@ templ ElementsPage() {
 				<img src="https://bulma.io/assets/images/placeholders/640x360.png" alt="Placeholder banner"/>
 			}
 		}
-
 		@Demo(DemoProps{Title: "Titles and text", Code: titlesSnippet}) {
 			@title.Title(title.TitleProps{Size: title.Is3}) {
 				Title 3
@@ -189,7 +179,6 @@ templ ElementsPage() {
 				}.
 			</p>
 		}
-
 		@Demo(DemoProps{Title: "Links", Code: linksSnippet}) {
 			<div class="is-flex is-flex-wrap-wrap is-gap-4">
 				@anchor.Anchor(anchor.AnchorProps{Href: link("/elements"), TextColor: anchor.HasTextPrimary}) {
@@ -207,7 +196,6 @@ templ ElementsPage() {
 				}
 			</div>
 		}
-
 		@Demo(DemoProps{Title: "Table", Code: `@table.Table(table.TableProps{Caption: "People"}) {
 	@table.Head() {
 		@table.Row() {
@@ -241,7 +229,6 @@ templ ElementsPage() {
 				}
 			}
 		}
-
 		@Demo(DemoProps{Title: "DataTable", Code: dataSnippet}) {
 			@table.Container() {
 				@table.DataTable(table.DataTableProps[string]{
@@ -253,7 +240,6 @@ templ ElementsPage() {
 				})
 			}
 		}
-
 		@Demo(DemoProps{Title: "List", Code: listSnippet}) {
 			@list.List(list.ListProps[string]{
 				Items: []string{"One", "Two", "Three"},

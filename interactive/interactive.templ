@@ -14,6 +14,7 @@
 package interactive
 
 // ToggleScript toggles the is-active class on the element with the given ID.
+
 script ToggleScript(id string) {
 	var el = document.getElementById(id);
 	if (el) {
@@ -22,6 +23,7 @@ script ToggleScript(id string) {
 }
 
 // AddScript adds the is-active class to the element with the given ID.
+
 script AddScript(id string) {
 	var el = document.getElementById(id);
 	if (el) {
@@ -30,6 +32,7 @@ script AddScript(id string) {
 }
 
 // RemoveScript removes the is-active class from the element with the given ID.
+
 script RemoveScript(id string) {
 	var el = document.getElementById(id);
 	if (el) {
@@ -45,6 +48,7 @@ script RemoveScript(id string) {
 // and buttons: aria-expanded is written to the element that carries
 // aria-controls="<id>". The forked document listeners are installed on the
 // first click, not on page load, and Escape returns focus to the trigger.
+
 script DropdownScript(id string) {
 	var el = document.getElementById(id);
 	if (!el) {
@@ -97,6 +101,7 @@ script DropdownScript(id string) {
 // to the burger that carries aria-controls="<id>". The document listeners are
 // installed on the first click, not on page load, and Escape returns focus to
 // the burger.
+
 script NavbarScript(id string) {
 	var menu = document.getElementById(id);
 	if (!menu) {
@@ -165,6 +170,7 @@ script NavbarScript(id string) {
 // IsInteractive property is set. The script handles a modal that is already
 // open when the observer attaches, so server-rendered is-active works the
 // same as a script-opened modal.
+
 script ModalScript(id string) {
 	var el = document.getElementById(id);
 	if (!el || el.__templauiModal) {
@@ -244,6 +250,7 @@ script ModalScript(id string) {
 
 // FileScript mirrors the selected file names from the input with inputID
 // into the element with outputID.
+
 script FileScript(inputID, outputID string) {
 	var input = document.getElementById(inputID);
 	var output = document.getElementById(outputID);

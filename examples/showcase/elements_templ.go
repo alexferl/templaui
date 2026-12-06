@@ -1259,7 +1259,7 @@ func ElementsPage() templ.Component {
 									var templ_7745c5c3_Var59 string
 									templ_7745c5c3_Var59, templ_7745c5c3_Err = templ.JoinStringErrs(p.Name)
 									if templ_7745c5c3_Err != nil {
-										return templ.Error{Err: templ_7745c5c3_Err, FileName: `examples/showcase/elements.templ`, Line: 234, Col: 16}
+										return templ.Error{Err: templ_7745c5c3_Err, FileName: `examples/showcase/elements.templ`, Line: 222, Col: 16}
 									}
 									_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var59))
 									if templ_7745c5c3_Err != nil {
@@ -1286,7 +1286,7 @@ func ElementsPage() templ.Component {
 									var templ_7745c5c3_Var61 string
 									templ_7745c5c3_Var61, templ_7745c5c3_Err = templ.JoinStringErrs(p.Role)
 									if templ_7745c5c3_Err != nil {
-										return templ.Error{Err: templ_7745c5c3_Err, FileName: `examples/showcase/elements.templ`, Line: 237, Col: 16}
+										return templ.Error{Err: templ_7745c5c3_Err, FileName: `examples/showcase/elements.templ`, Line: 225, Col: 16}
 									}
 									_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var61))
 									if templ_7745c5c3_Err != nil {

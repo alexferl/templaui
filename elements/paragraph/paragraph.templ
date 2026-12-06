@@ -57,17 +57,20 @@ templ Paragraph(props ...ParagraphProps) {
 	{{ p := propsutil.First(props...) }}
 	// Build class string only if we have classes to add
 	{{ var classes []string }}
-	{{if p.Size != "" {
-	classes = append(classes, string(p.Size))
-}
+	{{
+		if p.Size != "" {
+			classes = append(classes, string(p.Size))
+		}
 	}}
-	{{if p.TextColor != "" {
-	classes = append(classes, string(p.TextColor))
-}
+	{{
+		if p.TextColor != "" {
+			classes = append(classes, string(p.TextColor))
+		}
 	}}
-	{{if len(p.Class) > 0 {
-	classes = append(classes, p.Class...)
-}
+	{{
+		if len(p.Class) > 0 {
+			classes = append(classes, p.Class...)
+		}
 	}}
 	<p
 		if p.ID != "" {

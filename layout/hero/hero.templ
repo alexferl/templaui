@@ -41,6 +41,10 @@ const (
 // perfect for landing pages, feature announcements, and prominent
 // calls-to-action. Support color variants and sizing from small
 // padding adjustments to full viewport height coverage.
+//
+// A hero is not a positioned element. When it contains a Video overlay,
+// add helpers.IsRelative to Class so the overlay covers the hero rather
+// than the page.
 type HeroProps struct {
 	// Optional HTML id attribute for the hero section
 	ID string
@@ -190,7 +194,6 @@ templ HeroFoot(props ...HeroFootProps) {
 }
 
 // VideoProps defines configuration for hero background videos.
-//
 // Use this type to configure .hero-video elements which overlay a video
 // on the whole hero. Bulma hides the wrapper below tablet width, so the
 // hero content must remain readable without it.
@@ -208,12 +211,27 @@ type VideoProps struct {
 	IsTransparent bool
 }
 
-// Video renders a full-bleed background video for heroes.
+// Video renders a full-bleed background layer for heroes.
 //
-// This component renders Bulma's .hero-video class as a div element which
-// covers the entire hero. Place a video element inside it. Bulma hides the
-// wrapper on screens narrower than the tablet breakpoint, and its opacity
-// can be lowered with IsTransparent.
+// This component renders Bulma's .hero-video class, an absolutely positioned
+// overlay that fills its nearest positioned ancestor. Bulma does not set that
+// ancestor; the hero (or a wrapper around it) must be positioned. The cleanest
+// way is to put .is-relative on the hero itself:
+//
+//	@hero.Hero(hero.HeroProps{
+//		Class: []string{string(helpers.IsRelative)},
+//	}) {
+//		@hero.Video(hero.VideoProps{IsTransparent: true}) {
+//			<video autoplay loop muted playsinline>
+//				<source src="/bg.mp4" type="video/mp4"/>
+//			</video>
+//		}
+//		@hero.HeroBody() { ... }
+//	}
+//
+// The overlay is hidden below Bulma's tablet breakpoint, so the hero content
+// must stand on its own without it. Bulma styles a <video> child to cover the
+// area; use IsTransparent to dim it.
 templ Video(props ...VideoProps) {
 	{{ p := propsutil.First(props...) }}
 	<div
@@ -228,7 +246,6 @@ templ Video(props ...VideoProps) {
 }
 
 // ButtonsProps defines configuration for hero call-to-action button rows.
-//
 // Use this type to configure .hero-buttons elements which align a group
 // of buttons under hero text.
 type ButtonsProps struct {

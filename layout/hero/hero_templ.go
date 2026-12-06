@@ -50,6 +50,10 @@ const (
 // perfect for landing pages, feature announcements, and prominent
 // calls-to-action. Support color variants and sizing from small
 // padding adjustments to full viewport height coverage.
+//
+// A hero is not a positioned element. When it contains a Video overlay,
+// add helpers.IsRelative to Class so the overlay covers the hero rather
+// than the page.
 type HeroProps struct {
 	// Optional HTML id attribute for the hero section
 	ID string
@@ -111,7 +115,7 @@ func Hero(props ...HeroProps) templ.Component {
 				var templ_7745c5c3_Var2 string
 				templ_7745c5c3_Var2, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `layout/hero/hero.templ`, Line: 74, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `layout/hero/hero.templ`, Line: 78, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var2)
 				if templ_7745c5c3_Err != nil {
@@ -232,7 +236,7 @@ func HeroHead(props ...HeroHeadProps) templ.Component {
 				var templ_7745c5c3_Var6 string
 				templ_7745c5c3_Var6, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `layout/hero/hero.templ`, Line: 110, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `layout/hero/hero.templ`, Line: 114, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var6)
 				if templ_7745c5c3_Err != nil {
@@ -354,7 +358,7 @@ func HeroBody(props ...HeroBodyProps) templ.Component {
 				var templ_7745c5c3_Var10 string
 				templ_7745c5c3_Var10, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `layout/hero/hero.templ`, Line: 147, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `layout/hero/hero.templ`, Line: 151, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var10)
 				if templ_7745c5c3_Err != nil {
@@ -475,7 +479,7 @@ func HeroFoot(props ...HeroFootProps) templ.Component {
 				var templ_7745c5c3_Var14 string
 				templ_7745c5c3_Var14, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `layout/hero/hero.templ`, Line: 183, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `layout/hero/hero.templ`, Line: 187, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var14)
 				if templ_7745c5c3_Err != nil {
@@ -539,7 +543,6 @@ func HeroFoot(props ...HeroFootProps) templ.Component {
 }
 
 // VideoProps defines configuration for hero background videos.
-//
 // Use this type to configure .hero-video elements which overlay a video
 // on the whole hero. Bulma hides the wrapper below tablet width, so the
 // hero content must remain readable without it.
@@ -557,12 +560,27 @@ type VideoProps struct {
 	IsTransparent bool
 }
 
-// Video renders a full-bleed background video for heroes.
+// Video renders a full-bleed background layer for heroes.
 //
-// This component renders Bulma's .hero-video class as a div element which
-// covers the entire hero. Place a video element inside it. Bulma hides the
-// wrapper on screens narrower than the tablet breakpoint, and its opacity
-// can be lowered with IsTransparent.
+// This component renders Bulma's .hero-video class, an absolutely positioned
+// overlay that fills its nearest positioned ancestor. Bulma does not set that
+// ancestor; the hero (or a wrapper around it) must be positioned. The cleanest
+// way is to put .is-relative on the hero itself:
+//
+//	@hero.Hero(hero.HeroProps{
+//		Class: []string{string(helpers.IsRelative)},
+//	}) {
+//		@hero.Video(hero.VideoProps{IsTransparent: true}) {
+//			<video autoplay loop muted playsinline>
+//				<source src="/bg.mp4" type="video/mp4"/>
+//			</video>
+//		}
+//		@hero.HeroBody() { ... }
+//	}
+//
+// The overlay is hidden below Bulma's tablet breakpoint, so the hero content
+// must stand on its own without it. Bulma styles a <video> child to cover the
+// area; use IsTransparent to dim it.
 func Video(props ...VideoProps) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
@@ -598,7 +616,7 @@ func Video(props ...VideoProps) templ.Component {
 				var templ_7745c5c3_Var18 string
 				templ_7745c5c3_Var18, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `layout/hero/hero.templ`, Line: 221, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `layout/hero/hero.templ`, Line: 239, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var18)
 				if templ_7745c5c3_Err != nil {
@@ -662,7 +680,6 @@ func Video(props ...VideoProps) templ.Component {
 }
 
 // ButtonsProps defines configuration for hero call-to-action button rows.
-//
 // Use this type to configure .hero-buttons elements which align a group
 // of buttons under hero text.
 type ButtonsProps struct {
@@ -716,7 +733,7 @@ func Buttons(props ...ButtonsProps) templ.Component {
 				var templ_7745c5c3_Var22 string
 				templ_7745c5c3_Var22, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `layout/hero/hero.templ`, Line: 254, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `layout/hero/hero.templ`, Line: 271, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var22)
 				if templ_7745c5c3_Err != nil {

@@ -24,7 +24,6 @@ templ ComponentsPage() {
 		@title.Title(title.TitleProps{Size: title.Is2}) {
 			Components
 		}
-
 		@Demo(DemoProps{Title: "Breadcrumb", Code: breadcrumbSnippet}) {
 			@breadcrumb.BreadcrumbItems(breadcrumb.ItemsProps{
 				Items: []breadcrumb.Item{
@@ -34,7 +33,6 @@ templ ComponentsPage() {
 				},
 			})
 		}
-
 		@Demo(DemoProps{Title: "Card", Code: cardSnippet}) {
 			@card.Card() {
 				@card.CardHeader() {
@@ -60,7 +58,6 @@ templ ComponentsPage() {
 				}
 			}
 		}
-
 		@Demo(DemoProps{Title: "Menu", Code: menuSnippet}) {
 			@menu.MenuItems(menu.ItemsProps{
 				AriaLabel: "Example menu",
@@ -73,7 +70,6 @@ templ ComponentsPage() {
 				},
 			})
 		}
-
 		@Demo(DemoProps{Title: "Pagination", Code: paginationSnippet}) {
 			@pagination.PaginationItems(pagination.ItemsProps{
 				Current: 2,
@@ -81,7 +77,6 @@ templ ComponentsPage() {
 				Href:    func(page int) string { return "#page-" + strconv.Itoa(page) },
 			})
 		}
-
 		@Demo(DemoProps{Title: "Panel", Code: panelSnippet}) {
 			@panel.Panel(panel.PanelProps{Color: panel.IsPrimary}) {
 				@panel.PanelHeading() {
@@ -117,7 +112,6 @@ templ ComponentsPage() {
 				},
 			})
 		}
-
 		@Demo(DemoProps{Title: "Tabs", Code: tabsSnippet}) {
 			@tabs.TabsItems(tabs.ItemsProps{
 				Items: []tabs.Item{

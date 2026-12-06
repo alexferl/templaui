@@ -188,13 +188,14 @@ type MenuItemProps struct {
 templ MenuItem(props ...MenuItemProps) {
 	{{ p := propsutil.First(props...) }}
 	{{ kind := p.Kind }}
-	{{if kind == "" {
-	if p.Href != "" {
-		kind = ItemKindAnchor
-	} else {
-		kind = ItemKindDiv
-	}
-}
+	{{
+		if kind == "" {
+			if p.Href != "" {
+				kind = ItemKindAnchor
+			} else {
+				kind = ItemKindDiv
+			}
+		}
 	}}
 	{{ class := style.New("menu-item").Add("is-active", p.IsActive).Add("is-selected", p.IsSelected).AddAll(p.Class).String() }}
 	if kind == ItemKindAnchor {

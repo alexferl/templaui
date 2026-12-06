@@ -141,9 +141,9 @@ templ PanelTabs(props ...PanelTabsProps) {
 type Kind string
 
 const (
-	KindDiv    Kind = "div"    // Render as <div> (default)
-	KindAnchor Kind = "a"      // Render as <a>
-	KindLabel  Kind = "label"  // Render as <label>
+	KindDiv    Kind = "div"   // Render as <div> (default)
+	KindAnchor Kind = "a"     // Render as <a>
+	KindLabel  Kind = "label" // Render as <label>
 )
 
 // PanelBlockProps defines configuration for panel content blocks.
@@ -180,9 +180,10 @@ type PanelBlockProps struct {
 templ PanelBlock(props ...PanelBlockProps) {
 	{{ p := propsutil.First(props...) }}
 	{{ kind := p.Kind }}
-	{{if kind == "" {
-	kind = KindDiv
-}
+	{{
+		if kind == "" {
+			kind = KindDiv
+		}
 	}}
 	if kind == KindAnchor {
 		<a
@@ -256,7 +257,6 @@ templ PanelIcon(props ...PanelIconProps) {
 }
 
 // PanelListProps defines configuration for lists of panel links.
-//
 // Use this type to configure .panel-list elements, which Bulma styles as
 // a plain list of links inside a panel. Unlike panel blocks, list links
 // carry no background or active block styling.

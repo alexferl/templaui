@@ -215,6 +215,11 @@ The same `IsInteractive` and `TargetID` options are available on
 (toggles the dropdown), `modal.ModalClose` (closes the modal) and
 `file.File` (mirrors selected file names into a `file.FileName`).
 
+Menus default to `id="navbar-menu"`. When a page has more than one navbar,
+give each menu a unique ID and set the same value as its burger's
+`TargetID`; otherwise the IDs collide and every burger toggles the first
+menu.
+
 `navbar.NavbarBurger` and `dropdown.DropdownTrigger` also close their menu
 on an item click, a click outside, or Escape. Set `IsInteractive` on
 `modal.Modal` itself to close it on background click or Escape and restore
@@ -249,9 +254,10 @@ Components render the semantics their markup can carry:
   `aria-controls` to a dropdown trigger, and the interactive scripts keep
   `aria-expanded` in sync for dropdowns and navbar burgers. Navbar links
   expose `aria-expanded` from their `IsActive` state.
-- `navbar.NavbarBurger` renders `tabindex="0"` (unless you supply one), and
-  its script forwards Enter and Space to the click handler, so the burger
-  works from the keyboard.
+- `navbar.NavbarBurger` renders Bulma's four hamburger bars (hidden from
+  screen readers) unless you pass children, and `tabindex="0"` unless you
+  supply one. Its script forwards Enter and Space to the click handler, so
+  the burger works from the keyboard.
 - Disabled pagination links render `is-disabled`, `aria-disabled="true"`
   and `tabindex="-1"` with no href, instead of an invalid `disabled`
   attribute on an anchor.

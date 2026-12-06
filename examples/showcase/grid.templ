@@ -16,7 +16,6 @@ templ GridPage() {
 		@title.Title(title.TitleProps{Size: title.Is2}) {
 			Columns & grid
 		}
-
 		@Demo(DemoProps{Title: "Columns", Code: columnsSnippet}) {
 			@columns.Columns() {
 				@columns.Column(columns.ColumnProps{Size: columns.Size4}) {
@@ -35,26 +34,24 @@ templ GridPage() {
 				}
 			}
 		}
-
 		@Demo(DemoProps{Title: "Responsive columns", Code: responsiveColumnsSnippet}) {
 			@columns.Columns(columns.ColumnsProps{IsMultiline: true}) {
 				@columns.Column(columns.ColumnProps{
-					Size:       columns.Size12,
-					SizeTablet: columns.Size8,
+					Size:        columns.Size12,
+					SizeTablet:  columns.Size8,
 					SizeDesktop: columns.Size6,
 				}) {
 					<div class="box">Full width on mobile, two thirds on tablet, half on desktop.</div>
 				}
 				@columns.Column(columns.ColumnProps{
-					Size:       columns.Size12,
-					SizeTablet: columns.Size4,
+					Size:        columns.Size12,
+					SizeTablet:  columns.Size4,
 					SizeDesktop: columns.Size6,
 				}) {
 					<div class="box">The same responsive rules in reverse.</div>
 				}
 			}
 		}
-
 		@Demo(DemoProps{Title: "Smart grid", Code: smartGridSnippet}) {
 			@grid.Grid(grid.GridProps{ColMin: grid.ColMin12}) {
 				for _, label := range []string{"One", "Two", "Three", "Four", "Five"} {
@@ -62,7 +59,6 @@ templ GridPage() {
 				}
 			}
 		}
-
 		@Demo(DemoProps{Title: "Fixed grid", Code: fixedGridSnippet}) {
 			@grid.FixedGrid(grid.FixedGridProps{
 				Cols3:       true,
@@ -74,7 +70,6 @@ templ GridPage() {
 				}
 			}
 		}
-
 		@Demo(DemoProps{Title: "Grid cells", Code: gridCellsSnippet}) {
 			@grid.Grid(grid.GridProps{ColMin: grid.ColMin8}) {
 				@grid.Cell(grid.CellProps{ColSpan: 2}) {

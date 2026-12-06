@@ -61,10 +61,10 @@ type FieldProps struct {
 templ Field(props ...FieldProps) {
 	{{ p := propsutil.First(props...) }}
 	{{
-	// Logic: grouped modifiers imply base grouped class
-	hasGrouped := p.IsGrouped || p.IsGroupedCentered || p.IsGroupedRight || p.IsGroupedMultiline
-	// Logic: addons modifiers imply base addons class
-	hasAddons := p.HasAddons || p.HasAddonsCentered || p.HasAddonsRight || p.HasAddonsFullwidth
+		// Logic: grouped modifiers imply base grouped class
+		hasGrouped := p.IsGrouped || p.IsGroupedCentered || p.IsGroupedRight || p.IsGroupedMultiline
+		// Logic: addons modifiers imply base addons class
+		hasAddons := p.HasAddons || p.HasAddonsCentered || p.HasAddonsRight || p.HasAddonsFullwidth
 	}}
 	<div
 		if p.ID != "" {
