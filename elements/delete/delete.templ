@@ -27,6 +27,9 @@ type DeleteProps struct {
 	// List of additional CSS classes to apply to the delete button
 	Class []string
 
+	// Accessible label announced by screen readers (defaults to "Delete")
+	AriaLabel string
+
 	// Additional arbitrary HTML attributes
 	Attributes templ.Attributes
 
@@ -46,11 +49,15 @@ type DeleteProps struct {
 // aspect ratio at all sizes and includes proper accessibility semantics.
 templ Delete(props ...DeleteProps) {
 	{{ p := propsutil.First(props...) }}
+	{{ label := propsutil.ARIAValue(p.AriaLabel, p.Attributes, "aria-label", "Delete") }}
 	<button
 		if p.ID != "" {
 			id={ p.ID }
 		}
 		class={ style.New("delete").Add(p.Size, p.Size != "").Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String() }
+		if label != "" {
+			aria-label={ label }
+		}
 		{ p.Attributes... }
 	>
 		{ children... }

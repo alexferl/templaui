@@ -17,27 +17,32 @@ func TestDelete(t *testing.T) {
 		{
 			name:   "Default",
 			props:  DeleteProps{},
-			expect: `<button class="delete"></button>`,
+			expect: `<button class="delete" aria-label="Delete"></button>`,
+		},
+		{
+			name:   "With custom accessible label",
+			props:  DeleteProps{AriaLabel: "Dismiss"},
+			expect: `<button class="delete" aria-label="Dismiss"></button>`,
 		},
 		{
 			name:   "With ID and custom classes",
 			props:  DeleteProps{ID: "delete1", Class: []string{"custom-delete"}},
-			expect: `<button id="delete1" class="delete custom-delete"></button>`,
+			expect: `<button id="delete1" class="delete custom-delete" aria-label="Delete"></button>`,
 		},
 		{
 			name:   "With small size",
 			props:  DeleteProps{Size: IsSmall},
-			expect: `<button class="delete is-small"></button>`,
+			expect: `<button class="delete is-small" aria-label="Delete"></button>`,
 		},
 		{
 			name:   "With medium size",
 			props:  DeleteProps{Size: IsMedium},
-			expect: `<button class="delete is-medium"></button>`,
+			expect: `<button class="delete is-medium" aria-label="Delete"></button>`,
 		},
 		{
 			name:   "With large size",
 			props:  DeleteProps{Size: IsLarge},
-			expect: `<button class="delete is-large"></button>`,
+			expect: `<button class="delete is-large" aria-label="Delete"></button>`,
 		},
 		{
 			name: "With attributes",
@@ -60,7 +65,7 @@ func TestDelete(t *testing.T) {
 		{
 			name:   "With skeleton",
 			props:  DeleteProps{IsSkeleton: true},
-			expect: `<button class="delete is-skeleton"></button>`,
+			expect: `<button class="delete is-skeleton" aria-label="Delete"></button>`,
 		},
 	}
 

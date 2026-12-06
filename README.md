@@ -211,6 +211,31 @@ For custom controls, use the scripts directly as event handlers:
 When your app already has CSP enabled, pass a nonce through the render
 context and templ will add it to the generated `<script>` tags.
 
+### Accessibility
+
+Components render the semantics their markup can carry:
+
+- Breadcrumb and pagination render labelled navigation landmarks by
+  default; navbar and menu accept an `AriaLabel`, which overrides or
+  supplies the label.
+- `dropdown.DropdownButton` adds `aria-haspopup`, `aria-expanded` and
+  `aria-controls` to a dropdown trigger, and the interactive scripts keep
+  `aria-expanded` in sync for dropdowns and navbar burgers. Navbar links
+  expose `aria-expanded` from their `IsActive` state.
+- `modal.Modal` renders `role="dialog"` and `aria-modal="true"`; set
+  `AriaLabel` or `AriaLabelledBy` to name the dialog. With `Interactive`,
+  it moves focus inside, traps Tab, closes on Escape, and restores focus.
+- `delete.Delete` and `modal.ModalClose` default to the accessible labels
+  "Delete" and "Close"; override them with `AriaLabel`.
+- `icon.Icon` and `form.Icon` are decorative by default (`aria-hidden`);
+  give them an `AriaLabel` when they convey meaning. Skeleton placeholders
+  are hidden from screen readers.
+- Loading buttons set `aria-busy="true"`, and file name outputs use
+  `aria-live="polite"`.
+
+Anything else can be passed through `Attributes`. Explicit attribute
+values win over component defaults, so they are never emitted twice.
+
 ### Generic data components
 
 For data-driven markup, `table.DataTable` and `list.List` render from a

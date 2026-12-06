@@ -18,42 +18,47 @@ func TestIcon(t *testing.T) {
 		{
 			name:   "Default",
 			props:  IconProps{},
-			expect: `<span class="icon"></span>`,
+			expect: `<span class="icon" aria-hidden="true"></span>`,
 		},
 		{
 			name:   "With ID and custom classes",
 			props:  IconProps{ID: "icon1", Class: []string{"custom-icon"}},
-			expect: `<span id="icon1" class="icon custom-icon"></span>`,
+			expect: `<span id="icon1" class="icon custom-icon" aria-hidden="true"></span>`,
 		},
 		{
 			name:   "With small size",
 			props:  IconProps{Size: IsSmall},
-			expect: `<span class="icon is-small"></span>`,
+			expect: `<span class="icon is-small" aria-hidden="true"></span>`,
 		},
 		{
 			name:   "With medium size",
 			props:  IconProps{Size: IsMedium},
-			expect: `<span class="icon is-medium"></span>`,
+			expect: `<span class="icon is-medium" aria-hidden="true"></span>`,
 		},
 		{
 			name:   "With large size",
 			props:  IconProps{Size: IsLarge},
-			expect: `<span class="icon is-large"></span>`,
+			expect: `<span class="icon is-large" aria-hidden="true"></span>`,
 		},
 		{
 			name:   "With color",
 			props:  IconProps{Color: helpers.IsPrimary},
-			expect: `<span class="icon is-primary"></span>`,
+			expect: `<span class="icon is-primary" aria-hidden="true"></span>`,
 		},
 		{
 			name:   "With danger color",
 			props:  IconProps{Color: helpers.IsDanger},
-			expect: `<span class="icon is-danger"></span>`,
+			expect: `<span class="icon is-danger" aria-hidden="true"></span>`,
 		},
 		{
 			name:   "With color and size",
 			props:  IconProps{Color: helpers.IsSuccess, Size: IsLarge},
-			expect: `<span class="icon is-success is-large"></span>`,
+			expect: `<span class="icon is-success is-large" aria-hidden="true"></span>`,
+		},
+		{
+			name:   "With accessible label",
+			props:  IconProps{AriaLabel: "Home"},
+			expect: `<span class="icon" role="img" aria-label="Home"></span>`,
 		},
 		{
 			name: "All fields combined",
@@ -69,7 +74,7 @@ func TestIcon(t *testing.T) {
 		{
 			name:   "With skeleton",
 			props:  IconProps{IsSkeleton: true},
-			expect: `<span class="icon is-skeleton"></span>`,
+			expect: `<span class="icon is-skeleton" aria-hidden="true"></span>`,
 		},
 	}
 

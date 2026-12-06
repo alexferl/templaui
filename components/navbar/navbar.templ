@@ -177,6 +177,9 @@ type NavbarBurgerProps struct {
 	// List of additional CSS classes to apply to the burger
 	Class []string
 
+	// Accessible label announced by screen readers (defaults to "menu")
+	AriaLabel string
+
 	// Additional arbitrary HTML attributes
 	Attributes templ.Attributes
 
@@ -205,6 +208,7 @@ templ NavbarBurger(props ...NavbarBurgerProps) {
 	if target == "" {
 		{{ target = "navbar-menu" }}
 	}
+	{{ label := propsutil.ARIAValue(p.AriaLabel, p.Attributes, "aria-label", "menu") }}
 	<a
 		if p.ID != "" {
 			id={ p.ID }
@@ -214,7 +218,9 @@ templ NavbarBurger(props ...NavbarBurgerProps) {
 		}
 		class={ style.New("navbar-burger").Add("is-active", p.IsActive).AddAll(p.Class).String() }
 		role="button"
-		aria-label="menu"
+		if label != "" {
+			aria-label={ label }
+		}
 		if p.IsActive {
 			aria-expanded="true"
 		} else {
@@ -238,6 +244,10 @@ type NavbarMenuProps struct {
 	// List of additional CSS classes to apply to the menu
 	Class []string
 
+	// Accessible label for the menu region. Set this when you do not use
+	// NavbarMenu's default id.
+	AriaLabel string
+
 	// Additional arbitrary HTML attributes
 	Attributes templ.Attributes
 
@@ -260,7 +270,9 @@ templ NavbarMenu(props ...NavbarMenuProps) {
 			id="navbar-menu"
 		}
 		class={ style.New("navbar-menu").Add("is-active", p.IsActive).AddAll(p.Class).String() }
-		aria-labelledby="navbar-burger"
+		if p.AriaLabel != "" {
+			aria-label={ p.AriaLabel }
+		}
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -421,6 +433,16 @@ templ NavbarLink(props ...NavbarLinkProps) {
 			id={ p.ID }
 		}
 		class={ style.New("navbar-link").Add("is-active", p.IsActive).Add("is-arrowless", p.IsArrowless).AddAll(p.Class).String() }
+		if !propsutil.Has(p.Attributes, "aria-haspopup") {
+			aria-haspopup="true"
+		}
+		if !propsutil.Has(p.Attributes, "aria-expanded") {
+			if p.IsActive {
+				aria-expanded="true"
+			} else {
+				aria-expanded="false"
+			}
+		}
 		{ p.Attributes... }
 	>
 		{ children... }

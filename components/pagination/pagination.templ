@@ -35,6 +35,10 @@ type PaginationProps struct {
 	// List of additional CSS classes to apply to the pagination
 	Class []string
 
+	// Accessible label for the navigation landmark (defaults to
+	// "pagination")
+	AriaLabel string
+
 	// Additional arbitrary HTML attributes
 	Attributes templ.Attributes
 
@@ -72,13 +76,16 @@ type PaginationProps struct {
 // allowing any combination of sub-components.
 templ Pagination(props ...PaginationProps) {
 	{{ p := propsutil.First(props...) }}
+	{{ label := propsutil.ARIAValue(p.AriaLabel, p.Attributes, "aria-label", "pagination") }}
 	<nav
 		if p.ID != "" {
 			id={ p.ID }
 		}
 		class={ style.New("pagination").Add(p.Size, p.Size != "").Add(p.Alignment, p.Alignment != "").Add("is-disabled", p.IsDisabled).Add("is-rounded", p.IsRounded).Add("is-active", p.IsActive).Add("is-current", p.IsCurrent).Add("is-focused", p.IsFocused).Add("is-selected", p.IsSelected).AddAll(p.Class).String() }
 		role="navigation"
-		aria-label="pagination"
+		if label != "" {
+			aria-label={ label }
+		}
 		{ p.Attributes... }
 	>
 		{ children... }

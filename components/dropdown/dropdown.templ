@@ -102,6 +102,74 @@ templ DropdownTrigger(props ...DropdownTriggerProps) {
 	</div>
 }
 
+// DropdownButtonProps defines configuration for accessible dropdown
+// trigger buttons.
+type DropdownButtonProps struct {
+	// Optional HTML id attribute for the button
+	ID string
+
+	// List of additional CSS classes to apply to the button
+	Class []string
+
+	// ID of the dropdown container, emitted as aria-controls
+	TargetID string
+
+	// Whether the dropdown is open, emitted as aria-expanded
+	IsActive bool
+
+	// Accessible label. Defaults to the button's text content.
+	AriaLabel string
+
+	// HTML type attribute (defaults to "button")
+	Type string
+
+	// Additional arbitrary HTML attributes
+	Attributes templ.Attributes
+}
+
+// DropdownButton renders an accessible button for activating a dropdown.
+//
+// This component renders Bulma's .button class with aria-haspopup,
+// aria-expanded and aria-controls wired to the dropdown container.
+// Place it inside a DropdownTrigger:
+//
+//	@dropdown.DropdownTrigger(dropdown.DropdownTriggerProps{Interactive: true, TargetID: "menu"}) {
+//		@dropdown.DropdownButton(dropdown.DropdownButtonProps{TargetID: "menu"}) { Actions }
+//	}
+templ DropdownButton(props ...DropdownButtonProps) {
+	{{ p := propsutil.First(props...) }}
+	<button
+		if p.ID != "" {
+			id={ p.ID }
+		}
+		if p.Type != "" {
+			type={ p.Type }
+		} else {
+			type="button"
+		}
+		class={ style.New("button").AddAll(p.Class).String() }
+		if p.AriaLabel != "" {
+			aria-label={ p.AriaLabel }
+		}
+		if !propsutil.Has(p.Attributes, "aria-haspopup") {
+			aria-haspopup="true"
+		}
+		if p.TargetID != "" && !propsutil.Has(p.Attributes, "aria-controls") {
+			aria-controls={ p.TargetID }
+		}
+		if !propsutil.Has(p.Attributes, "aria-expanded") {
+			if p.IsActive {
+				aria-expanded="true"
+			} else {
+				aria-expanded="false"
+			}
+		}
+		{ p.Attributes... }
+	>
+		{ children... }
+	</button>
+}
+
 // DropdownMenuProps defines configuration for dropdown menu containers.
 // Use this type to configure .dropdown-menu elements which provide
 // the toggleable menu container. Hidden by default and shown when

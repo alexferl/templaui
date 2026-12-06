@@ -72,7 +72,7 @@ func TestButton(t *testing.T) {
 		{
 			name:   "With style modifiers",
 			props:  ButtonProps{IsOutlined: true, IsRounded: true, IsLoading: true},
-			expect: `<button type="button" class="button is-loading is-outlined is-rounded"></button>`,
+			expect: `<button type="button" class="button is-loading is-outlined is-rounded" aria-busy="true"></button>`,
 		},
 		{
 			name:   "With layout modifier",
@@ -105,6 +105,11 @@ func TestButton(t *testing.T) {
 				Attributes:   templ.Attributes{"data-action": "save"},
 			},
 			expect: `<button id="main-btn" type="submit" class="button is-large is-success is-responsive is-bold is-ghost is-fullwidth is-active foo bar" data-action="save"></button>`,
+		},
+		{
+			name:   "Loading with aria-busy override",
+			props:  ButtonProps{IsLoading: true, Attributes: templ.Attributes{"aria-busy": "false"}},
+			expect: `<button type="button" class="button is-loading" aria-busy="false"></button>`,
 		},
 		{
 			name:   "With skeleton",
