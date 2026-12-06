@@ -22,11 +22,11 @@ templ GettingStartedPage() {
 		}
 		<div class="content">
 			<p>
-				TemplaUI requires Go 1.27+ and templ v0.3.1118. It is a normal Go
-				module: install it next to templ with <code>go get</code>.
+				TemplaUI requires Go 1.27+ and templ. It is a normal Go module:
+				install it next to templ with <code>go get</code>.
 			</p>
 		</div>
-		@Snippet("go get github.com/a-h/templ@v0.3.1118\ngo get github.com/alexferl/templaui@v0.5.0")
+		@Snippet("go get github.com/a-h/templ\ngo get github.com/alexferl/templaui")
 		@Demo(DemoProps{Title: "A complete document", Code: documentSnippet}) {
 			<p>
 				<code>Document</code> renders the HTML skeleton, meta tags and Bulma's

@@ -71,11 +71,11 @@ func GettingStartedPage() templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div class=\"content\"><p>TemplaUI requires Go 1.27+ and templ v0.3.1118. It is a normal Go module: install it next to templ with <code>go get</code>.</p></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div class=\"content\"><p>TemplaUI requires Go 1.27+ and templ. It is a normal Go module: install it next to templ with <code>go get</code>.</p></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = Snippet("go get github.com/a-h/templ@v0.3.1118\ngo get github.com/alexferl/templaui@v0.5.0").Render(ctx, templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = Snippet("go get github.com/a-h/templ\ngo get github.com/alexferl/templaui").Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
