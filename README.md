@@ -122,6 +122,28 @@ Automatic dark mode via the browser's `prefers-color-scheme`:
 })
 ```
 
+Override Bulma's CSS variables with `Theme`, passed as head content so it is
+emitted after Bulma's stylesheet:
+
+```templ
+@templaui.Document(
+    templaui.DocumentProps{Title: "My App"},
+    templaui.Theme(templaui.ThemeProps{
+        Primary:    templaui.Hex("#00d1b2"),
+        Radius:     "0.5rem",
+        FontFamily: "Inter, sans-serif",
+    }),
+) {
+    // ...
+}
+```
+
+Colors can also be built with `templaui.HSL` or `templaui.ParseHex`, and
+`Variables` accepts any other Bulma variable. Use `Selector` to scope an
+override (for example `"[data-theme=dark]"`), `MediaQuery` to wrap it in a
+media query, and `ThemeCSS` to serve the same rules as an external
+stylesheet when inline styles are not allowed by your CSP.
+
 ### Skeletons
 
 ```templ
