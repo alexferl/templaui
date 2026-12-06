@@ -188,3 +188,74 @@ templ HeroFoot(props ...HeroFootProps) {
 		{ children... }
 	</div>
 }
+
+// VideoProps defines configuration for hero background videos.
+//
+// Use this type to configure .hero-video elements which overlay a video
+// on the whole hero. Bulma hides the wrapper below tablet width, so the
+// hero content must remain readable without it.
+type VideoProps struct {
+	// Optional HTML id attribute for the video wrapper
+	ID string
+
+	// List of additional CSS classes to apply to the wrapper
+	Class []string
+
+	// Additional arbitrary HTML attributes
+	Attributes templ.Attributes
+
+	// Render the video with reduced opacity
+	IsTransparent bool
+}
+
+// Video renders a full-bleed background video for heroes.
+//
+// This component renders Bulma's .hero-video class as a div element which
+// covers the entire hero. Place a video element inside it. Bulma hides the
+// wrapper on screens narrower than the tablet breakpoint, and its opacity
+// can be lowered with IsTransparent.
+templ Video(props ...VideoProps) {
+	{{ p := propsutil.First(props...) }}
+	<div
+		if p.ID != "" {
+			id={ p.ID }
+		}
+		class={ style.New("hero-video").Add("is-transparent", p.IsTransparent).AddAll(p.Class).String() }
+		{ p.Attributes... }
+	>
+		{ children... }
+	</div>
+}
+
+// ButtonsProps defines configuration for hero call-to-action button rows.
+//
+// Use this type to configure .hero-buttons elements which align a group
+// of buttons under hero text.
+type ButtonsProps struct {
+	// Optional HTML id attribute for the button row
+	ID string
+
+	// List of additional CSS classes to apply to the row
+	Class []string
+
+	// Additional arbitrary HTML attributes
+	Attributes templ.Attributes
+}
+
+// Buttons renders a centered call-to-action row for heroes.
+//
+// This component renders Bulma's .hero-buttons class as a div element. On
+// tablet and up the buttons sit in a centered row; on mobile they stack
+// and keep their vertical spacing.
+templ Buttons(props ...ButtonsProps) {
+	{{ p := propsutil.First(props...) }}
+	<div
+		if p.ID != "" {
+			id={ p.ID }
+		}
+		class={ style.New("hero-buttons").AddAll(p.Class).String() }
+		{ p.Attributes... }
+	>
+		{ children... }
+	</div>
+}

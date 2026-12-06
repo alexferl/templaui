@@ -84,3 +84,97 @@ templ Breadcrumb(props ...BreadcrumbProps) {
 		{ children... }
 	</nav>
 }
+
+// Item is one link in a BreadcrumbItems list.
+type Item struct {
+	// Link text
+	Label string
+
+	// URL to link to
+	Href string
+
+	// Mark the item as the current page. It renders with is-active and
+	// aria-current="page", and loses its href.
+	IsActive bool
+}
+
+// ItemsProps defines configuration for typed breadcrumbs.
+//
+// Use this type when the trail is data rather than hand-written markup.
+// BreadcrumbItems renders the nav element together with the ul and li
+// structure Bulma requires, so callers pass only the items.
+type ItemsProps struct {
+	// Optional HTML id attribute for the breadcrumb navigation
+	ID string
+
+	// List of additional CSS classes to apply to the breadcrumb
+	Class []string
+
+	// Accessible label for the navigation landmark (defaults to
+	// "breadcrumbs")
+	AriaLabel string
+
+	// Additional arbitrary HTML attributes
+	Attributes templ.Attributes
+
+	// Center align the breadcrumb horizontally
+	IsCentered bool
+
+	// Right align the breadcrumb (default is left aligned)
+	IsRight bool
+
+	// Text size for all breadcrumb items
+	Size Size
+
+	// Separator style between breadcrumb items
+	Style Style
+
+	// Items to render, in order
+	Items []Item
+}
+
+// BreadcrumbItems renders a breadcrumb trail from a slice of items.
+//
+// Each item's IsActive marks it as the current page; it renders with
+// is-active and aria-current="page" and no href. Set it on the last item
+// of the trail:
+//
+//	@breadcrumb.BreadcrumbItems(breadcrumb.ItemsProps{
+//		Items: []breadcrumb.Item{
+//			{Label: "Home", Href: "/"},
+//			{Label: "Components", Href: "/components"},
+//			{Label: "Breadcrumb", IsActive: true},
+//		},
+//	})
+templ BreadcrumbItems(props ...ItemsProps) {
+	{{ p := propsutil.First(props...) }}
+	@Breadcrumb(BreadcrumbProps{
+		ID:         p.ID,
+		Class:      p.Class,
+		AriaLabel:  p.AriaLabel,
+		Attributes: p.Attributes,
+		IsCentered: p.IsCentered,
+		IsRight:    p.IsRight,
+		Size:       p.Size,
+		Style:      p.Style,
+	}) {
+		<ul>
+			for _, item := range p.Items {
+				<li
+					if item.IsActive {
+						class="is-active"
+					}
+				>
+					<a
+						if item.Href != "" && !item.IsActive {
+							href={ templ.SafeURL(item.Href) }
+						}
+						if item.IsActive {
+							aria-current="page"
+						}
+					>{ item.Label }</a>
+				</li>
+			}
+		</ul>
+	}
+}

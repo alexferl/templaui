@@ -205,6 +205,10 @@ type NavbarBurgerProps struct {
 // which creates the hamburger icon for mobile menu toggling. Includes
 // proper ARIA attributes for accessibility and controls the navbar menu
 // visibility on mobile devices through JavaScript interaction.
+//
+// Bulma documents the burger as an anchor with role="button" and
+// tabindex="0"; without the tabindex it cannot be reached with the keyboard.
+// When IsInteractive is set the script also activates it on Enter and Space.
 templ NavbarBurger(props ...NavbarBurgerProps) {
 	{{ p := propsutil.First(props...) }}
 	{{ target := p.TargetID }}
@@ -221,6 +225,9 @@ templ NavbarBurger(props ...NavbarBurgerProps) {
 		}
 		class={ style.New("navbar-burger").Add("is-active", p.IsActive).AddAll(p.Class).String() }
 		role="button"
+		if !propsutil.Has(p.Attributes, "tabindex") {
+			tabindex="0"
+		}
 		if label != "" {
 			aria-label={ label }
 		}
@@ -344,6 +351,77 @@ templ NavbarEnd(props ...NavbarEndProps) {
 			id={ p.ID }
 		}
 		class={ style.New("navbar-end").AddAll(p.Class).String() }
+		{ p.Attributes... }
+	>
+		{ children... }
+	</div>
+}
+
+// NavbarTabsProps defines configuration for the tab strip in a navbar
+// brand.
+//
+// Use this type to configure .navbar-tabs elements which hold a row of
+// NavbarItem tabs inside NavbarBrand. Bulma lets the strip scroll
+// horizontally on small screens, which suits section navigation.
+type NavbarTabsProps struct {
+	// Optional HTML id attribute for the tabs strip
+	ID string
+
+	// List of additional CSS classes to apply to the tabs strip
+	Class []string
+
+	// Additional arbitrary HTML attributes
+	Attributes templ.Attributes
+}
+
+// NavbarTabs renders a horizontally scrollable tab strip for navbars.
+//
+// This component renders Bulma's .navbar-tabs class which only has an
+// effect inside NavbarBrand. The strip stretches to the navbar height and
+// scrolls sideways when its tabs overflow on narrow screens. Place
+// NavbarItem elements with IsTab set inside it.
+templ NavbarTabs(props ...NavbarTabsProps) {
+	{{ p := propsutil.First(props...) }}
+	<div
+		if p.ID != "" {
+			id={ p.ID }
+		}
+		class={ style.New("navbar-tabs").AddAll(p.Class).String() }
+		{ p.Attributes... }
+	>
+		{ children... }
+	</div>
+}
+
+// NavbarContentProps defines configuration for flexible navbar content.
+//
+// Use this type to configure .navbar-content elements which grow to fill
+// the space left by the brand. Bulma places it alongside the items it
+// should stretch away from.
+type NavbarContentProps struct {
+	// Optional HTML id attribute for the content area
+	ID string
+
+	// List of additional CSS classes to apply to the content area
+	Class []string
+
+	// Additional arbitrary HTML attributes
+	Attributes templ.Attributes
+}
+
+// NavbarContent renders the flexible content area of a navbar.
+//
+// This component renders Bulma's .navbar-content class, which grows and
+// shrinks with the available space. Use it for search fields or
+// breadcrumbs that should fill the gap between the brand and other
+// navbar items.
+templ NavbarContent(props ...NavbarContentProps) {
+	{{ p := propsutil.First(props...) }}
+	<div
+		if p.ID != "" {
+			id={ p.ID }
+		}
+		class={ style.New("navbar-content").AddAll(p.Class).String() }
 		{ p.Attributes... }
 	>
 		{ children... }

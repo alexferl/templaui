@@ -17,6 +17,7 @@ import (
 	"github.com/alexferl/templaui/elements/paragraph"
 	"github.com/alexferl/templaui/elements/progress"
 	"github.com/alexferl/templaui/elements/skeleton"
+	"github.com/alexferl/templaui/elements/span"
 	"github.com/alexferl/templaui/elements/table"
 	"github.com/alexferl/templaui/elements/tag"
 	"github.com/alexferl/templaui/elements/title"
@@ -180,6 +181,13 @@ templ ElementsPage() {
 			@div.Div() {
 				<p>A plain div wrapper.</p>
 			}
+			<p>
+				Inline content uses <code>span.Span</code> with the same helper
+				classes:
+				@span.Span(span.SpanProps{Class: []string{string(helpers.HasTextPrimary), string(helpers.HasTextWeightBold)}}) {
+					primary bold text
+				}.
+			</p>
 		}
 
 		@Demo(DemoProps{Title: "Links", Code: linksSnippet}) {

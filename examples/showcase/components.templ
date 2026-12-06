@@ -1,6 +1,8 @@
 package main
 
 import (
+	"strconv"
+
 	"github.com/alexferl/templaui/components/breadcrumb"
 	"github.com/alexferl/templaui/components/card"
 	"github.com/alexferl/templaui/components/menu"
@@ -24,19 +26,13 @@ templ ComponentsPage() {
 		}
 
 		@Demo(DemoProps{Title: "Breadcrumb", Code: breadcrumbSnippet}) {
-			@breadcrumb.Breadcrumb() {
-				<ul>
-					<li>
-						<a href="#">TemplaUI</a>
-					</li>
-					<li>
-						<a href="#">Components</a>
-					</li>
-					<li class="is-active">
-						<a href="#" aria-current="page">Breadcrumb</a>
-					</li>
-				</ul>
-			}
+			@breadcrumb.BreadcrumbItems(breadcrumb.ItemsProps{
+				Items: []breadcrumb.Item{
+					{Label: "TemplaUI", Href: "#"},
+					{Label: "Components", Href: "#"},
+					{Label: "Breadcrumb", IsActive: true},
+				},
+			})
 		}
 
 		@Demo(DemoProps{Title: "Card", Code: cardSnippet}) {
@@ -66,58 +62,24 @@ templ ComponentsPage() {
 		}
 
 		@Demo(DemoProps{Title: "Menu", Code: menuSnippet}) {
-			@menu.Menu(menu.MenuProps{AriaLabel: "Example menu"}) {
-				@menu.MenuLabel() {
-					General
-				}
-				@menu.MenuList() {
-					<li>
-						<a class="is-active" href="#" aria-current="page">Dashboard</a>
-					</li>
-					<li>
-						<a href="#">Settings</a>
-					</li>
-				}
-				@menu.MenuLabel() {
-					Administration
-				}
-				@menu.MenuList() {
-					<li>
-						<a href="#">Team</a>
-					</li>
-					<li>
-						<a href="#">Members</a>
-					</li>
-				}
-			}
+			@menu.MenuItems(menu.ItemsProps{
+				AriaLabel: "Example menu",
+				Items: []menu.Item{
+					{Label: "Dashboard", Href: "#", IsActive: true},
+					{Label: "Settings", Href: "#", Children: []menu.Item{
+						{Label: "Profile", Href: "#"},
+						{Label: "Billing", Href: "#"},
+					}},
+				},
+			})
 		}
 
 		@Demo(DemoProps{Title: "Pagination", Code: paginationSnippet}) {
-			@pagination.Pagination() {
-				@pagination.PaginationPrevious(pagination.PaginationPreviousProps{Href: "#"}) {
-					Previous
-				}
-				@pagination.PaginationNext(pagination.PaginationNextProps{Href: "#"}) {
-					Next
-				}
-				@pagination.PaginationList() {
-					@pagination.PaginationLink(pagination.PaginationLinkProps{Href: "#"}) {
-						1
-					}
-					@pagination.PaginationLink(pagination.PaginationLinkProps{
-						IsCurrent: true,
-						Href:      "#",
-					}) {
-						2
-					}
-					@pagination.PaginationEllipsis() {
-						…
-					}
-					@pagination.PaginationLink(pagination.PaginationLinkProps{Href: "#"}) {
-						4
-					}
-				}
-			}
+			@pagination.PaginationItems(pagination.ItemsProps{
+				Current: 2,
+				Total:   10,
+				Href:    func(page int) string { return "#page-" + strconv.Itoa(page) },
+			})
 		}
 
 		@Demo(DemoProps{Title: "Panel", Code: panelSnippet}) {
@@ -147,32 +109,30 @@ templ ComponentsPage() {
 					Starred
 				}
 			}
+			@panel.PanelItems(panel.ItemsProps{
+				Heading: "Related",
+				Links: []panel.Link{
+					{Label: "Components", Href: "#", IsActive: true},
+					{Label: "Elements", Href: "#"},
+				},
+			})
 		}
 
 		@Demo(DemoProps{Title: "Tabs", Code: tabsSnippet}) {
-			@tabs.Tabs() {
-				<ul>
-					<li class="is-active">
-						<a href="#" aria-current="page">Pictures</a>
-					</li>
-					<li>
-						<a href="#">Music</a>
-					</li>
-					<li>
-						<a href="#">Videos</a>
-					</li>
-				</ul>
-			}
-			@tabs.Tabs(tabs.TabsProps{IsBoxed: true}) {
-				<ul>
-					<li class="is-active">
-						<a href="#" aria-current="page">Boxed</a>
-					</li>
-					<li>
-						<a href="#">Tabs</a>
-					</li>
-				</ul>
-			}
+			@tabs.TabsItems(tabs.ItemsProps{
+				Items: []tabs.Item{
+					{Label: "Pictures", Href: "#", IsActive: true},
+					{Label: "Music", Href: "#"},
+					{Label: "Videos", Href: "#"},
+				},
+			})
+			@tabs.TabsItems(tabs.ItemsProps{
+				IsBoxed: true,
+				Items: []tabs.Item{
+					{Label: "Boxed", Href: "#", IsActive: true},
+					{Label: "Tabs", Href: "#"},
+				},
+			})
 		}
 	}
 }

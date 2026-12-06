@@ -49,12 +49,45 @@ templ LayoutPage() {
 						@title.Subtitle(title.SubtitleProps{Size: title.Is5}) {
 							A hero groups a headline with call-to-action content.
 						}
-						@button.Button(button.ButtonProps{Color: button.IsPrimary, IsInverted: true}) {
-							Learn more
+						@hero.Buttons() {
+							@button.Button(button.ButtonProps{Color: button.IsPrimary, IsInverted: true}) {
+								Learn more
+							}
+							@button.Button(button.ButtonProps{Color: button.IsPrimary, IsInverted: true, IsOutlined: true}) {
+								Documentation
+							}
 						}
 					}
 				}
 			}
+		}
+
+		@Demo(DemoProps{Title: "Hero video", Code: heroVideoSnippet}) {
+			@hero.Hero(hero.HeroProps{Color: hero.IsDark, Size: hero.IsMedium}) {
+				@hero.Video(hero.VideoProps{
+					Attributes: templ.Attributes{
+						"style": "background-color: #1b1b1b;",
+					},
+				}) {
+					<div class="has-text-centered" style="padding: 6rem 1rem; color: #00d1b2;">
+						Background video area
+					</div>
+				}
+				@hero.HeroBody() {
+					@container.Container() {
+						@title.Title(title.TitleProps{Size: title.Is3, Class: []string{"has-text-white"}}) {
+							Full-bleed background
+						}
+						@title.Subtitle(title.SubtitleProps{Size: title.Is5, Class: []string{"has-text-white"}}) {
+							Bulma hides the video below the tablet breakpoint.
+						}
+					}
+				}
+			}
+		}
+
+		@Demo(DemoProps{Title: "Navbar structure", Code: navbarStructureSnippet}) {
+			@NavbarStructureDemo()
 		}
 
 		@Demo(DemoProps{Title: "Footer", Code: footerSnippet}) {

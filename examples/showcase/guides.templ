@@ -155,6 +155,27 @@ templ ThemingPage() {
 			@Snippet(scopedThemeSnippet)
 		}
 
+		@Demo(DemoProps{Title: "Nested schemes", Code: themedSnippet}) {
+			<div class="content">
+				<p>
+					Bulma defines every scheme twice: as the <code>data-theme</code>
+					attribute for the html element, and as the <code>theme-light</code>
+					and <code>theme-dark</code> classes for any element.
+					<code>Themed</code> wraps the class form, so a subtree can use a
+					different scheme from the page. This box is dark whatever the
+					switcher says:
+				</p>
+			</div>
+			@templaui.Themed(templaui.ThemedProps{
+				Theme: templaui.SchemeDark,
+				Class: []string{"box"},
+			}) {
+				<div class="content">
+					<p class="has-text-white">Always dark, whatever the page scheme.</p>
+				</div>
+			}
+		}
+
 		@Demo(DemoProps{Title: "CSP and external stylesheets"}) {
 			<div class="content">
 				<p>
@@ -327,12 +348,17 @@ templ AccessibilityPage() {
 				<li><code>dropdown.DropdownButton</code> renders <code>aria-haspopup</code>, <code>aria-expanded</code> and <code>aria-controls</code>, and the dropdown script keeps the state current.</li>
 				<li><code>modal.Modal</code> renders <code>role="dialog"</code> and <code>aria-modal="true"</code>. Set <code>AriaLabel</code> or <code>AriaLabelledBy</code> to name it.</li>
 				<li><code>deletebutton.Delete</code> and <code>modal.ModalClose</code> default to "Delete" and "Close" labels.</li>
+				<li><code>navbar.NavbarBurger</code> renders <code>tabindex="0"</code> and the script forwards Enter and Space to its click handler, so the burger is keyboard reachable.</li>
+				<li>Disabled pagination links render <code>is-disabled</code>, <code>aria-disabled="true"</code> and <code>tabindex="-1"</code> without an href, rather than an invalid <code>disabled</code> attribute on an anchor.</li>
 				<li>Icons and skeleton placeholders are hidden from screen readers unless you give an icon a label.</li>
 				<li>Loading buttons set <code>aria-busy</code>; file name outputs are live regions.</li>
 			</ul>
 			<p>
 				With <code>IsInteractive</code>, a modal moves focus into the dialog, traps
 				Tab, closes on Escape and restores focus to the element that opened it.
+				This also works for a modal that is already open when the script
+				attaches, such as one rendered with <code>IsActive</code>. Dropdown and
+				navbar scripts return focus to their trigger when Escape closes them.
 			</p>
 		</div>
 		@Snippet(accessibilitySnippet)

@@ -81,22 +81,25 @@ func RemoveScript(id string) templ.ComponentScript {
 // the given ID and closes it when an item is clicked, when clicking outside
 // it, or when Escape is pressed.
 //
-// Use it as the onclick handler of a .dropdown-trigger. The document
-// listeners are installed on the first click, not on page load.
+// Use it as the onclick handler of a .dropdown-trigger. It works on anchors
+// and buttons: aria-expanded is written to the element that carries
+// aria-controls="<id>". The forked document listeners are installed on the
+// first click, not on page load, and Escape returns focus to the trigger.
 func DropdownScript(id string) templ.ComponentScript {
 	return templ.ComponentScript{
-		Name: `__templ_DropdownScript_f646`,
-		Function: `function __templ_DropdownScript_f646(id){var el = document.getElementById(id);
+		Name: `__templ_DropdownScript_237a`,
+		Function: `function __templ_DropdownScript_237a(id){var el = document.getElementById(id);
 	if (!el) {
 		return;
 	}
+	var triggerSelector = '[aria-controls="' + id + '"]';
 	var setActive = function (active) {
 		if (active) {
 			el.classList.add('is-active');
 		} else {
 			el.classList.remove('is-active');
 		}
-		var trigger = document.querySelector('[aria-controls="' + id + '"]');
+		var trigger = document.querySelector(triggerSelector);
 		if (trigger) {
 			trigger.setAttribute('aria-expanded', active ? 'true' : 'false');
 		}
@@ -116,15 +119,19 @@ func DropdownScript(id string) templ.ComponentScript {
 			}
 		});
 		document.addEventListener('keydown', function (event) {
-			if (event.key === 'Escape') {
+			if (event.key === 'Escape' && el.classList.contains('is-active')) {
 				setActive(false);
+				var trigger = document.querySelector(triggerSelector);
+				if (trigger) {
+					trigger.focus();
+				}
 			}
 		});
 	}
 	setActive(!el.classList.contains('is-active'));
 }`,
-		Call:       templ.SafeScript(`__templ_DropdownScript_f646`, id),
-		CallInline: templ.SafeScriptInline(`__templ_DropdownScript_f646`, id),
+		Call:       templ.SafeScript(`__templ_DropdownScript_237a`, id),
+		CallInline: templ.SafeScriptInline(`__templ_DropdownScript_237a`, id),
 	}
 }
 
@@ -132,28 +139,42 @@ func DropdownScript(id string) templ.ComponentScript {
 // ID and closes it when a .navbar-item is clicked, when clicking outside the
 // menu, or when Escape is pressed.
 //
-// Use it as the onclick handler of a .navbar-burger. The document listeners
-// are installed on the first click, not on page load.
+// Use it as the onclick handler of a .navbar-burger. aria-expanded is written
+// to the burger that carries aria-controls="<id>". The document listeners are
+// installed on the first click, not on page load, and Escape returns focus to
+// the burger.
 func NavbarScript(id string) templ.ComponentScript {
 	return templ.ComponentScript{
-		Name: `__templ_NavbarScript_6f42`,
-		Function: `function __templ_NavbarScript_6f42(id){var menu = document.getElementById(id);
+		Name: `__templ_NavbarScript_7727`,
+		Function: `function __templ_NavbarScript_7727(id){var menu = document.getElementById(id);
 	if (!menu) {
 		return;
 	}
+	var burgerSelector = '.navbar-burger[aria-controls="' + id + '"]';
 	var setActive = function (active) {
 		if (active) {
 			menu.classList.add('is-active');
 		} else {
 			menu.classList.remove('is-active');
 		}
-		var burger = document.querySelector('.navbar-burger[aria-controls="' + id + '"]');
+		var burger = document.querySelector(burgerSelector);
 		if (burger) {
 			burger.setAttribute('aria-expanded', active ? 'true' : 'false');
 		}
 	};
 	if (!menu.__templauiNavbar) {
 		menu.__templauiNavbar = true;
+		var burger = document.querySelector(burgerSelector);
+		if (burger) {
+			// The burger is an anchor with role="button"; anchors do not
+			// activate on Enter or Space, so forward both to its click.
+			burger.addEventListener('keydown', function (event) {
+				if (event.key === 'Enter' || event.key === ' ') {
+					event.preventDefault();
+					burger.click();
+				}
+			});
+		}
 		menu.addEventListener('click', function (event) {
 			if (event.target.closest('.navbar-item')) {
 				setActive(false);
@@ -171,15 +192,19 @@ func NavbarScript(id string) templ.ComponentScript {
 			}
 		});
 		document.addEventListener('keydown', function (event) {
-			if (event.key === 'Escape') {
+			if (event.key === 'Escape' && menu.classList.contains('is-active')) {
 				setActive(false);
+				var burger = document.querySelector(burgerSelector);
+				if (burger) {
+					burger.focus();
+				}
 			}
 		});
 	}
 	setActive(!menu.classList.contains('is-active'));
 }`,
-		Call:       templ.SafeScript(`__templ_NavbarScript_6f42`, id),
-		CallInline: templ.SafeScriptInline(`__templ_NavbarScript_6f42`, id),
+		Call:       templ.SafeScript(`__templ_NavbarScript_7727`, id),
+		CallInline: templ.SafeScriptInline(`__templ_NavbarScript_7727`, id),
 	}
 }
 
@@ -189,11 +214,13 @@ func NavbarScript(id string) templ.ComponentScript {
 // previously focused element when it closes.
 //
 // Render it inside the modal container. modal.Modal does this when its
-// IsInteractive property is set.
+// IsInteractive property is set. The script handles a modal that is already
+// open when the observer attaches, so server-rendered is-active works the
+// same as a script-opened modal.
 func ModalScript(id string) templ.ComponentScript {
 	return templ.ComponentScript{
-		Name: `__templ_ModalScript_d3d9`,
-		Function: `function __templ_ModalScript_d3d9(id){var el = document.getElementById(id);
+		Name: `__templ_ModalScript_14ec`,
+		Function: `function __templ_ModalScript_14ec(id){var el = document.getElementById(id);
 	if (!el || el.__templauiModal) {
 		return;
 	}
@@ -206,31 +233,46 @@ func ModalScript(id string) templ.ComponentScript {
 		el.setAttribute('tabindex', '-1');
 	}
 	var lastFocus = null;
-	new MutationObserver(function () {
-		if (el.classList.contains('is-active')) {
-			lastFocus = document.activeElement;
-			var nodes = focusables();
-			if (nodes.length > 0) {
-				nodes[0].focus();
-			} else {
-				el.focus();
+	var isOpen = function () {
+		return el.classList.contains('is-active');
+	};
+	var open = function () {
+		lastFocus = document.activeElement;
+		var nodes = focusables();
+		if (nodes.length > 0) {
+			nodes[0].focus();
+		} else {
+			el.focus();
+		}
+	};
+	var close = function () {
+		el.classList.remove('is-active');
+	};
+	var sync = function () {
+		if (isOpen()) {
+			if (!lastFocus) {
+				open();
 			}
 		} else if (lastFocus) {
 			lastFocus.focus();
 			lastFocus = null;
 		}
-	}).observe(el, { attributes: true, attributeFilter: ['class'] });
+	};
+	new MutationObserver(sync).observe(el, { attributes: true, attributeFilter: ['class'] });
+	// The modal may already be open when this runs, for example when the
+	// server rendered is-active.
+	sync();
 	el.addEventListener('click', function (event) {
 		if (event.target === el || event.target.classList.contains('modal-background') || event.target.closest('.modal-close')) {
-			el.classList.remove('is-active');
+			close();
 		}
 	});
 	document.addEventListener('keydown', function (event) {
-		if (!el.classList.contains('is-active')) {
+		if (!isOpen()) {
 			return;
 		}
 		if (event.key === 'Escape') {
-			el.classList.remove('is-active');
+			close();
 			return;
 		}
 		if (event.key !== 'Tab') {
@@ -253,8 +295,8 @@ func ModalScript(id string) templ.ComponentScript {
 		}
 	});
 }`,
-		Call:       templ.SafeScript(`__templ_ModalScript_d3d9`, id),
-		CallInline: templ.SafeScriptInline(`__templ_ModalScript_d3d9`, id),
+		Call:       templ.SafeScript(`__templ_ModalScript_14ec`, id),
+		CallInline: templ.SafeScriptInline(`__templ_ModalScript_14ec`, id),
 	}
 }
 

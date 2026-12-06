@@ -134,22 +134,22 @@ func TestNavbarBurger(t *testing.T) {
 		{
 			name:   "Default",
 			props:  NavbarBurgerProps{},
-			expect: `<a class="navbar-burger" role="button" aria-label="menu" aria-expanded="false" aria-controls="navbar-menu"></a>`,
+			expect: `<a class="navbar-burger" role="button" tabindex="0" aria-label="menu" aria-expanded="false" aria-controls="navbar-menu"></a>`,
 		},
 		{
 			name:   "With custom accessible label",
 			props:  NavbarBurgerProps{AriaLabel: "Open navigation"},
-			expect: `<a class="navbar-burger" role="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navbar-menu"></a>`,
+			expect: `<a class="navbar-burger" role="button" tabindex="0" aria-label="Open navigation" aria-expanded="false" aria-controls="navbar-menu"></a>`,
 		},
 		{
 			name:   "With active state",
 			props:  NavbarBurgerProps{IsActive: true},
-			expect: `<a class="navbar-burger is-active" role="button" aria-label="menu" aria-expanded="true" aria-controls="navbar-menu"></a>`,
+			expect: `<a class="navbar-burger is-active" role="button" tabindex="0" aria-label="menu" aria-expanded="true" aria-controls="navbar-menu"></a>`,
 		},
 		{
 			name:   "With ID and custom classes",
 			props:  NavbarBurgerProps{ID: "burger1", Class: []string{"custom-burger"}},
-			expect: `<a id="burger1" class="navbar-burger custom-burger" role="button" aria-label="menu" aria-expanded="false" aria-controls="navbar-menu"></a>`,
+			expect: `<a id="burger1" class="navbar-burger custom-burger" role="button" tabindex="0" aria-label="menu" aria-expanded="false" aria-controls="navbar-menu"></a>`,
 		},
 	}
 

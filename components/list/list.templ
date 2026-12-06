@@ -1,6 +1,8 @@
 package list
 
 import (
+	"fmt"
+
 	propsutil "github.com/alexferl/templaui/internal/props"
 	style "github.com/alexferl/templaui/internal/style"
 )
@@ -62,9 +64,10 @@ type ListProps[T any] struct {
 // List renders a typed list from a slice of values.
 //
 // Each item's content is produced by Render. When Render is nil the item
-// value itself is rendered as text, which requires T to be a stringable
-// type. For hand-written markup, use ListItem inside a ul or ol.
-templ List[T ~string | ~int | ~uint | ~int64 | ~uint64 | ~float64 | ~bool](props ...ListProps[T]) {
+// value is rendered with fmt.Sprint, which covers stringable types and any
+// type with a String method. For hand-written markup, use ListItem inside
+// a ul or ol.
+templ List[T any](props ...ListProps[T]) {
 	{{ p := propsutil.First(props...) }}
 	if p.IsOrdered {
 		<ol
@@ -81,7 +84,7 @@ templ List[T ~string | ~int | ~uint | ~int64 | ~uint64 | ~float64 | ~bool](props
 					if p.Render != nil {
 						@p.Render(item)
 					} else {
-						{ item }
+						{ fmt.Sprint(item) }
 					}
 				</li>
 			}
@@ -101,7 +104,7 @@ templ List[T ~string | ~int | ~uint | ~int64 | ~uint64 | ~float64 | ~bool](props
 					if p.Render != nil {
 						@p.Render(item)
 					} else {
-						{ item }
+						{ fmt.Sprint(item) }
 					}
 				</li>
 			}

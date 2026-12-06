@@ -48,6 +48,15 @@ const scopedThemeSnippet = `templaui.Theme(templaui.ThemeProps{
 	Primary:  templaui.HSL(12, 100, 60),
 })`
 
+const themedSnippet = `@templaui.Themed(templaui.ThemedProps{Theme: templaui.SchemeDark}) {
+	@card.Card() {
+		// Renders with Bulma's dark scheme, even on a light page.
+	}
+}
+
+// Force a scheme for the whole page instead:
+@templaui.Document(templaui.DocumentProps{DataTheme: "dark"}) { ... }`
+
 const interactiveNavbarSnippet = `@navbar.Navbar(navbar.NavbarProps{AriaLabel: "Main navigation"}) {
 	@navbar.NavbarBrand() {
 		@navbar.NavbarBurger(navbar.NavbarBurgerProps{IsInteractive: true})

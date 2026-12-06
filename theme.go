@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/a-h/templ"
+	style "github.com/alexferl/templaui/internal/style"
 )
 
 // ThemeColor is an HSL color used to override one of Bulma's theme colors.
@@ -20,6 +21,15 @@ type ThemeColor struct {
 	l   float64
 	set bool
 }
+
+// Scheme is a Bulma color scheme applied by Themed.
+type Scheme = style.Theme
+
+// The schemes Themed can apply to a subtree.
+const (
+	SchemeLight Scheme = style.ThemeLight // Light scheme
+	SchemeDark  Scheme = style.ThemeDark  // Dark scheme
+)
 
 // H returns the hue in degrees.
 func (c ThemeColor) H() float64 { return c.h }

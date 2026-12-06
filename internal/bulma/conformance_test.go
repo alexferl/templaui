@@ -22,6 +22,7 @@ var bulmaClasses string
 // values rather than class names.
 var nonClassTypes = map[string]bool{
 	"InputType": true,
+	"ItemKind":  true,
 	"Kind":      true,
 	"Rel":       true,
 	"Target":    true,

@@ -38,10 +38,6 @@ type DocumentProps struct {
 	// on the html element. Leave empty to follow the browser's
 	// prefers-color-scheme preference.
 	DataTheme string
-	// Bulma theme treatment: "default", "dark", "light", "light-dark",
-	// or "dark-light". Sets the data-theme-treatment attribute on the html
-	// element, which controls how nested themes behave.
-	ThemeTreatment string
 	// Additional attributes for the html element
 	HTMLAttributes templ.Attributes
 }
@@ -74,9 +70,6 @@ templ Document(props DocumentProps, headContents ...templ.Component) {
 		lang={ p.Lang }
 		if p.DataTheme != "" {
 			data-theme={ p.DataTheme }
-		}
-		if p.ThemeTreatment != "" {
-			data-theme-treatment={ p.ThemeTreatment }
 		}
 		{ p.HTMLAttributes... }
 	>

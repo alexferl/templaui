@@ -81,3 +81,109 @@ templ Tabs(props ...TabsProps) {
 		{ children... }
 	</div>
 }
+
+// Item is one tab in a TabsItems list.
+type Item struct {
+	// Tab label
+	Label string
+
+	// URL the tab links to. Leave empty for tabs that are handled by
+	// JavaScript, such as a client-side sheet switcher.
+	Href string
+
+	// Mark the tab as the current one. It renders with is-active and
+	// aria-current="page".
+	IsActive bool
+
+	// Render the tab as an anchor even when Href is empty. Useful for
+	// click-driven tabs that need focus and hover styling.
+	IsLink bool
+}
+
+// ItemsProps defines configuration for typed tab bars.
+//
+// Use this type when the tab list is data rather than hand-written markup.
+// TabsItems renders the tabs container together with the ul and li
+// structure Bulma requires.
+type ItemsProps struct {
+	// Optional HTML id attribute for the tabs container
+	ID string
+
+	// List of additional CSS classes to apply to the tabs
+	Class []string
+
+	// Additional arbitrary HTML attributes
+	Attributes templ.Attributes
+
+	// Horizontal alignment of tab navigation
+	Alignment Alignment
+
+	// Expand tabs to fill full width of container
+	IsFullwidth bool
+
+	// Text size for all tab elements
+	Size Size
+
+	// Apply active state styling to the whole container
+	IsActive bool
+
+	// Apply boxed styling with background and borders
+	IsBoxed bool
+
+	// Apply toggle button styling (mutual exclusion style)
+	IsToggle bool
+
+	// Apply toggle styling with rounded corners
+	IsToggleRounded bool
+
+	// Tabs to render, in order
+	Items []Item
+}
+
+// TabsItems renders a tab bar from a slice of items.
+//
+//	@tabs.TabsItems(tabs.ItemsProps{
+//		IsBoxed: true,
+//		Items: []tabs.Item{
+//			{Label: "Pictures", Href: "/pictures"},
+//			{Label: "Music", Href: "/music", IsActive: true},
+//		},
+//	})
+templ TabsItems(props ...ItemsProps) {
+	{{ p := propsutil.First(props...) }}
+	@Tabs(TabsProps{
+		ID:              p.ID,
+		Class:           p.Class,
+		Attributes:      p.Attributes,
+		Alignment:       p.Alignment,
+		IsFullwidth:     p.IsFullwidth,
+		Size:            p.Size,
+		IsActive:        p.IsActive,
+		IsBoxed:         p.IsBoxed,
+		IsToggle:        p.IsToggle,
+		IsToggleRounded: p.IsToggleRounded,
+	}) {
+		<ul>
+			for _, item := range p.Items {
+				<li
+					if item.IsActive {
+						class="is-active"
+					}
+				>
+					if item.Href != "" || item.IsLink {
+						<a
+							if item.Href != "" {
+								href={ templ.SafeURL(item.Href) }
+							}
+							if item.IsActive {
+								aria-current="page"
+							}
+						>{ item.Label }</a>
+					} else {
+						<span>{ item.Label }</span>
+					}
+				</li>
+			}
+		</ul>
+	}
+}

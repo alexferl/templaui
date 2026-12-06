@@ -1,8 +1,8 @@
 package div
 
 import (
-"strings"
 	propsutil "github.com/alexferl/templaui/internal/props"
+	style "github.com/alexferl/templaui/internal/style"
 )
 
 // DivProps defines properties for HTML div elements.
@@ -26,7 +26,7 @@ templ Div(props ...DivProps) {
 			id={ p.ID }
 		}
 		if len(p.Class) > 0 {
-			class={ strings.Join(p.Class, " ") }
+			class={ style.New().AddAll(p.Class).String() }
 		}
 		{ p.Attributes... }
 	>

@@ -2,6 +2,7 @@ package table
 
 import (
 	"context"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -97,5 +98,33 @@ func TestDataTable(t *testing.T) {
 func TestDataTableZeroProps(t *testing.T) {
 	if got := render(t, DataTable[string]()); got != `<table class="table"><tbody></tbody></table>` {
 		t.Errorf("unexpected output: %s", got)
+	}
+}
+
+type person struct {
+	Name string
+	Age  int
+}
+
+func (p person) String() string { return p.Name }
+
+func TestDataTableStructRows(t *testing.T) {
+	// Regression test: DataTable used to constrain T to stringable types,
+	// which made the documented Render-based custom cell path impossible
+	// for structs.
+	tbl := DataTable(DataTableProps[person]{
+		Columns: []Column[person]{
+			{Header: "Name"}, // fmt.Sprint uses the String method
+			{Header: "Age", Render: func(p person) templ.Component {
+				return templ.Raw(strconv.Itoa(p.Age))
+			}},
+		},
+		Rows: []person{{Name: "Alex", Age: 42}},
+	})
+
+	got := render(t, tbl)
+	want := `<table class="table"><thead><tr><th scope="col">Name</th><th scope="col">Age</th></tr></thead><tbody><tr><td>Alex</td><td>42</td></tr></tbody></table>`
+	if got != want {
+		t.Errorf("expected:\n%s\ngot:\n%s", want, got)
 	}
 }
