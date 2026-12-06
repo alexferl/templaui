@@ -15,29 +15,29 @@ import (
 )
 
 // Size represents tag size modifiers
-type Size string
+type Size = style.Size
 
 const (
-	IsNormal Size = "is-normal" // Normal tag size (default, 1.5rem height)
-	IsMedium Size = "is-medium" // Medium tag size
-	IsLarge  Size = "is-large"  // Large tag size
+	IsNormal Size = style.IsNormal // Normal tag size (default, 1.5rem height)
+	IsMedium Size = style.IsMedium // Medium tag size
+	IsLarge  Size = style.IsLarge  // Large tag size
 )
 
 // Color represents tag color variants
-type Color string
+type Color = style.Color
 
 const (
-	IsBlack   Color = "is-black"   // Black tag
-	IsDanger  Color = "is-danger"  // Danger/error tag (red)
-	IsDark    Color = "is-dark"    // Dark tag
-	IsInfo    Color = "is-info"    // Info tag (blue)
-	IsLight   Color = "is-light"   // Light tag
-	IsLink    Color = "is-link"    // Link-style tag
-	IsPrimary Color = "is-primary" // Primary tag (brand color)
-	IsSuccess Color = "is-success" // Success tag (green)
-	IsText    Color = "is-text"    // Text-only tag
-	IsWarning Color = "is-warning" // Warning tag (yellow)
-	IsWhite   Color = "is-white"   // White tag
+	IsBlack   Color = style.IsBlack   // Black tag
+	IsDanger  Color = style.IsDanger  // Danger/error tag (red)
+	IsDark    Color = style.IsDark    // Dark tag
+	IsInfo    Color = style.IsInfo    // Info tag (blue)
+	IsLight   Color = style.IsLight   // Light tag
+	IsLink    Color = style.IsLink    // Link-style tag
+	IsPrimary Color = style.IsPrimary // Primary tag (brand color)
+	IsSuccess Color = style.IsSuccess // Success tag (green)
+	IsText    Color = style.IsText    // Text-only tag
+	IsWarning Color = style.IsWarning // Warning tag (yellow)
+	IsWhite   Color = style.IsWhite   // White tag
 )
 
 // TagsSize represents size modifiers for tag groups
@@ -49,11 +49,11 @@ const (
 )
 
 // Alignment represents tag group alignment options
-type Alignment string
+type Alignment = style.Alignment
 
 const (
-	IsCentered Alignment = "is-centered" // Center align tags in group
-	IsRight    Alignment = "is-right"    // Right align tags in group
+	IsCentered Alignment = style.IsCentered // Center align tags in group
+	IsRight    Alignment = style.IsRight    // Right align tags in group
 )
 
 // TagProps defines configuration for individual tag elements.

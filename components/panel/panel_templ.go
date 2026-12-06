@@ -15,20 +15,20 @@ import (
 )
 
 // Color represents panel color variants for theming
-type Color string
+type Color = style.Color
 
 const (
-	IsBlack   Color = "is-black"   // Black panel theme
-	IsDanger  Color = "is-danger"  // Danger/error panel (red)
-	IsDark    Color = "is-dark"    // Dark panel theme
-	IsInfo    Color = "is-info"    // Info panel (blue)
-	IsLight   Color = "is-light"   // Light panel theme
-	IsLink    Color = "is-link"    // Link-style panel
-	IsPrimary Color = "is-primary" // Primary panel (brand color)
-	IsSuccess Color = "is-success" // Success panel (green)
-	IsText    Color = "is-text"    // Text-only panel
-	IsWarning Color = "is-warning" // Warning panel (yellow)
-	IsWhite   Color = "is-white"   // White panel theme
+	IsBlack   Color = style.IsBlack   // Black panel theme
+	IsDanger  Color = style.IsDanger  // Danger/error panel (red)
+	IsDark    Color = style.IsDark    // Dark panel theme
+	IsInfo    Color = style.IsInfo    // Info panel (blue)
+	IsLight   Color = style.IsLight   // Light panel theme
+	IsLink    Color = style.IsLink    // Link-style panel
+	IsPrimary Color = style.IsPrimary // Primary panel (brand color)
+	IsSuccess Color = style.IsSuccess // Success panel (green)
+	IsText    Color = style.IsText    // Text-only panel
+	IsWarning Color = style.IsWarning // Warning panel (yellow)
+	IsWhite   Color = style.IsWhite   // White panel theme
 )
 
 // PanelProps defines configuration for panel container elements.

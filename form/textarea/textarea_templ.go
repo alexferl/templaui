@@ -16,25 +16,25 @@ import (
 )
 
 // Size represents textarea size modifiers
-type Size string
+type Size = style.Size
 
 const (
-	IsSmall  Size = "is-small"  // Small textarea size
-	IsNormal Size = "is-normal" // Normal textarea size (default)
-	IsMedium Size = "is-medium" // Medium textarea size
-	IsLarge  Size = "is-large"  // Large textarea size
+	IsSmall  Size = style.IsSmall  // Small textarea size
+	IsNormal Size = style.IsNormal // Normal textarea size (default)
+	IsMedium Size = style.IsMedium // Medium textarea size
+	IsLarge  Size = style.IsLarge  // Large textarea size
 )
 
 // Color represents textarea color state modifiers
-type Color string
+type Color = style.Color
 
 const (
-	IsPrimary Color = "is-primary" // Primary textarea color (brand)
-	IsLink    Color = "is-link"    // Link textarea color
-	IsInfo    Color = "is-info"    // Info textarea color (blue)
-	IsSuccess Color = "is-success" // Success textarea color (green)
-	IsWarning Color = "is-warning" // Warning textarea color (yellow)
-	IsDanger  Color = "is-danger"  // Danger/error textarea color (red)
+	IsPrimary Color = style.IsPrimary // Primary textarea color (brand)
+	IsLink    Color = style.IsLink    // Link textarea color
+	IsInfo    Color = style.IsInfo    // Info textarea color (blue)
+	IsSuccess Color = style.IsSuccess // Success textarea color (green)
+	IsWarning Color = style.IsWarning // Warning textarea color (yellow)
+	IsDanger  Color = style.IsDanger  // Danger/error textarea color (red)
 )
 
 // TextareaProps defines configuration for multiline textarea elements.

@@ -8,25 +8,25 @@ import (
 )
 
 // Size represents select dropdown size modifiers
-type Size string
+type Size = style.Size
 
 const (
-	IsSmall  Size = "is-small"  // Small select dropdown size
-	IsNormal Size = "is-normal" // Normal select dropdown size (default)
-	IsMedium Size = "is-medium" // Medium select dropdown size
-	IsLarge  Size = "is-large"  // Large select dropdown size
+	IsSmall  Size = style.IsSmall  // Small select dropdown size
+	IsNormal Size = style.IsNormal // Normal select dropdown size (default)
+	IsMedium Size = style.IsMedium // Medium select dropdown size
+	IsLarge  Size = style.IsLarge  // Large select dropdown size
 )
 
 // Color represents select dropdown color state modifiers
-type Color string
+type Color = style.Color
 
 const (
-	IsPrimary Color = "is-primary" // Primary select color (brand)
-	IsLink    Color = "is-link"    // Link select color
-	IsInfo    Color = "is-info"    // Info select color (blue)
-	IsSuccess Color = "is-success" // Success select color (green)
-	IsWarning Color = "is-warning" // Warning select color (yellow)
-	IsDanger  Color = "is-danger"  // Danger/error select color (red)
+	IsPrimary Color = style.IsPrimary // Primary select color (brand)
+	IsLink    Color = style.IsLink    // Link select color
+	IsInfo    Color = style.IsInfo    // Info select color (blue)
+	IsSuccess Color = style.IsSuccess // Success select color (green)
+	IsWarning Color = style.IsWarning // Warning select color (yellow)
+	IsDanger  Color = style.IsDanger  // Danger/error select color (red)
 )
 
 // SelectProps defines configuration for select dropdown wrappers.

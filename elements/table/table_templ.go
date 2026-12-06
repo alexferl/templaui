@@ -16,20 +16,20 @@ import (
 )
 
 // Color represents table row and cell color variants
-type Color string
+type Color = style.Color
 
 const (
-	IsBlack   Color = "is-black"   // Black row/cell background
-	IsDanger  Color = "is-danger"  // Danger/error row/cell (red)
-	IsDark    Color = "is-dark"    // Dark row/cell background
-	IsInfo    Color = "is-info"    // Info row/cell (blue)
-	IsLight   Color = "is-light"   // Light row/cell background
-	IsLink    Color = "is-link"    // Link-style row/cell
-	IsPrimary Color = "is-primary" // Primary row/cell (brand color)
-	IsSuccess Color = "is-success" // Success row/cell (green)
-	IsText    Color = "is-text"    // Text-only row/cell
-	IsWarning Color = "is-warning" // Warning row/cell (yellow)
-	IsWhite   Color = "is-white"   // White row/cell background
+	IsBlack   Color = style.IsBlack   // Black row/cell background
+	IsDanger  Color = style.IsDanger  // Danger/error row/cell (red)
+	IsDark    Color = style.IsDark    // Dark row/cell background
+	IsInfo    Color = style.IsInfo    // Info row/cell (blue)
+	IsLight   Color = style.IsLight   // Light row/cell background
+	IsLink    Color = style.IsLink    // Link-style row/cell
+	IsPrimary Color = style.IsPrimary // Primary row/cell (brand color)
+	IsSuccess Color = style.IsSuccess // Success row/cell (green)
+	IsText    Color = style.IsText    // Text-only row/cell
+	IsWarning Color = style.IsWarning // Warning row/cell (yellow)
+	IsWhite   Color = style.IsWhite   // White row/cell background
 )
 
 // ContainerProps defines configuration for table containers.

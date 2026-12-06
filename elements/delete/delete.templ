@@ -6,12 +6,12 @@ import (
 )
 
 // Size represents delete button size modifiers
-type Size string
+type Size = style.Size
 
 const (
-	IsSmall  Size = "is-small"  // Small delete button (16x16px)
-	IsMedium Size = "is-medium" // Medium delete button (24x24px)
-	IsLarge  Size = "is-large"  // Large delete button (32x32px)
+	IsSmall  Size = style.IsSmall  // Small delete button (16x16px)
+	IsMedium Size = style.IsMedium // Medium delete button (24x24px)
+	IsLarge  Size = style.IsLarge  // Large delete button (32x32px)
 )
 
 // DeleteProps defines configuration for delete button elements.

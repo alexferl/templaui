@@ -15,7 +15,7 @@ import (
 )
 
 // Size represents column size types for Bulma's flexbox system
-type Size string
+type Size = style.Size
 
 const (
 	// 12-column system numeric sizes (fraction of container width)

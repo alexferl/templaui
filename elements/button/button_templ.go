@@ -15,38 +15,38 @@ import (
 )
 
 // Size represents button size modifiers
-type Size string
+type Size = style.Size
 
 const (
-	IsSmall  Size = "is-small"  // Small button size
-	IsNormal Size = "is-normal" // Normal button size (default)
-	IsMedium Size = "is-medium" // Medium button size
-	IsLarge  Size = "is-large"  // Large button size
+	IsSmall  Size = style.IsSmall  // Small button size
+	IsNormal Size = style.IsNormal // Normal button size (default)
+	IsMedium Size = style.IsMedium // Medium button size
+	IsLarge  Size = style.IsLarge  // Large button size
 )
 
 // Color represents button color variants
-type Color string
+type Color = style.Color
 
 const (
-	IsBlack   Color = "is-black"   // Black button
-	IsDark    Color = "is-dark"    // Dark button
-	IsDanger  Color = "is-danger"  // Danger/error button (red)
-	IsInfo    Color = "is-info"    // Info button (blue)
-	IsLight   Color = "is-light"   // Light button
-	IsLink    Color = "is-link"    // Link-style button
-	IsPrimary Color = "is-primary" // Primary button (brand color)
-	IsSuccess Color = "is-success" // Success button (green)
-	IsText    Color = "is-text"    // Text-only button
-	IsWarning Color = "is-warning" // Warning button (yellow)
-	IsWhite   Color = "is-white"   // White button
+	IsBlack   Color = style.IsBlack   // Black button
+	IsDark    Color = style.IsDark    // Dark button
+	IsDanger  Color = style.IsDanger  // Danger/error button (red)
+	IsInfo    Color = style.IsInfo    // Info button (blue)
+	IsLight   Color = style.IsLight   // Light button
+	IsLink    Color = style.IsLink    // Link-style button
+	IsPrimary Color = style.IsPrimary // Primary button (brand color)
+	IsSuccess Color = style.IsSuccess // Success button (green)
+	IsText    Color = style.IsText    // Text-only button
+	IsWarning Color = style.IsWarning // Warning button (yellow)
+	IsWhite   Color = style.IsWhite   // White button
 )
 
 // Alignment represents button alignment within containers
-type Alignment string
+type Alignment = style.Alignment
 
 const (
-	IsCentered Alignment = "is-centered" // Center align buttons
-	IsRight    Alignment = "is-right"    // Right align buttons
+	IsCentered Alignment = style.IsCentered // Center align buttons
+	IsRight    Alignment = style.IsRight    // Right align buttons
 )
 
 // ButtonsSize represents size modifiers for button groups
@@ -56,6 +56,15 @@ const (
 	AreSmall  ButtonsSize = "are-small"  // All buttons in group are small
 	AreMedium ButtonsSize = "are-medium" // All buttons in group are medium
 	AreLarge  ButtonsSize = "are-large"  // All buttons in group are large
+)
+
+// Kind selects the HTML element a Button renders as.
+type Kind string
+
+const (
+	KindButton Kind = "button" // Render a <button> element (default)
+	KindAnchor Kind = "a"      // Render an <a> element
+	KindInput  Kind = "input"  // Render an <input> element
 )
 
 // ButtonProps defines configuration for individual button elements.
@@ -76,10 +85,14 @@ type ButtonProps struct {
 	// Button color variant (primary, success, danger, etc.)
 	Color Color
 
-	// Render as <a> tag instead of <button>
+	// Element kind to render. Defaults to KindButton and takes precedence
+	// over the deprecated IsAnchor and IsInput fields.
+	Kind Kind
+
+	// Deprecated: use Kind: KindAnchor instead.
 	IsAnchor bool
 
-	// Render as <input> tag instead of <button>
+	// Deprecated: use Kind: KindInput instead.
 	IsInput bool
 
 	// HTML type attribute (button, submit, reset, etc.)
@@ -137,6 +150,47 @@ type ButtonProps struct {
 	IsSkeleton bool
 }
 
+// resolvedKind returns the element kind, falling back to the deprecated
+// IsAnchor and IsInput booleans when Kind is unset. IsInput wins when both
+// legacy booleans are set, matching the previous render order.
+func resolvedKind(p ButtonProps) Kind {
+	if p.Kind != "" {
+		return p.Kind
+	}
+	if p.IsInput {
+		return KindInput
+	}
+	if p.IsAnchor {
+		return KindAnchor
+	}
+	return KindButton
+}
+
+// buttonClass builds the class attribute shared by every button kind.
+func buttonClass(p ButtonProps) string {
+	return style.New("button").
+		Add(p.Size, p.Size != "").
+		Add(p.Color, p.Color != "").
+		Add("is-responsive", p.IsResponsive).
+		Add("is-bold", p.IsBold).
+		Add("is-ghost", p.IsGhost).
+		Add("is-inverted", p.IsInverted).
+		Add("is-loading", p.IsLoading).
+		Add("is-outlined", p.IsOutlined).
+		Add("is-rounded", p.IsRounded).
+		Add("is-soft", p.IsSoft).
+		Add("is-static", p.IsStatic).
+		Add("is-fullwidth", p.IsFullwidth).
+		Add("is-active", p.IsActive).
+		Add("is-expanded", p.IsExpanded).
+		Add("is-focused", p.IsFocused).
+		Add("is-hovered", p.IsHovered).
+		Add("is-selected", p.IsSelected).
+		Add("is-skeleton", p.IsSkeleton).
+		AddAll(p.Class).
+		String()
+}
+
 // Button renders individual button elements.
 //
 // This component renders Bulma's .button class with extensive
@@ -163,7 +217,8 @@ func Button(props ...ButtonProps) templ.Component {
 		templ_7745c5c3_Var1 := templ.GetChildren(ctx)
 		ctx = templ.ClearChildren(ctx)
 		p := propsutil.First(props...)
-		if p.IsInput {
+		kind := resolvedKind(p)
+		if kind == KindInput {
 			{
 				templ_7745c5c3_ElementWriter := templ_7745c5c3_Buffer
 				templ_7745c5c3_Buffer := templ.GetBuffer()
@@ -180,7 +235,7 @@ func Button(props ...ButtonProps) templ.Component {
 					var templ_7745c5c3_Var2 string
 					templ_7745c5c3_Var2, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/button/button.templ`, Line: 143, Col: 13}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/button/button.templ`, Line: 198, Col: 13}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var2)
 					if templ_7745c5c3_Err != nil {
@@ -199,7 +254,7 @@ func Button(props ...ButtonProps) templ.Component {
 					var templ_7745c5c3_Var3 string
 					templ_7745c5c3_Var3, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.Type).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/button/button.templ`, Line: 146, Col: 17}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/button/button.templ`, Line: 201, Col: 17}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var3)
 					if templ_7745c5c3_Err != nil {
@@ -219,7 +274,7 @@ func Button(props ...ButtonProps) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var4 = []any{style.New("button").Add(p.Size, p.Size != "").Add(p.Color, p.Color != "").Add("is-responsive", p.IsResponsive).Add("is-bold", p.IsBold).Add("is-ghost", p.IsGhost).Add("is-inverted", p.IsInverted).Add("is-loading", p.IsLoading).Add("is-outlined", p.IsOutlined).Add("is-rounded", p.IsRounded).Add("is-soft", p.IsSoft).Add("is-static", p.IsStatic).Add("is-fullwidth", p.IsFullwidth).Add("is-active", p.IsActive).Add("is-expanded", p.IsExpanded).Add("is-focused", p.IsFocused).Add("is-hovered", p.IsHovered).Add("is-selected", p.IsSelected).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String()}
+				var templ_7745c5c3_Var4 = []any{buttonClass(p)}
 				templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var4...)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
@@ -255,7 +310,7 @@ func Button(props ...ButtonProps) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-		} else if p.IsAnchor {
+		} else if kind == KindAnchor {
 			{
 				templ_7745c5c3_ElementWriter := templ_7745c5c3_Buffer
 				templ_7745c5c3_Buffer := templ.GetBuffer()
@@ -272,7 +327,7 @@ func Button(props ...ButtonProps) templ.Component {
 					var templ_7745c5c3_Var6 string
 					templ_7745c5c3_Var6, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/button/button.templ`, Line: 156, Col: 13}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/button/button.templ`, Line: 211, Col: 13}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var6)
 					if templ_7745c5c3_Err != nil {
@@ -287,7 +342,7 @@ func Button(props ...ButtonProps) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var7 = []any{style.New("button").Add(p.Size, p.Size != "").Add(p.Color, p.Color != "").Add("is-responsive", p.IsResponsive).Add("is-bold", p.IsBold).Add("is-ghost", p.IsGhost).Add("is-inverted", p.IsInverted).Add("is-loading", p.IsLoading).Add("is-outlined", p.IsOutlined).Add("is-rounded", p.IsRounded).Add("is-soft", p.IsSoft).Add("is-static", p.IsStatic).Add("is-fullwidth", p.IsFullwidth).Add("is-active", p.IsActive).Add("is-expanded", p.IsExpanded).Add("is-focused", p.IsFocused).Add("is-hovered", p.IsHovered).Add("is-selected", p.IsSelected).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String()}
+				var templ_7745c5c3_Var7 = []any{buttonClass(p)}
 				templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var7...)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
@@ -348,7 +403,7 @@ func Button(props ...ButtonProps) templ.Component {
 					var templ_7745c5c3_Var9 string
 					templ_7745c5c3_Var9, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/button/button.templ`, Line: 166, Col: 13}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/button/button.templ`, Line: 221, Col: 13}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var9)
 					if templ_7745c5c3_Err != nil {
@@ -367,7 +422,7 @@ func Button(props ...ButtonProps) templ.Component {
 					var templ_7745c5c3_Var10 string
 					templ_7745c5c3_Var10, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.Type).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/button/button.templ`, Line: 169, Col: 17}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/button/button.templ`, Line: 224, Col: 17}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var10)
 					if templ_7745c5c3_Err != nil {
@@ -387,7 +442,7 @@ func Button(props ...ButtonProps) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var11 = []any{style.New("button").Add(p.Size, p.Size != "").Add(p.Color, p.Color != "").Add("is-responsive", p.IsResponsive).Add("is-bold", p.IsBold).Add("is-ghost", p.IsGhost).Add("is-inverted", p.IsInverted).Add("is-loading", p.IsLoading).Add("is-outlined", p.IsOutlined).Add("is-rounded", p.IsRounded).Add("is-soft", p.IsSoft).Add("is-static", p.IsStatic).Add("is-fullwidth", p.IsFullwidth).Add("is-active", p.IsActive).Add("is-expanded", p.IsExpanded).Add("is-focused", p.IsFocused).Add("is-hovered", p.IsHovered).Add("is-selected", p.IsSelected).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String()}
+				var templ_7745c5c3_Var11 = []any{buttonClass(p)}
 				templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var11...)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
@@ -502,7 +557,7 @@ func Buttons(props ...ButtonsProps) templ.Component {
 				var templ_7745c5c3_Var14 string
 				templ_7745c5c3_Var14, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/button/button.templ`, Line: 216, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/button/button.templ`, Line: 271, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var14)
 				if templ_7745c5c3_Err != nil {

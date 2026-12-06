@@ -15,29 +15,29 @@ import (
 )
 
 // Color represents message color variants for different message types
-type Color string
+type Color = style.Color
 
 const (
-	IsBlack   Color = "is-black"   // Black message
-	IsDanger  Color = "is-danger"  // Danger/error message (red)
-	IsDark    Color = "is-dark"    // Dark message
-	IsInfo    Color = "is-info"    // Info message (blue)
-	IsLight   Color = "is-light"   // Light message
-	IsLink    Color = "is-link"    // Link-style message
-	IsPrimary Color = "is-primary" // Primary message (brand color)
-	IsSuccess Color = "is-success" // Success message (green)
-	IsText    Color = "is-text"    // Text-only message
-	IsWarning Color = "is-warning" // Warning message (yellow)
-	IsWhite   Color = "is-white"   // White message
+	IsBlack   Color = style.IsBlack   // Black message
+	IsDanger  Color = style.IsDanger  // Danger/error message (red)
+	IsDark    Color = style.IsDark    // Dark message
+	IsInfo    Color = style.IsInfo    // Info message (blue)
+	IsLight   Color = style.IsLight   // Light message
+	IsLink    Color = style.IsLink    // Link-style message
+	IsPrimary Color = style.IsPrimary // Primary message (brand color)
+	IsSuccess Color = style.IsSuccess // Success message (green)
+	IsText    Color = style.IsText    // Text-only message
+	IsWarning Color = style.IsWarning // Warning message (yellow)
+	IsWhite   Color = style.IsWhite   // White message
 )
 
 // Size represents message text size modifiers
-type Size string
+type Size = style.Size
 
 const (
-	IsSmall  Size = "is-small"  // Small message text size
-	IsMedium Size = "is-medium" // Medium message text size
-	IsLarge  Size = "is-large"  // Large message text size
+	IsSmall  Size = style.IsSmall  // Small message text size
+	IsMedium Size = style.IsMedium // Medium message text size
+	IsLarge  Size = style.IsLarge  // Large message text size
 )
 
 // MessageProps defines configuration for message container elements.

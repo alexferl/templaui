@@ -45,6 +45,16 @@ func TestButton(t *testing.T) {
 			expect: `<input type="submit" class="button">`,
 		},
 		{
+			name:   "As anchor via Kind",
+			props:  ButtonProps{Kind: KindAnchor},
+			expect: `<a class="button"></a>`,
+		},
+		{
+			name:   "As input via Kind",
+			props:  ButtonProps{Kind: KindInput, Type: "submit"},
+			expect: `<input type="submit" class="button">`,
+		},
+		{
 			name:   "With size",
 			props:  ButtonProps{Size: IsLarge},
 			expect: `<button type="button" class="button is-large"></button>`,
@@ -112,6 +122,42 @@ func TestButton(t *testing.T) {
 			}
 			got := strings.TrimSpace(buf.String())
 			if got != tt.expect {
+				t.Errorf("expected:\n%s\ngot:\n%s", tt.expect, got)
+			}
+		})
+	}
+}
+
+func TestButtonKindPrecedence(t *testing.T) {
+	tests := []struct {
+		name   string
+		props  ButtonProps
+		expect string
+	}{
+		{
+			name:   "Kind anchor overrides deprecated IsInput",
+			props:  ButtonProps{Kind: KindAnchor, IsInput: true},
+			expect: `<a class="button"></a>`,
+		},
+		{
+			name:   "Explicit KindButton overrides deprecated IsAnchor",
+			props:  ButtonProps{Kind: KindButton, IsAnchor: true},
+			expect: `<button type="button" class="button"></button>`,
+		},
+		{
+			name:   "Legacy IsInput wins over legacy IsAnchor",
+			props:  ButtonProps{IsInput: true, IsAnchor: true},
+			expect: `<input type="button" class="button">`,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var buf strings.Builder
+			if err := Button(tt.props).Render(context.Background(), &buf); err != nil {
+				t.Fatalf("render failed: %v", err)
+			}
+			if got := strings.TrimSpace(buf.String()); got != tt.expect {
 				t.Errorf("expected:\n%s\ngot:\n%s", tt.expect, got)
 			}
 		})

@@ -6,20 +6,20 @@ import (
 )
 
 // Size represents pagination text size modifiers
-type Size string
+type Size = style.Size
 
 const (
-	IsSmall  Size = "is-small"  // Small pagination text size
-	IsMedium Size = "is-medium" // Medium pagination text size
-	IsLarge  Size = "is-large"  // Large pagination text size
+	IsSmall  Size = style.IsSmall  // Small pagination text size
+	IsMedium Size = style.IsMedium // Medium pagination text size
+	IsLarge  Size = style.IsLarge  // Large pagination text size
 )
 
 // Alignment represents pagination alignment options
-type Alignment string
+type Alignment = style.Alignment
 
 const (
-	IsCentered Alignment = "is-centered" // Center align pagination
-	IsRight    Alignment = "is-right"    // Right align pagination
+	IsCentered Alignment = style.IsCentered // Center align pagination
+	IsRight    Alignment = style.IsRight    // Right align pagination
 )
 
 // PaginationProps defines configuration for pagination container elements.

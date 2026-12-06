@@ -19,25 +19,25 @@ const (
 )
 
 // Size represents input size modifiers
-type Size string
+type Size = style.Size
 
 const (
-	IsSmall  Size = "is-small"  // Small input size
-	IsNormal Size = "is-normal" // Normal input size (default)
-	IsMedium Size = "is-medium" // Medium input size
-	IsLarge  Size = "is-large"  // Large input size
+	IsSmall  Size = style.IsSmall  // Small input size
+	IsNormal Size = style.IsNormal // Normal input size (default)
+	IsMedium Size = style.IsMedium // Medium input size
+	IsLarge  Size = style.IsLarge  // Large input size
 )
 
 // Color represents input color state modifiers
-type Color string
+type Color = style.Color
 
 const (
-	IsPrimary Color = "is-primary" // Primary input color (brand)
-	IsLink    Color = "is-link"    // Link input color
-	IsInfo    Color = "is-info"    // Info input color (blue)
-	IsSuccess Color = "is-success" // Success input color (green)
-	IsWarning Color = "is-warning" // Warning input color (yellow)
-	IsDanger  Color = "is-danger"  // Danger/error input color (red)
+	IsPrimary Color = style.IsPrimary // Primary input color (brand)
+	IsLink    Color = style.IsLink    // Link input color
+	IsInfo    Color = style.IsInfo    // Info input color (blue)
+	IsSuccess Color = style.IsSuccess // Success input color (green)
+	IsWarning Color = style.IsWarning // Warning input color (yellow)
+	IsDanger  Color = style.IsDanger  // Danger/error input color (red)
 )
 
 // InputProps defines configuration for text input elements.

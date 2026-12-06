@@ -15,22 +15,22 @@ import (
 )
 
 // Size represents tab text and element size modifiers
-type Size string
+type Size = style.Size
 
 const (
-	IsSmall  Size = "is-small"  // Small tab text size
-	IsMedium Size = "is-medium" // Medium tab text size
-	IsLarge  Size = "is-large"  // Large tab text size
+	IsSmall  Size = style.IsSmall  // Small tab text size
+	IsMedium Size = style.IsMedium // Medium tab text size
+	IsLarge  Size = style.IsLarge  // Large tab text size
 )
 
 // Alignment represents tab horizontal alignment options
-type Alignment string
+type Alignment = style.Alignment
 
 const (
-	IsCentered Alignment = "is-centered" // Center align tabs
-	IsRight    Alignment = "is-right"    // Right align tabs
-	IsCenter   Alignment = "is-center"   // Center align tabs (alias for is-centered)
-	IsLeft     Alignment = "is-left"     // Left align tabs (default)
+	IsCentered Alignment = style.IsCentered // Center align tabs
+	IsRight    Alignment = style.IsRight    // Right align tabs
+	IsCenter   Alignment = "is-center"      // Center align tabs (alias for is-centered)
+	IsLeft     Alignment = "is-left"        // Left align tabs (default)
 )
 
 // TabsProps defines configuration for tab navigation containers.

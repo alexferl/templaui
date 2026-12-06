@@ -16,20 +16,20 @@ import (
 )
 
 // Color represents navbar background color variants
-type Color string
+type Color = style.Color
 
 const (
-	IsBlack   Color = "is-black"   // Black navbar background
-	IsDanger  Color = "is-danger"  // Danger/error navbar (red)
-	IsDark    Color = "is-dark"    // Dark navbar background
-	IsInfo    Color = "is-info"    // Info navbar (blue)
-	IsLight   Color = "is-light"   // Light navbar background
-	IsLink    Color = "is-link"    // Link-style navbar
-	IsPrimary Color = "is-primary" // Primary navbar (brand color)
-	IsSuccess Color = "is-success" // Success navbar (green)
-	IsText    Color = "is-text"    // Text-only navbar
-	IsWarning Color = "is-warning" // Warning navbar (yellow)
-	IsWhite   Color = "is-white"   // White navbar background
+	IsBlack   Color = style.IsBlack   // Black navbar background
+	IsDanger  Color = style.IsDanger  // Danger/error navbar (red)
+	IsDark    Color = style.IsDark    // Dark navbar background
+	IsInfo    Color = style.IsInfo    // Info navbar (blue)
+	IsLight   Color = style.IsLight   // Light navbar background
+	IsLink    Color = style.IsLink    // Link-style navbar
+	IsPrimary Color = style.IsPrimary // Primary navbar (brand color)
+	IsSuccess Color = style.IsSuccess // Success navbar (green)
+	IsText    Color = style.IsText    // Text-only navbar
+	IsWarning Color = style.IsWarning // Warning navbar (yellow)
+	IsWhite   Color = style.IsWhite   // White navbar background
 )
 
 // Fixed represents navbar fixed positioning options

@@ -83,6 +83,19 @@ TemplaUI implements the full Bulma 1.0.4 feature set:
 | Layout | `container`, `footer`, `hero`, `level`, `media`, `section` |
 | Helpers | `color`, `spacing`, `typography`, `visibility`, `flexbox`, `other`, `aspect-ratio`, `border`, `float`, `gap`, `overflow`, `position`, `palette`, `navbar` |
 
+### Shared style types
+
+`Color`, `Size`, and `Alignment` are defined once in `internal/style` and
+aliased by every component package. The values are interchangeable, and each
+package keeps its usual constant names:
+
+```go
+button.Button(button.ButtonProps{Color: tag.IsPrimary}) { Save }
+```
+
+Packages with their own scales (`columns`, `title`, `image`) share the same
+underlying type while declaring their extra constants locally.
+
 ### Theming
 
 ```templ

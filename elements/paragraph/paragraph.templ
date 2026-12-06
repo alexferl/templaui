@@ -1,12 +1,14 @@
 package paragraph
 
 import (
-"strings"
+	"strings"
+
 	propsutil "github.com/alexferl/templaui/internal/props"
+	style "github.com/alexferl/templaui/internal/style"
 )
 
 // Size represents Bulma text size modifiers
-type Size string
+type Size = style.Size
 
 const (
 	IsSize1 Size = "is-size-1" // 3rem

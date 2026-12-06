@@ -23,7 +23,7 @@ func allocsPerRender(c templ.Component) float64 {
 // The race detector instruments every memory access, and templ's render
 // path picks up a small, constant number of extra allocations as a result.
 // CI runs with -race, so budgets are adjusted rather than loosened for
-// everyone. Measured on Go 1.27: 9 -> 11 and 14 -> 16.
+// everyone. Measured on Go 1.27: 8 -> 10 and 13 -> 15.
 func raceExtra() float64 {
 	if raceEnabled {
 		return 2
@@ -47,8 +47,9 @@ func TestAllocationBudget(t *testing.T) {
 		{
 			name: "button zero props",
 			comp: button.Button(),
-			// Was 21 allocations before the class builder was rewritten.
-			base: 9,
+			// Was 21 before the class builder was rewritten, then 9 before
+			// Button shared one class helper across all element kinds.
+			base: 8,
 		},
 		{
 			name: "button full",
@@ -60,8 +61,9 @@ func TestAllocationBudget(t *testing.T) {
 				IsFullwidth: true,
 				Class:       []string{"a", "b"},
 			}),
-			// Was 25 allocations before the class builder was rewritten.
-			base: 14,
+			// Was 25 before the class builder was rewritten, then 14 before
+			// Button shared one class helper across all element kinds.
+			base: 13,
 		},
 	}
 

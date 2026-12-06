@@ -17,12 +17,12 @@ import (
 )
 
 // Size represents icon container size modifiers
-type Size string
+type Size = style.Size
 
 const (
-	IsSmall  Size = "is-small"  // Small icon container (1rem x 1rem)
-	IsMedium Size = "is-medium" // Medium icon container (2rem x 2rem)
-	IsLarge  Size = "is-large"  // Large icon container (3rem x 3rem)
+	IsSmall  Size = style.IsSmall  // Small icon container (1rem x 1rem)
+	IsMedium Size = style.IsMedium // Medium icon container (2rem x 2rem)
+	IsLarge  Size = style.IsLarge  // Large icon container (3rem x 3rem)
 )
 
 // IconProps defines configuration for icon containers.

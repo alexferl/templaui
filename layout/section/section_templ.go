@@ -15,11 +15,11 @@ import (
 )
 
 // Size represents section spacing size modifiers
-type Size string
+type Size = style.Size
 
 const (
-	IsMedium     Size = "is-medium"     // Medium section spacing (9rem top/bottom padding)
-	IsLarge      Size = "is-large"      // Large section spacing (18rem top/bottom padding)
+	IsMedium     Size = style.IsMedium  // Medium section spacing (9rem top/bottom padding)
+	IsLarge      Size = style.IsLarge   // Large section spacing (18rem top/bottom padding)
 	IsFullHeight Size = "is-fullheight" // Section takes full viewport height
 )
 

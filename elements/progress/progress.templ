@@ -7,29 +7,29 @@ import (
 )
 
 // Size represents progress bar size modifiers
-type Size string
+type Size = style.Size
 
 const (
-	IsSmall  Size = "is-small"  // Small progress bar
-	IsMedium Size = "is-medium" // Medium progress bar
-	IsLarge  Size = "is-large"  // Large progress bar
+	IsSmall  Size = style.IsSmall  // Small progress bar
+	IsMedium Size = style.IsMedium // Medium progress bar
+	IsLarge  Size = style.IsLarge  // Large progress bar
 )
 
 // Color represents progress bar color variants
-type Color string
+type Color = style.Color
 
 const (
-	IsBlack   Color = "is-black"   // Black progress bar
-	IsDanger  Color = "is-danger"  // Danger/error progress bar (red)
-	IsDark    Color = "is-dark"    // Dark progress bar
-	IsInfo    Color = "is-info"    // Info progress bar (blue)
-	IsLight   Color = "is-light"   // Light progress bar
-	IsLink    Color = "is-link"    // Link-style progress bar
-	IsPrimary Color = "is-primary" // Primary progress bar (brand color)
-	IsSuccess Color = "is-success" // Success progress bar (green)
-	IsText    Color = "is-text"    // Text-only progress bar
-	IsWarning Color = "is-warning" // Warning progress bar (yellow)
-	IsWhite   Color = "is-white"   // White progress bar
+	IsBlack   Color = style.IsBlack   // Black progress bar
+	IsDanger  Color = style.IsDanger  // Danger/error progress bar (red)
+	IsDark    Color = style.IsDark    // Dark progress bar
+	IsInfo    Color = style.IsInfo    // Info progress bar (blue)
+	IsLight   Color = style.IsLight   // Light progress bar
+	IsLink    Color = style.IsLink    // Link-style progress bar
+	IsPrimary Color = style.IsPrimary // Primary progress bar (brand color)
+	IsSuccess Color = style.IsSuccess // Success progress bar (green)
+	IsText    Color = style.IsText    // Text-only progress bar
+	IsWarning Color = style.IsWarning // Warning progress bar (yellow)
+	IsWhite   Color = style.IsWhite   // White progress bar
 )
 
 // ProgressProps defines configuration for progress bar elements.
