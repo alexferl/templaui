@@ -22,9 +22,11 @@
 
 // so default markup stays script-free. The exported ToggleScript,
 
-// AddScript, RemoveScript and FileScript values can also be used directly
+// AddScript, RemoveScript, DropdownScript, NavbarScript, ModalScript and
 
-// as onclick handlers or inside your own components.
+// FileScript values can also be used directly as onclick handlers or
+
+// inside your own components.
 
 package interactive
 
@@ -72,6 +74,140 @@ func RemoveScript(id string) templ.ComponentScript {
 }`,
 		Call:       templ.SafeScript(`__templ_RemoveScript_f152`, id),
 		CallInline: templ.SafeScriptInline(`__templ_RemoveScript_f152`, id),
+	}
+}
+
+// DropdownScript toggles the is-active class on the dropdown container with
+// the given ID and closes it when an item is clicked, when clicking outside
+// it, or when Escape is pressed.
+//
+// Use it as the onclick handler of a .dropdown-trigger. The document
+// listeners are installed on the first click, not on page load.
+func DropdownScript(id string) templ.ComponentScript {
+	return templ.ComponentScript{
+		Name: `__templ_DropdownScript_b100`,
+		Function: `function __templ_DropdownScript_b100(id){var el = document.getElementById(id);
+	if (!el) {
+		return;
+	}
+	if (!el.__templauiDropdown) {
+		el.__templauiDropdown = true;
+		// The trigger's own onclick handler toggles the dropdown; this
+		// listener only closes it after an item is chosen.
+		el.addEventListener('click', function (event) {
+			if (event.target.closest('.dropdown-item')) {
+				el.classList.remove('is-active');
+			}
+		});
+		document.addEventListener('click', function (event) {
+			if (!el.contains(event.target)) {
+				el.classList.remove('is-active');
+			}
+		});
+		document.addEventListener('keydown', function (event) {
+			if (event.key === 'Escape') {
+				el.classList.remove('is-active');
+			}
+		});
+	}
+	el.classList.toggle('is-active');
+}`,
+		Call:       templ.SafeScript(`__templ_DropdownScript_b100`, id),
+		CallInline: templ.SafeScriptInline(`__templ_DropdownScript_b100`, id),
+	}
+}
+
+// NavbarScript toggles the is-active class on the navbar menu with the given
+// ID and closes it when a .navbar-item is clicked, when clicking outside the
+// menu, or when Escape is pressed.
+//
+// Use it as the onclick handler of a .navbar-burger. The document listeners
+// are installed on the first click, not on page load.
+func NavbarScript(id string) templ.ComponentScript {
+	return templ.ComponentScript{
+		Name: `__templ_NavbarScript_6f42`,
+		Function: `function __templ_NavbarScript_6f42(id){var menu = document.getElementById(id);
+	if (!menu) {
+		return;
+	}
+	var setActive = function (active) {
+		if (active) {
+			menu.classList.add('is-active');
+		} else {
+			menu.classList.remove('is-active');
+		}
+		var burger = document.querySelector('.navbar-burger[aria-controls="' + id + '"]');
+		if (burger) {
+			burger.setAttribute('aria-expanded', active ? 'true' : 'false');
+		}
+	};
+	if (!menu.__templauiNavbar) {
+		menu.__templauiNavbar = true;
+		menu.addEventListener('click', function (event) {
+			if (event.target.closest('.navbar-item')) {
+				setActive(false);
+			}
+		});
+		document.addEventListener('click', function (event) {
+			// The burger that toggles this menu is about to run its own
+			// handler; only clicks on other elements count as outside.
+			var burger = event.target.closest('.navbar-burger');
+			if (burger && (burger.getAttribute('aria-controls') || 'navbar-menu') === id) {
+				return;
+			}
+			if (!menu.contains(event.target)) {
+				setActive(false);
+			}
+		});
+		document.addEventListener('keydown', function (event) {
+			if (event.key === 'Escape') {
+				setActive(false);
+			}
+		});
+	}
+	setActive(!menu.classList.contains('is-active'));
+}`,
+		Call:       templ.SafeScript(`__templ_NavbarScript_6f42`, id),
+		CallInline: templ.SafeScriptInline(`__templ_NavbarScript_6f42`, id),
+	}
+}
+
+// ModalScript closes the modal with the given ID when its background or close
+// button is clicked or when Escape is pressed, and restores focus to the
+// element that was focused when the modal opened.
+//
+// Render it inside the modal container. modal.Modal does this when its
+// Interactive property is set.
+func ModalScript(id string) templ.ComponentScript {
+	return templ.ComponentScript{
+		Name: `__templ_ModalScript_ab60`,
+		Function: `function __templ_ModalScript_ab60(id){var el = document.getElementById(id);
+	if (!el || el.__templauiModal) {
+		return;
+	}
+	el.__templauiModal = true;
+	var lastFocus = null;
+	new MutationObserver(function () {
+		if (el.classList.contains('is-active')) {
+			lastFocus = document.activeElement;
+		} else if (lastFocus) {
+			lastFocus.focus();
+			lastFocus = null;
+		}
+	}).observe(el, { attributes: true, attributeFilter: ['class'] });
+	el.addEventListener('click', function (event) {
+		if (event.target === el || event.target.classList.contains('modal-background') || event.target.closest('.modal-close')) {
+			el.classList.remove('is-active');
+		}
+	});
+	document.addEventListener('keydown', function (event) {
+		if (event.key === 'Escape' && el.classList.contains('is-active')) {
+			el.classList.remove('is-active');
+		}
+	});
+}`,
+		Call:       templ.SafeScript(`__templ_ModalScript_ab60`, id),
+		CallInline: templ.SafeScriptInline(`__templ_ModalScript_ab60`, id),
 	}
 }
 

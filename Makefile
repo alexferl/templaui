@@ -1,4 +1,4 @@
-.PHONY: dev audit bench cover cover-html fmt lint pre-commit test tidy update-deps
+.PHONY: dev audit bench bulma-classes cover cover-html fmt lint pre-commit test tidy update-deps
 
 .DEFAULT: help
 help:
@@ -10,6 +10,8 @@ help:
 	@echo "	generate coverage report (handwritten code only)"
 	@echo "make bench"
 	@echo "	run benchmarks and allocation budgets"
+	@echo "make bulma-classes"
+	@echo "	regenerate the Bulma class fixture from the official CSS"
 	@echo "make cover-html"
 	@echo "	generate coverage HTML report (handwritten code only)"
 	@echo "make fmt"
@@ -30,10 +32,14 @@ TESTFLAGS := -shuffle=on
 COVERFLAGS := -covermode=atomic
 # Coverage excludes templ's generated *_templ.go files. Their statements are a
 # mechanical translation of the .templ sources, and most are unreachable
-# error-return branches. Report the filtered profile so the number measures
-# code that can actually be tested.
+# error-return branches. It also excludes the fixture generator command, which
+# is a development tool rather than library code. Report the filtered profile
+# so the number measures code that can actually be tested.
 COVER_EXCLUDE := _templ.go
+COVER_EXCLUDE_TOOLS := internal/bulma/gen
 GOLANGCI_LINT := go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0
+BULMA_VERSION ?= 1.0.4
+BULMA_CSS_URL ?= https://cdnjs.cloudflare.com/ajax/libs/bulma/$(BULMA_VERSION)/css/bulma.min.css
 
 check-pre-commit:
 ifeq (, $(shell which pre-commit))
@@ -50,14 +56,20 @@ audit:
 bench:
 	go test ./benchmarks/ -bench . -benchmem -run TestAllocationBudget -count=1
 
+bulma-classes:
+	curl -fsSL "$(BULMA_CSS_URL)" -o /tmp/bulma-$(BULMA_VERSION).min.css
+	go run ./internal/bulma/gen -css /tmp/bulma-$(BULMA_VERSION).min.css \
+		-version $(BULMA_VERSION) -source "$(BULMA_CSS_URL)" \
+		> internal/bulma/testdata/bulma-$(BULMA_VERSION)-classes.txt
+
 cover:
 	$(GOTESTSUM) $(TESTFLAGS) $(COVERFLAGS) -coverprofile=coverage.raw.out
-	grep -v '$(COVER_EXCLUDE)' coverage.raw.out > coverage.out
+	grep -v '$(COVER_EXCLUDE)' coverage.raw.out | grep -v '$(COVER_EXCLUDE_TOOLS)' > coverage.out
 	go tool cover -func=coverage.out | tail -1
 
 cover-html:
 	$(GOTESTSUM) $(TESTFLAGS) $(COVERFLAGS) -coverprofile=coverage.raw.out
-	grep -v '$(COVER_EXCLUDE)' coverage.raw.out > coverage.out
+	grep -v '$(COVER_EXCLUDE)' coverage.raw.out | grep -v '$(COVER_EXCLUDE_TOOLS)' > coverage.out
 	go tool cover -html=coverage.out
 
 fmt:

@@ -1,4 +1,4 @@
-# TemplaUI [![Go Report Card](https://goreportcard.com/badge/github.com/alexferl/templaui)](https://goreportcard.com/report/github.com/alexferl/templaui) [![Coverage Status](https://coveralls.io/repos/github/alexferl/templaui/badge.svg?branch=master)](https://coveralls.io/github/alexferl/templaui?branch=master)
+# TemplaUI [![Coverage Status](https://coveralls.io/repos/github/alexferl/templaui/badge.svg?branch=master)](https://coveralls.io/github/alexferl/templaui?branch=master)
 
 **⚠️ This is a pre-v1 release - APIs may change as we work toward a stable v1.0.**
 
@@ -83,18 +83,25 @@ TemplaUI implements the full Bulma 1.0.4 feature set:
 | Layout | `container`, `footer`, `hero`, `level`, `media`, `section` |
 | Helpers | `color`, `spacing`, `typography`, `visibility`, `flexbox`, `other`, `aspect-ratio`, `border`, `float`, `gap`, `overflow`, `position`, `palette`, `navbar` |
 
+A conformance test checks every class the library can emit against the
+class list parsed from Bulma 1.0.4's CSS, so a typo or a class that no
+longer exists in Bulma fails CI. Run `make bulma-classes` to regenerate the
+class fixture when updating Bulma.
+
 ### Shared style types
 
-`Color`, `Size`, and `Alignment` are defined once in `internal/style` and
-aliased by every component package. The values are interchangeable, and each
+`Color`, `Size`, and `Alignment` are defined once in `internal/style`.
+Component packages alias them, so their values are interchangeable, and each
 package keeps its usual constant names:
 
 ```go
 button.Button(button.ButtonProps{Color: tag.IsPrimary}) { Save }
 ```
 
-Packages with their own scales (`columns`, `title`, `image`) share the same
-underlying type while declaring their extra constants locally.
+Packages with additional scales (`columns`, `title`, `image`, `paragraph`,
+`hero`, `section`, `tabs`) declare their extra constants locally.
+`columns.Size` stays a distinct type because its constants are suffixes
+(`half`) that the component prefixes with `is-` or `is-offset-`.
 
 ### Theming
 
@@ -159,11 +166,24 @@ The same `Interactive` and `TargetID` options are available on
 (toggles the dropdown), `modal.ModalClose` (closes the modal) and
 `file.File` (mirrors selected file names into a `file.FileName`).
 
+`navbar.NavbarBurger` and `dropdown.DropdownTrigger` also close their menu
+on an item click, a click outside, or Escape. Set `Interactive` on
+`modal.Modal` itself to close it on background click or Escape and restore
+focus to whatever was focused when it opened:
+
+```templ
+@modal.Modal(modal.ModalProps{ID: "my-modal", Interactive: true}) {
+    @modal.ModalBackground()
+    @modal.ModalContent() { // ... }
+    @modal.ModalClose(modal.ModalCloseProps{Interactive: true, TargetID: "my-modal"})
+}
+```
+
 For custom controls, use the scripts directly as event handlers:
 
 ```templ
-<button onclick={ interactive.Add("my-modal") }>Open</button>
-<button onclick={ interactive.Remove("my-modal") }>Close</button>
+<button onclick={ interactive.AddScript("my-modal") }>Open</button>
+<button onclick={ interactive.RemoveScript("my-modal") }>Close</button>
 ```
 
 When your app already has CSP enabled, pass a nonce through the render

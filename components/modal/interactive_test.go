@@ -6,6 +6,51 @@ import (
 	"testing"
 )
 
+func TestModalInteractive(t *testing.T) {
+	tests := []struct {
+		name   string
+		props  ModalProps
+		want   []string
+		absent []string
+	}{
+		{
+			name:  "installs modal behavior",
+			props: ModalProps{ID: "confirm-modal", Interactive: true},
+			want:  []string{"<script>", "MutationObserver", "'Escape'", "modal-background", "modal-close"},
+		},
+		{
+			name:   "requires an ID",
+			props:  ModalProps{Interactive: true},
+			absent: []string{"<script>"},
+		},
+		{
+			name:   "no script by default",
+			props:  ModalProps{ID: "confirm-modal"},
+			absent: []string{"<script>"},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var b strings.Builder
+			if err := Modal(tt.props).Render(context.Background(), &b); err != nil {
+				t.Fatalf("render failed: %v", err)
+			}
+			got := b.String()
+			for _, want := range tt.want {
+				if !strings.Contains(got, want) {
+					t.Errorf("missing %q in:\n%s", want, got)
+				}
+			}
+			for _, absent := range tt.absent {
+				if strings.Contains(got, absent) {
+					t.Errorf("unexpected %q in:\n%s", absent, got)
+				}
+			}
+		})
+	}
+}
+
 func TestModalCloseInteractive(t *testing.T) {
 	tests := []struct {
 		name   string

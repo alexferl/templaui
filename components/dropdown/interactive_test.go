@@ -16,7 +16,7 @@ func TestDropdownTriggerInteractive(t *testing.T) {
 		{
 			name:  "toggles target",
 			props: DropdownTriggerProps{Interactive: true, TargetID: "my-dropdown"},
-			want:  []string{"onclick=", `&#34;my-dropdown&#34;`, "classList.toggle('is-active')"},
+			want:  []string{"onclick=", `&#34;my-dropdown&#34;`, "classList.toggle('is-active')", "'Escape'", "closest('.dropdown-item')"},
 		},
 		{
 			name:   "interactive without target renders no handler",

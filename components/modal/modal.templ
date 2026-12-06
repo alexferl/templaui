@@ -37,6 +37,10 @@ type ModalProps struct {
 
 	// Show modal overlay (controlled by JavaScript)
 	IsActive bool
+
+	// Enable closing on background click or Escape and restore focus to the
+	// element that opened the modal. Requires ID.
+	Interactive bool
 }
 
 // Modal renders overlay dialog containers.
@@ -55,6 +59,9 @@ templ Modal(props ...ModalProps) {
 		class={ style.New("modal").Add(p.Size, p.Size != "").Add("is-active", p.IsActive).AddAll(p.Class).String() }
 		{ p.Attributes... }
 	>
+		if p.Interactive && p.ID != "" {
+			@interactive.ModalScript(p.ID)
+		}
 		{ children... }
 	</div>
 }
