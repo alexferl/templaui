@@ -9,7 +9,10 @@ package div
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+	"strings"
+)
 
 // DivProps defines properties for HTML div elements.
 // Provides a flexible container element with Bulma integration and custom styling support.
@@ -43,10 +46,7 @@ func Div(props ...DivProps) templ.Component {
 		ctx = templ.InitializeContext(ctx)
 		templ_7745c5c3_Var1 := templ.GetChildren(ctx)
 		ctx = templ.ClearChildren(ctx)
-		var p DivProps
-		if len(props) > 0 {
-			p = props[0]
-		}
+		p := propsutil.First(props...)
 		{
 			templ_7745c5c3_ElementWriter := templ_7745c5c3_Buffer
 			templ_7745c5c3_Buffer := templ.GetBuffer()

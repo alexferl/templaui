@@ -83,6 +83,16 @@ func TestFile(t *testing.T) {
 			},
 			expect: `<div id="upload-file" class="file has-name is-boxed is-fullwidth is-medium is-success form-upload document"></div>`,
 		},
+		{
+			name:   "Empty file name state",
+			props:  FileProps{HasName: true, IsEmpty: true},
+			expect: `<div class="file has-name is-empty"></div>`,
+		},
+		{
+			name:   "IsEmpty without HasName is ignored",
+			props:  FileProps{IsEmpty: true},
+			expect: `<div class="file"></div>`,
+		},
 	}
 
 	for _, tt := range tests {

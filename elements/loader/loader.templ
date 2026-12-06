@@ -1,6 +1,8 @@
 package loader
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // LoaderProps defines configuration for loader elements.
 //
@@ -30,18 +32,12 @@ type LoaderProps struct {
 // or as standalone loading indicators. Includes proper ARIA attributes
 // for accessibility and screen reader support.
 templ Loader(props ...LoaderProps) {
-	{{ var p LoaderProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"loader",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("loader").AddAll(p.Class).CSS() }
 		role="status"
 		if p.AriaLabel != "" {
 			aria-label={ p.AriaLabel }

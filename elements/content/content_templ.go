@@ -9,7 +9,9 @@ package content
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // Size represents content text size modifiers
 type Size string
@@ -52,6 +54,9 @@ type ContentProps struct {
 
 	// Ordered list numbering style (alpha, roman, etc.)
 	Style Style
+
+	// Render as a pulsing skeleton placeholder while content loads
+	IsSkeleton bool
 }
 
 // Content renders container for rich text content.
@@ -79,10 +84,7 @@ func Content(props ...ContentProps) templ.Component {
 		ctx = templ.InitializeContext(ctx)
 		templ_7745c5c3_Var1 := templ.GetChildren(ctx)
 		ctx = templ.ClearChildren(ctx)
-		var p ContentProps
-		if len(props) > 0 {
-			p = props[0]
-		}
+		p := propsutil.First(props...)
 		{
 			templ_7745c5c3_ElementWriter := templ_7745c5c3_Buffer
 			templ_7745c5c3_Buffer := templ.GetBuffer()
@@ -99,7 +101,7 @@ func Content(props ...ContentProps) templ.Component {
 				var templ_7745c5c3_Var2 string
 				templ_7745c5c3_Var2, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/content/content.templ`, Line: 62, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/content/content.templ`, Line: 64, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var2)
 				if templ_7745c5c3_Err != nil {
@@ -114,11 +116,7 @@ func Content(props ...ContentProps) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var3 = []any{"content",
-				templ.KV(string(p.Size), p.Size != ""),
-				templ.KV(string(p.Style), p.Style != ""),
-				templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-			}
+			var templ_7745c5c3_Var3 = []any{propsutil.NewClass("content").Add(p.Size, p.Size != "").Add(p.Style, p.Style != "").Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS()}
 			templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var3...)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err

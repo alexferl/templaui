@@ -1,6 +1,8 @@
 package file
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // Size represents file upload component size modifiers
 type Size string
@@ -59,6 +61,9 @@ type FileProps struct {
 	// Right align the file upload component
 	IsRight bool
 
+	// Render empty file name state (only meaningful with HasName)
+	IsEmpty bool
+
 	// File upload component size (small, normal, medium, large)
 	Size Size
 
@@ -74,25 +79,12 @@ type FileProps struct {
 // requiring FileLabel, FileInput, FileCTA, and optional FileName
 // sub-components for complete functionality.
 templ File(props ...FileProps) {
-	{{ var p FileProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"file",
-			templ.KV("has-name", p.HasName),
-			templ.KV("is-boxed", p.IsBoxed),
-			templ.KV("is-fullwidth", p.IsFullwidth),
-			templ.KV("is-centered", p.IsCentered),
-			templ.KV("is-right", p.IsRight),
-			templ.KV(string(p.Size), p.Size != ""),
-			templ.KV(string(p.Color), p.Color != ""),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("file").Add("has-name", p.HasName).Add("is-boxed", p.IsBoxed).Add("is-fullwidth", p.IsFullwidth).Add("is-centered", p.IsCentered).Add("is-right", p.IsRight).Add("is-empty", p.IsEmpty && p.HasName).Add(p.Size, p.Size != "").Add(p.Color, p.Color != "").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -122,18 +114,12 @@ type FileLabelProps struct {
 // Should contain FileInput, FileCTA, and optional FileName components
 // for complete upload functionality.
 templ FileLabel(props ...FileLabelProps) {
-	{{ var p FileLabelProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<label
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"file-label",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("file-label").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -178,10 +164,7 @@ type FileInputProps struct {
 // the actual file selection functionality. Supports multiple files,
 // file type filtering, and standard form validation attributes.
 templ FileInput(props ...FileInputProps) {
-	{{ var p FileInputProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<input
 		if p.ID != "" {
 			id={ p.ID }
@@ -202,10 +185,7 @@ templ FileInput(props ...FileInputProps) {
 		if p.Required {
 			required
 		}
-		class={
-			"file-input",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("file-input").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	/>
 }
@@ -231,18 +211,12 @@ type FileCTAProps struct {
 // the styled upload button area. Should contain FileIcon and
 // FileText components for complete visual presentation.
 templ FileCTA(props ...FileCTAProps) {
-	{{ var p FileCTAProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<span
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"file-cta",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("file-cta").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -270,18 +244,12 @@ type FileIconProps struct {
 // icon placeholders within file upload buttons. Perfect for
 // upload icons like fa-upload or other visual indicators.
 templ FileIcon(props ...FileIconProps) {
-	{{ var p FileIconProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<span
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"file-icon",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("file-icon").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -309,18 +277,12 @@ type FileTextProps struct {
 // typically displaying "Choose a file..." or similar call-to-action
 // text. Uses .file-label class for proper styling within FileCTA.
 templ FileText(props ...FileTextProps) {
-	{{ var p FileTextProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<span
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"file-label",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("file-label").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -349,18 +311,12 @@ type FileNameProps struct {
 // file container has HasName enabled. Requires JavaScript to
 // dynamically update with selected file names.
 templ FileName(props ...FileNameProps) {
-	{{ var p FileNameProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<span
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"file-name",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("file-name").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }

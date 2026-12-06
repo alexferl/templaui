@@ -1,6 +1,8 @@
 package form
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // LabelProps defines configuration for form label elements.
 //
@@ -32,10 +34,7 @@ type LabelProps struct {
 // label and control, enabling click-to-focus behavior. Should be placed
 // within field containers for proper spacing and layout.
 templ Label(props ...LabelProps) {
-	{{ var p LabelProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<label
 		if p.ID != "" {
 			id={ p.ID }
@@ -43,10 +42,7 @@ templ Label(props ...LabelProps) {
 		if p.For != "" {
 			for={ p.For }
 		}
-		class={
-			"label",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("label").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -82,19 +78,12 @@ type HelpProps struct {
 // spacing when placed within field containers. Essential for providing
 // clear guidance and feedback to users during form interaction.
 templ Help(props ...HelpProps) {
-	{{ var p HelpProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<p
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"help",
-			templ.KV(string(p.Color), p.Color != ""),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("help").Add(p.Color, p.Color != "").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }

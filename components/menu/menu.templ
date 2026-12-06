@@ -1,6 +1,8 @@
 package menu
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // Size represents menu text size modifiers
 type Size string
@@ -45,21 +47,12 @@ type MenuProps struct {
 // Supports nesting up to 2 levels for hierarchical organization.
 // Essential for sidebars and vertical navigation systems.
 templ Menu(props ...MenuProps) {
-	{{ var p MenuProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<aside
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"menu",
-			templ.KV(string(p.Size), p.Size != ""),
-			templ.KV("is-active", p.IsActive),
-			templ.KV("is-selected", p.IsSelected),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("menu").Add(p.Size, p.Size != "").Add("is-active", p.IsActive).Add("is-selected", p.IsSelected).AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -90,18 +83,12 @@ type MenuLabelProps struct {
 // them from interactive menu items. Perfect for categorizing and
 // organizing navigation sections.
 templ MenuLabel(props ...MenuLabelProps) {
-	{{ var p MenuLabelProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<p
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"menu-label",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("menu-label").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -132,18 +119,12 @@ type MenuListProps struct {
 // hierarchical organization. Should contain li elements with anchor
 // tags for proper navigation semantics.
 templ MenuList(props ...MenuListProps) {
-	{{ var p MenuListProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<ul
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"menu-list",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("menu-list").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }

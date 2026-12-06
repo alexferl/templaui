@@ -1,6 +1,8 @@
 package container
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // Responsive represents container responsive behavior modifiers
 type Responsive string
@@ -44,19 +46,12 @@ type ContainerProps struct {
 // The values are divisible by both 12 and 16 for flexible grid layouts.
 // Essential for readable content presentation and consistent spacing.
 templ Container(props ...ContainerProps) {
-	{{ var p ContainerProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"container",
-			templ.KV(string(p.Responsive), p.Responsive != ""),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("container").Add(p.Responsive, p.Responsive != "").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }

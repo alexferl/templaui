@@ -1,6 +1,8 @@
 package image
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // Size represents fixed image container dimensions
 type Size string
@@ -68,6 +70,9 @@ type ImageProps struct {
 
 	// Apply rounded corners to the image
 	IsRounded bool
+
+	// Render as a pulsing skeleton placeholder while content loads
+	IsSkeleton bool
 }
 
 // Image renders a container for responsive images.
@@ -79,23 +84,12 @@ type ImageProps struct {
 // for photos and media). The container maintains its dimensions even
 // if the image fails to load, ensuring consistent page layout.
 templ Image(props ...ImageProps) {
-	{{ var p ImageProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<figure
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"image",
-			templ.KV(string(p.Size), p.Size != ""),
-			templ.KV(string(p.Ratio), p.Ratio != ""),
-			templ.KV("is-rounded", p.IsRounded),
-			templ.KV("is-fullwidth", p.IsFullwidth),
-			templ.KV("has-ratio", p.HasRatio),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("image").Add(p.Size, p.Size != "").Add(p.Ratio, p.Ratio != "").Add("is-rounded", p.IsRounded).Add("is-fullwidth", p.IsFullwidth).Add("has-ratio", p.HasRatio).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }

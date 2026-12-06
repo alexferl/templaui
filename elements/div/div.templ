@@ -1,6 +1,9 @@
 package div
 
-import "strings"
+import (
+"strings"
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // DivProps defines properties for HTML div elements.
 // Provides a flexible container element with Bulma integration and custom styling support.
@@ -17,10 +20,7 @@ type DivProps struct {
 // Serves as a generic container component for layout and content organization.
 // Supports all standard div use cases with clean class composition.
 templ Div(props ...DivProps) {
-	{{ var p DivProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }

@@ -1,6 +1,9 @@
 package form
 
-import "strings"
+import (
+"strings"
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // FormProps defines configuration for HTML form elements.
 //
@@ -44,10 +47,7 @@ type FormProps struct {
 // elements for proper Bulma form styling and layout. Essential container
 // for all interactive form functionality and data submission.
 templ Form(props ...FormProps) {
-	{{ var p FormProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<form
 		if p.ID != "" {
 			id={ p.ID }

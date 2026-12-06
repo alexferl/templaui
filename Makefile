@@ -7,9 +7,9 @@ help:
 	@echo "make audit"
 	@echo "	conduct quality checks"
 	@echo "make cover"
-	@echo "	generate coverage report"
+	@echo "	generate coverage report (handwritten code only)"
 	@echo "make cover-html"
-	@echo "	generate coverage HTML report"
+	@echo "	generate coverage HTML report (handwritten code only)"
 	@echo "make fmt"
 	@echo "	fix code format issues"
 	@echo "make lint"
@@ -26,6 +26,11 @@ help:
 GOTESTSUM := go run gotest.tools/gotestsum@latest -f testname -- ./... -race -count=1
 TESTFLAGS := -shuffle=on
 COVERFLAGS := -covermode=atomic
+# Coverage excludes templ's generated *_templ.go files. Their statements are a
+# mechanical translation of the .templ sources, and most are unreachable
+# error-return branches. Report the filtered profile so the number measures
+# code that can actually be tested.
+COVER_EXCLUDE := _templ.go
 GOLANGCI_LINT := go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0
 
 check-pre-commit:
@@ -41,10 +46,13 @@ audit:
 	go run golang.org/x/vuln/cmd/govulncheck@latest ./...
 
 cover:
-	$(GOTESTSUM) $(TESTFLAGS) $(COVERFLAGS)
+	$(GOTESTSUM) $(TESTFLAGS) $(COVERFLAGS) -coverprofile=coverage.raw.out
+	grep -v '$(COVER_EXCLUDE)' coverage.raw.out > coverage.out
+	go tool cover -func=coverage.out | tail -1
 
 cover-html:
-	$(GOTESTSUM) $(TESTFLAGS) $(COVERFLAGS) -coverprofile=coverage.out
+	$(GOTESTSUM) $(TESTFLAGS) $(COVERFLAGS) -coverprofile=coverage.raw.out
+	grep -v '$(COVER_EXCLUDE)' coverage.raw.out > coverage.out
 	go tool cover -html=coverage.out
 
 fmt:

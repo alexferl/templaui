@@ -1,6 +1,9 @@
 package form
 
-import "strings"
+import (
+"strings"
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // FieldsetProps defines configuration for form section grouping containers.
 //
@@ -32,10 +35,7 @@ type FieldsetProps struct {
 // Should contain a Legend component as the first child for proper labeling.
 // Perfect for grouping radio buttons, checkboxes, or thematically related fields.
 templ Fieldset(props ...FieldsetProps) {
-	{{ var p FieldsetProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<fieldset
 		if p.ID != "" {
 			id={ p.ID }
@@ -75,10 +75,7 @@ type LegendProps struct {
 // parent fieldset to maintain semantic relationships. Keep text concise
 // as it may be announced with each form control in the group.
 templ Legend(props ...LegendProps) {
-	{{ var p LegendProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<legend
 		if p.ID != "" {
 			id={ p.ID }

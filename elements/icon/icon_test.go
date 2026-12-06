@@ -66,6 +66,11 @@ func TestIcon(t *testing.T) {
 			},
 			expect: `<span id="main-icon" class="icon is-warning is-medium foo bar" aria-hidden="true"></span>`,
 		},
+		{
+			name:   "With skeleton",
+			props:  IconProps{IsSkeleton: true},
+			expect: `<span class="icon is-skeleton"></span>`,
+		},
 	}
 
 	for _, tt := range tests {

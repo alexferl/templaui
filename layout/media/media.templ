@@ -1,6 +1,8 @@
 package media
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // MediaProps defines configuration for media object containers.
 //
@@ -32,19 +34,12 @@ type MediaProps struct {
 // MediaRight for images, avatars, or actions. Supports infinite nesting
 // for threaded conversations and hierarchical content structures.
 templ Media(props ...MediaProps) {
-	{{ var p MediaProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<article
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"media",
-			templ.KV("is-large", p.IsLarge),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("media").Add("is-large", p.IsLarge).AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -75,18 +70,12 @@ type MediaLeftProps struct {
 // element that should remain consistently positioned and sized.
 // Content flows around this fixed section automatically.
 templ MediaLeft(props ...MediaLeftProps) {
-	{{ var p MediaLeftProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"media-left",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("media-left").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -118,18 +107,12 @@ type MediaContentProps struct {
 // for threaded conversations. Automatically adjusts width based on
 // presence of left and right media sections.
 templ MediaContent(props ...MediaContentProps) {
-	{{ var p MediaContentProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"media-content",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("media-content").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -160,18 +143,12 @@ type MediaRightProps struct {
 // should remain consistently positioned. Content flows around this
 // fixed section automatically while maintaining right alignment.
 templ MediaRight(props ...MediaRightProps) {
-	{{ var p MediaRightProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"media-right",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("media-right").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }

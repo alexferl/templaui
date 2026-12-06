@@ -1,6 +1,8 @@
 package box
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // BoxProps - Props for the box container
 //
@@ -26,18 +28,12 @@ type BoxProps struct {
 // or any content that needs visual separation and emphasis.
 // Additional classes, id, and HTML attributes can be provided via BoxProps.
 templ Box(props ...BoxProps) {
-	{{ var p BoxProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"box",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("box").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }

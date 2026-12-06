@@ -1,6 +1,9 @@
 package paragraph
 
-import "strings"
+import (
+"strings"
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // Size represents Bulma text size modifiers
 type Size string
@@ -47,10 +50,7 @@ type ParagraphProps struct {
 // Provides consistent text styling through size and color modifiers.
 // Only outputs classes when corresponding properties are provided.
 templ Paragraph(props ...ParagraphProps) {
-	{{ var p ParagraphProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	// Build class string only if we have classes to add
 	{{ var classes []string }}
 	{{if p.Size != "" {

@@ -45,7 +45,7 @@ const (
 	HasBackgroundBlack85  Color = "has-background-black-85"  // Black 85% opacity
 	HasBackgroundBlack90  Color = "has-background-black-90"  // Black 90% opacity
 	HasBackgroundBlack95  Color = "has-background-black-95"  // Black 95% opacity
-	HasBackgroundBlack100 Color = "has-background-black-100" // Black 100% opacity (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid)
+	HasBackgroundBlack100 Color = "has-background-black-100" // Black 100% opacity
 
 	// Background Color Helpers - Black Opacity Inverts (for contrast)
 	HasBackgroundBlack00Invert  Color = "has-background-black-00-invert"  // Inverted contrast for black-00
@@ -109,7 +109,7 @@ const (
 	HasBackgroundDanger85  Color = "has-background-danger-85"  // Danger 85% opacity
 	HasBackgroundDanger90  Color = "has-background-danger-90"  // Danger 90% opacity
 	HasBackgroundDanger95  Color = "has-background-danger-95"  // Danger 95% opacity
-	HasBackgroundDanger100 Color = "has-background-danger-100" // Danger 100% opacity (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid)
+	HasBackgroundDanger100 Color = "has-background-danger-100" // Danger 100% opacity
 
 	// Background Color Helpers - Danger Opacity Inverts
 	HasBackgroundDanger00Invert  Color = "has-background-danger-00-invert"  // Inverted contrast for danger-00
@@ -167,7 +167,7 @@ const (
 	HasBackgroundDark85  Color = "has-background-dark-85"  // Dark 85% opacity
 	HasBackgroundDark90  Color = "has-background-dark-90"  // Dark 90% opacity
 	HasBackgroundDark95  Color = "has-background-dark-95"  // Dark 95% opacity
-	HasBackgroundDark100 Color = "has-background-dark-100" // Dark 100% opacity (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid)
+	HasBackgroundDark100 Color = "has-background-dark-100" // Dark 100% opacity
 
 	// Background Color Helpers - Dark Opacity Inverts
 	HasBackgroundDark00Invert  Color = "has-background-dark-00-invert"  // Inverted contrast for dark-00
@@ -212,7 +212,7 @@ const (
 	HasBackgroundGreyLighter Color = "has-background-grey-lighter" // Lighter grey background
 
 	// Background Color Helpers - Info Opacity Variations (00-100)
-	HasBackgroundInfo00  Color = "has-background-info-00"  // Info 00% opacity (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent)
+	HasBackgroundInfo00  Color = "has-background-info-00"  // Info 00% opacity
 	HasBackgroundInfo05  Color = "has-background-info-05"  // Info 05% opacity
 	HasBackgroundInfo10  Color = "has-background-info-10"  // Info 10% opacity
 	HasBackgroundInfo15  Color = "has-background-info-15"  // Info 15% opacity
@@ -232,7 +232,7 @@ const (
 	HasBackgroundInfo85  Color = "has-background-info-85"  // Info 85% opacity
 	HasBackgroundInfo90  Color = "has-background-info-90"  // Info 90% opacity
 	HasBackgroundInfo95  Color = "has-background-info-95"  // Info 95% opacity
-	HasBackgroundInfo100 Color = "has-background-info-100" // Info 100% opacity (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid)
+	HasBackgroundInfo100 Color = "has-background-info-100" // Info 100% opacity
 
 	// Background Color Helpers - Info Opacity Inverts
 	HasBackgroundInfo00Invert  Color = "has-background-info-00-invert"  // Inverted contrast for info-00
@@ -270,7 +270,7 @@ const (
 	HasBackgroundInfoSoftInvert  Color = "has-background-info-soft-invert"  // Inverted soft info
 
 	// Background Color Helpers - Light Opacity Variations (00-100)
-	HasBackgroundLight00  Color = "has-background-light-00"  // Light 00% opacity (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent)
+	HasBackgroundLight00  Color = "has-background-light-00"  // Light 00% opacity
 	HasBackgroundLight05  Color = "has-background-light-05"  // Light 05% opacity
 	HasBackgroundLight10  Color = "has-background-light-10"  // Light 10% opacity
 	HasBackgroundLight15  Color = "has-background-light-15"  // Light 15% opacity
@@ -290,7 +290,7 @@ const (
 	HasBackgroundLight85  Color = "has-background-light-85"  // Light 85% opacity
 	HasBackgroundLight90  Color = "has-background-light-90"  // Light 90% opacity
 	HasBackgroundLight95  Color = "has-background-light-95"  // Light 95% opacity
-	HasBackgroundLight100 Color = "has-background-light-100" // Light 100% opacity (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid)
+	HasBackgroundLight100 Color = "has-background-light-100" // Light 100% opacity
 
 	// Background Color Helpers - Light Opacity Inverts
 	HasBackgroundLight00Invert  Color = "has-background-light-00-invert"  // Inverted contrast for light-00
@@ -328,7 +328,7 @@ const (
 	HasBackgroundLightSoftInvert  Color = "has-background-light-soft-invert"  // Inverted soft light
 
 	// Background Color Helpers - Link Opacity Variations (00-100)
-	HasBackgroundLink00  Color = "has-background-link-00"  // Link 00% opacity (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent)
+	HasBackgroundLink00  Color = "has-background-link-00"  // Link 00% opacity
 	HasBackgroundLink05  Color = "has-background-link-05"  // Link 05% opacity
 	HasBackgroundLink10  Color = "has-background-link-10"  // Link 10% opacity
 	HasBackgroundLink15  Color = "has-background-link-15"  // Link 15% opacity
@@ -348,7 +348,7 @@ const (
 	HasBackgroundLink85  Color = "has-background-link-85"  // Link 85% opacity
 	HasBackgroundLink90  Color = "has-background-link-90"  // Link 90% opacity
 	HasBackgroundLink95  Color = "has-background-link-95"  // Link 95% opacity
-	HasBackgroundLink100 Color = "has-background-link-100" // Link 100% opacity (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid)
+	HasBackgroundLink100 Color = "has-background-link-100" // Link 100% opacity
 
 	// Background Color Helpers - Link Opacity Inverts
 	HasBackgroundLink00Invert  Color = "has-background-link-00-invert"  // Inverted contrast for link-00
@@ -386,7 +386,7 @@ const (
 	HasBackgroundLinkSoftInvert  Color = "has-background-link-soft-invert"  // Inverted soft link
 
 	// Background Color Helpers - Primary Opacity Variations (00-100)
-	HasBackgroundPrimary00  Color = "has-background-primary-00"  // Primary 00% opacity (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent)
+	HasBackgroundPrimary00  Color = "has-background-primary-00"  // Primary 00% opacity
 	HasBackgroundPrimary05  Color = "has-background-primary-05"  // Primary 05% opacity
 	HasBackgroundPrimary10  Color = "has-background-primary-10"  // Primary 10% opacity
 	HasBackgroundPrimary15  Color = "has-background-primary-15"  // Primary 15% opacity
@@ -406,7 +406,7 @@ const (
 	HasBackgroundPrimary85  Color = "has-background-primary-85"  // Primary 85% opacity
 	HasBackgroundPrimary90  Color = "has-background-primary-90"  // Primary 90% opacity
 	HasBackgroundPrimary95  Color = "has-background-primary-95"  // Primary 95% opacity
-	HasBackgroundPrimary100 Color = "has-background-primary-100" // Primary 100% opacity (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid)
+	HasBackgroundPrimary100 Color = "has-background-primary-100" // Primary 100% opacity
 
 	// Background Color Helpers - Primary Opacity Inverts
 	HasBackgroundPrimary00Invert  Color = "has-background-primary-00-invert"  // Inverted contrast for primary-00
@@ -444,7 +444,7 @@ const (
 	HasBackgroundPrimarySoftInvert  Color = "has-background-primary-soft-invert"  // Inverted soft primary
 
 	// Background Color Helpers - Success Opacity Variations (00-100)
-	HasBackgroundSuccess00  Color = "has-background-success-00"  // Success 00% opacity (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent)
+	HasBackgroundSuccess00  Color = "has-background-success-00"  // Success 00% opacity
 	HasBackgroundSuccess05  Color = "has-background-success-05"  // Success 05% opacity
 	HasBackgroundSuccess10  Color = "has-background-success-10"  // Success 10% opacity
 	HasBackgroundSuccess15  Color = "has-background-success-15"  // Success 15% opacity
@@ -464,7 +464,7 @@ const (
 	HasBackgroundSuccess85  Color = "has-background-success-85"  // Success 85% opacity
 	HasBackgroundSuccess90  Color = "has-background-success-90"  // Success 90% opacity
 	HasBackgroundSuccess95  Color = "has-background-success-95"  // Success 95% opacity
-	HasBackgroundSuccess100 Color = "has-background-success-100" // Success 100% opacity (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid)
+	HasBackgroundSuccess100 Color = "has-background-success-100" // Success 100% opacity
 
 	// Background Color Helpers - Success Opacity Inverts
 	HasBackgroundSuccess00Invert  Color = "has-background-success-00-invert"  // Inverted contrast for success-00
@@ -502,7 +502,7 @@ const (
 	HasBackgroundSuccessSoftInvert  Color = "has-background-success-soft-invert"  // Inverted soft success
 
 	// Background Color Helpers - Text Opacity Variations (00-100)
-	HasBackgroundText00  Color = "has-background-text-00"  // Text 00% opacity (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent)
+	HasBackgroundText00  Color = "has-background-text-00"  // Text 00% opacity
 	HasBackgroundText05  Color = "has-background-text-05"  // Text 05% opacity
 	HasBackgroundText10  Color = "has-background-text-10"  // Text 10% opacity
 	HasBackgroundText15  Color = "has-background-text-15"  // Text 15% opacity
@@ -522,7 +522,7 @@ const (
 	HasBackgroundText85  Color = "has-background-text-85"  // Text 85% opacity
 	HasBackgroundText90  Color = "has-background-text-90"  // Text 90% opacity
 	HasBackgroundText95  Color = "has-background-text-95"  // Text 95% opacity
-	HasBackgroundText100 Color = "has-background-text-100" // Text 100% opacity (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid)
+	HasBackgroundText100 Color = "has-background-text-100" // Text 100% opacity
 
 	// Background Color Helpers - Text Opacity Inverts
 	HasBackgroundText00Invert  Color = "has-background-text-00-invert"  // Inverted contrast for text-00
@@ -560,7 +560,7 @@ const (
 	HasBackgroundTextSoftInvert  Color = "has-background-text-soft-invert"  // Inverted soft text
 
 	// Background Color Helpers - Warning Opacity Variations (00-100)
-	HasBackgroundWarning00  Color = "has-background-warning-00"  // Warning 00% opacity (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent)
+	HasBackgroundWarning00  Color = "has-background-warning-00"  // Warning 00% opacity
 	HasBackgroundWarning05  Color = "has-background-warning-05"  // Warning 05% opacity
 	HasBackgroundWarning10  Color = "has-background-warning-10"  // Warning 10% opacity
 	HasBackgroundWarning15  Color = "has-background-warning-15"  // Warning 15% opacity
@@ -580,7 +580,7 @@ const (
 	HasBackgroundWarning85  Color = "has-background-warning-85"  // Warning 85% opacity
 	HasBackgroundWarning90  Color = "has-background-warning-90"  // Warning 90% opacity
 	HasBackgroundWarning95  Color = "has-background-warning-95"  // Warning 95% opacity
-	HasBackgroundWarning100 Color = "has-background-warning-100" // Warning 100% opacity (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid)
+	HasBackgroundWarning100 Color = "has-background-warning-100" // Warning 100% opacity
 
 	// Background Color Helpers - Warning Opacity Inverts
 	HasBackgroundWarning00Invert  Color = "has-background-warning-00-invert"  // Inverted contrast for warning-00
@@ -618,7 +618,7 @@ const (
 	HasBackgroundWarningSoftInvert  Color = "has-background-warning-soft-invert"  // Inverted soft warning
 
 	// Background Color Helpers - White Opacity Variations (00-100)
-	HasBackgroundWhite00  Color = "has-background-white-00"  // White 00% opacity (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent)
+	HasBackgroundWhite00  Color = "has-background-white-00"  // White 00% opacity
 	HasBackgroundWhite05  Color = "has-background-white-05"  // White 05% opacity
 	HasBackgroundWhite10  Color = "has-background-white-10"  // White 10% opacity
 	HasBackgroundWhite15  Color = "has-background-white-15"  // White 15% opacity
@@ -638,7 +638,7 @@ const (
 	HasBackgroundWhite85  Color = "has-background-white-85"  // White 85% opacity
 	HasBackgroundWhite90  Color = "has-background-white-90"  // White 90% opacity
 	HasBackgroundWhite95  Color = "has-background-white-95"  // White 95% opacity
-	HasBackgroundWhite100 Color = "has-background-white-100" // White 100% opacity (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid)
+	HasBackgroundWhite100 Color = "has-background-white-100" // White 100% opacity
 
 	// Background Color Helpers - White Opacity Inverts
 	HasBackgroundWhite00Invert  Color = "has-background-white-00-invert"  // Inverted contrast for white-00
@@ -702,7 +702,7 @@ const (
 	HasTextInherit Color = "has-text-inherit" // Inherit text color from parent
 
 	// Text Color Helpers - Black Opacity Variations (00-100)
-	HasTextBlack00  Color = "has-text-black-00"  // Black text 00% opacity (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent)
+	HasTextBlack00  Color = "has-text-black-00"  // Black text 00% opacity
 	HasTextBlack05  Color = "has-text-black-05"  // Black text 05% opacity
 	HasTextBlack10  Color = "has-text-black-10"  // Black text 10% opacity
 	HasTextBlack15  Color = "has-text-black-15"  // Black text 15% opacity
@@ -722,7 +722,7 @@ const (
 	HasTextBlack85  Color = "has-text-black-85"  // Black text 85% opacity
 	HasTextBlack90  Color = "has-text-black-90"  // Black text 90% opacity
 	HasTextBlack95  Color = "has-text-black-95"  // Black text 95% opacity
-	HasTextBlack100 Color = "has-text-black-100" // Black text 100% opacity (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid)
+	HasTextBlack100 Color = "has-text-black-100" // Black text 100% opacity
 
 	// Text Color Helpers - Black Opacity Inverts
 	HasTextBlack00Invert  Color = "has-text-black-00-invert"  // Inverted contrast for black text-00
@@ -762,7 +762,7 @@ const (
 	HasTextBlackTer         Color = "has-text-black-ter"          // Black-ter monochrome text variant
 
 	// Text Color Helpers - Danger Opacity Variations (00-100)
-	HasTextDanger00  Color = "has-text-danger-00"  // Danger text 00% opacity (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent)
+	HasTextDanger00  Color = "has-text-danger-00"  // Danger text 00% opacity
 	HasTextDanger05  Color = "has-text-danger-05"  // Danger text 05% opacity
 	HasTextDanger10  Color = "has-text-danger-10"  // Danger text 10% opacity
 	HasTextDanger15  Color = "has-text-danger-15"  // Danger text 15% opacity
@@ -782,7 +782,7 @@ const (
 	HasTextDanger85  Color = "has-text-danger-85"  // Danger text 85% opacity
 	HasTextDanger90  Color = "has-text-danger-90"  // Danger text 90% opacity
 	HasTextDanger95  Color = "has-text-danger-95"  // Danger text 95% opacity
-	HasTextDanger100 Color = "has-text-danger-100" // Danger text 100% opacity (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid)
+	HasTextDanger100 Color = "has-text-danger-100" // Danger text 100% opacity
 
 	// Text Color Helpers - Danger Opacity Inverts
 	HasTextDanger00Invert  Color = "has-text-danger-00-invert"  // Inverted contrast for danger text-00
@@ -820,7 +820,7 @@ const (
 	HasTextDangerSoftInvert  Color = "has-text-danger-soft-invert"  // Inverted soft danger text
 
 	// Text Color Helpers - Dark Opacity Variations (00-100)
-	HasTextDark00  Color = "has-text-dark-00"  // Dark text 00% opacity (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent)
+	HasTextDark00  Color = "has-text-dark-00"  // Dark text 00% opacity
 	HasTextDark05  Color = "has-text-dark-05"  // Dark text 05% opacity
 	HasTextDark10  Color = "has-text-dark-10"  // Dark text 10% opacity
 	HasTextDark15  Color = "has-text-dark-15"  // Dark text 15% opacity
@@ -840,7 +840,7 @@ const (
 	HasTextDark85  Color = "has-text-dark-85"  // Dark text 85% opacity
 	HasTextDark90  Color = "has-text-dark-90"  // Dark text 90% opacity
 	HasTextDark95  Color = "has-text-dark-95"  // Dark text 95% opacity
-	HasTextDark100 Color = "has-text-dark-100" // Dark text 100% opacity (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid)
+	HasTextDark100 Color = "has-text-dark-100" // Dark text 100% opacity
 
 	// Text Color Helpers - Dark Opacity Inverts
 	HasTextDark00Invert  Color = "has-text-dark-00-invert"  // Inverted contrast for dark text-00
@@ -878,7 +878,7 @@ const (
 	HasTextDarkSoftInvert  Color = "has-text-dark-soft-invert"  // Inverted soft dark text
 
 	// Text Color Helpers - Info Opacity Variations (00-100)
-	HasTextInfo00  Color = "has-text-info-00"  // Info text 00% opacity (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent)
+	HasTextInfo00  Color = "has-text-info-00"  // Info text 00% opacity
 	HasTextInfo05  Color = "has-text-info-05"  // Info text 05% opacity
 	HasTextInfo10  Color = "has-text-info-10"  // Info text 10% opacity
 	HasTextInfo15  Color = "has-text-info-15"  // Info text 15% opacity
@@ -898,7 +898,7 @@ const (
 	HasTextInfo85  Color = "has-text-info-85"  // Info text 85% opacity
 	HasTextInfo90  Color = "has-text-info-90"  // Info text 90% opacity
 	HasTextInfo95  Color = "has-text-info-95"  // Info text 95% opacity
-	HasTextInfo100 Color = "has-text-info-100" // Info text 100% opacity (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid)
+	HasTextInfo100 Color = "has-text-info-100" // Info text 100% opacity
 
 	// Text Color Helpers - Info Opacity Inverts
 	HasTextInfo00Invert  Color = "has-text-info-00-invert"  // Inverted contrast for info text-00
@@ -936,7 +936,7 @@ const (
 	HasTextInfoSoftInvert  Color = "has-text-info-soft-invert"  // Inverted soft info text
 
 	// Text Color Helpers - Light Opacity Variations (00-100)
-	HasTextLight00  Color = "has-text-light-00"  // Light text 00% opacity (transparent) (transparent) (transparent) (transparent) (transparent) (transparent) (transparent)
+	HasTextLight00  Color = "has-text-light-00"  // Light text 00% opacity
 	HasTextLight05  Color = "has-text-light-05"  // Light text 05% opacity
 	HasTextLight10  Color = "has-text-light-10"  // Light text 10% opacity
 	HasTextLight15  Color = "has-text-light-15"  // Light text 15% opacity
@@ -956,7 +956,7 @@ const (
 	HasTextLight85  Color = "has-text-light-85"  // Light text 85% opacity
 	HasTextLight90  Color = "has-text-light-90"  // Light text 90% opacity
 	HasTextLight95  Color = "has-text-light-95"  // Light text 95% opacity
-	HasTextLight100 Color = "has-text-light-100" // Light text 100% opacity (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid)
+	HasTextLight100 Color = "has-text-light-100" // Light text 100% opacity
 
 	// Text Color Helpers - Light Opacity Inverts
 	HasTextLight00Invert  Color = "has-text-light-00-invert"  // Inverted contrast for light text-00
@@ -994,7 +994,7 @@ const (
 	HasTextLightSoftInvert  Color = "has-text-light-soft-invert"  // Inverted soft light text
 
 	// Text Color Helpers - Link Opacity Variations (00-100)
-	HasTextLink00  Color = "has-text-link-00"  // Link text 00% opacity (transparent) (transparent) (transparent) (transparent) (transparent) (transparent)
+	HasTextLink00  Color = "has-text-link-00"  // Link text 00% opacity
 	HasTextLink05  Color = "has-text-link-05"  // Link text 05% opacity
 	HasTextLink10  Color = "has-text-link-10"  // Link text 10% opacity
 	HasTextLink15  Color = "has-text-link-15"  // Link text 15% opacity
@@ -1014,7 +1014,7 @@ const (
 	HasTextLink85  Color = "has-text-link-85"  // Link text 85% opacity
 	HasTextLink90  Color = "has-text-link-90"  // Link text 90% opacity
 	HasTextLink95  Color = "has-text-link-95"  // Link text 95% opacity
-	HasTextLink100 Color = "has-text-link-100" // Link text 100% opacity (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid)
+	HasTextLink100 Color = "has-text-link-100" // Link text 100% opacity
 
 	// Text Color Helpers - Link Opacity Inverts
 	HasTextLink00Invert  Color = "has-text-link-00-invert"  // Inverted contrast for link text-00
@@ -1052,7 +1052,7 @@ const (
 	HasTextLinkSoftInvert  Color = "has-text-link-soft-invert"  // Inverted soft link text
 
 	// Text Color Helpers - Primary Opacity Variations (00-100)
-	HasTextPrimary00  Color = "has-text-primary-00"  // Primary text 00% opacity (transparent) (transparent) (transparent) (transparent) (transparent)
+	HasTextPrimary00  Color = "has-text-primary-00"  // Primary text 00% opacity
 	HasTextPrimary05  Color = "has-text-primary-05"  // Primary text 05% opacity
 	HasTextPrimary10  Color = "has-text-primary-10"  // Primary text 10% opacity
 	HasTextPrimary15  Color = "has-text-primary-15"  // Primary text 15% opacity
@@ -1072,7 +1072,7 @@ const (
 	HasTextPrimary85  Color = "has-text-primary-85"  // Primary text 85% opacity
 	HasTextPrimary90  Color = "has-text-primary-90"  // Primary text 90% opacity
 	HasTextPrimary95  Color = "has-text-primary-95"  // Primary text 95% opacity
-	HasTextPrimary100 Color = "has-text-primary-100" // Primary text 100% opacity (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid)
+	HasTextPrimary100 Color = "has-text-primary-100" // Primary text 100% opacity
 
 	// Text Color Helpers - Primary Opacity Inverts
 	HasTextPrimary00Invert  Color = "has-text-primary-00-invert"  // Inverted contrast for primary text-00
@@ -1110,7 +1110,7 @@ const (
 	HasTextPrimarySoftInvert  Color = "has-text-primary-soft-invert"  // Inverted soft primary text
 
 	// Text Color Helpers - Success Opacity Variations (00-100)
-	HasTextSuccess00  Color = "has-text-success-00"  // Success text 00% opacity (transparent) (transparent) (transparent) (transparent)
+	HasTextSuccess00  Color = "has-text-success-00"  // Success text 00% opacity
 	HasTextSuccess05  Color = "has-text-success-05"  // Success text 05% opacity
 	HasTextSuccess10  Color = "has-text-success-10"  // Success text 10% opacity
 	HasTextSuccess15  Color = "has-text-success-15"  // Success text 15% opacity
@@ -1130,7 +1130,7 @@ const (
 	HasTextSuccess85  Color = "has-text-success-85"  // Success text 85% opacity
 	HasTextSuccess90  Color = "has-text-success-90"  // Success text 90% opacity
 	HasTextSuccess95  Color = "has-text-success-95"  // Success text 95% opacity
-	HasTextSuccess100 Color = "has-text-success-100" // Success text 100% opacity (solid) (transparent) (solid) (transparent) (solid) (transparent) (solid)
+	HasTextSuccess100 Color = "has-text-success-100" // Success text 100% opacity
 
 	// Text Color Helpers - Success Opacity Inverts
 	HasTextSuccess00Invert  Color = "has-text-success-00-invert"  // Inverted contrast for success text-00
@@ -1168,7 +1168,7 @@ const (
 	HasTextSuccessSoftInvert  Color = "has-text-success-soft-invert"  // Inverted soft success text
 
 	// Text Color Helpers - Text Opacity Variations (00-100)
-	HasTextText00  Color = "has-text-text-00"  // Text text 00% opacity (transparent) (transparent) (transparent)
+	HasTextText00  Color = "has-text-text-00"  // Text text 00% opacity
 	HasTextText05  Color = "has-text-text-05"  // Text text 05% opacity
 	HasTextText10  Color = "has-text-text-10"  // Text text 10% opacity
 	HasTextText15  Color = "has-text-text-15"  // Text text 15% opacity
@@ -1188,7 +1188,7 @@ const (
 	HasTextText85  Color = "has-text-text-85"  // Text text 85% opacity
 	HasTextText90  Color = "has-text-text-90"  // Text text 90% opacity
 	HasTextText95  Color = "has-text-text-95"  // Text text 95% opacity
-	HasTextText100 Color = "has-text-text-100" // Text text 100% opacity (solid) (transparent) (solid) (transparent) (solid)
+	HasTextText100 Color = "has-text-text-100" // Text text 100% opacity
 
 	// Text Color Helpers - Text Opacity Inverts
 	HasTextText00Invert  Color = "has-text-text-00-invert"  // Inverted contrast for text text-00
@@ -1226,7 +1226,7 @@ const (
 	HasTextTextSoftInvert  Color = "has-text-text-soft-invert"  // Inverted soft text text
 
 	// Text Color Helpers - Warning Opacity Variations (00-100)
-	HasTextWarning00  Color = "has-text-warning-00"  // Warning text 00% opacity (transparent) (transparent)
+	HasTextWarning00  Color = "has-text-warning-00"  // Warning text 00% opacity
 	HasTextWarning05  Color = "has-text-warning-05"  // Warning text 05% opacity
 	HasTextWarning10  Color = "has-text-warning-10"  // Warning text 10% opacity
 	HasTextWarning15  Color = "has-text-warning-15"  // Warning text 15% opacity
@@ -1246,7 +1246,7 @@ const (
 	HasTextWarning85  Color = "has-text-warning-85"  // Warning text 85% opacity
 	HasTextWarning90  Color = "has-text-warning-90"  // Warning text 90% opacity
 	HasTextWarning95  Color = "has-text-warning-95"  // Warning text 95% opacity
-	HasTextWarning100 Color = "has-text-warning-100" // Warning text 100% opacity (solid) (transparent) (solid)
+	HasTextWarning100 Color = "has-text-warning-100" // Warning text 100% opacity
 
 	// Text Color Helpers - Warning Opacity Inverts
 	HasTextWarning00Invert  Color = "has-text-warning-00-invert"  // Inverted contrast for warning text-00

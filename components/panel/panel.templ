@@ -1,6 +1,8 @@
 package panel
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // Color represents panel color variants for theming
 type Color string
@@ -53,21 +55,12 @@ type PanelProps struct {
 // blocks, and icons in flexible combinations. Essential for creating
 // sidebars, filter controls, and organized content displays.
 templ Panel(props ...PanelProps) {
-	{{ var p PanelProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<nav
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"panel",
-			templ.KV(string(p.Color), p.Color != ""),
-			templ.KV("is-active", p.IsActive),
-			templ.KV("is-wrapped", p.IsWrapped),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("panel").Add(p.Color, p.Color != "").Add("is-active", p.IsActive).Add("is-wrapped", p.IsWrapped).AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -97,18 +90,12 @@ type PanelHeadingProps struct {
 // panel theme. Should be used as the first child of panel containers
 // for proper visual hierarchy and styling consistency.
 templ PanelHeading(props ...PanelHeadingProps) {
-	{{ var p PanelHeadingProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<p
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"panel-heading",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("panel-heading").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -137,18 +124,12 @@ type PanelTabsProps struct {
 // Should contain anchor elements for individual tab options and
 // supports active state styling for current selection indication.
 templ PanelTabs(props ...PanelTabsProps) {
-	{{ var p PanelTabsProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<p
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"panel-tabs",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("panel-tabs").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -187,20 +168,13 @@ type PanelBlockProps struct {
 // for controls, inputs, buttons, icons, and other content. Supports
 // active state styling and can function as clickable or form elements.
 templ PanelBlock(props ...PanelBlockProps) {
-	{{ var p PanelBlockProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	if p.IsAnchor {
 		<a
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={
-				"panel-block",
-				templ.KV("is-active", p.IsActive),
-				templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-			}
+			class={ propsutil.NewClass("panel-block").Add("is-active", p.IsActive).AddAll(p.Class).CSS() }
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -210,11 +184,7 @@ templ PanelBlock(props ...PanelBlockProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={
-				"panel-block",
-				templ.KV("is-active", p.IsActive),
-				templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-			}
+			class={ propsutil.NewClass("panel-block").Add("is-active", p.IsActive).AddAll(p.Class).CSS() }
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -224,11 +194,7 @@ templ PanelBlock(props ...PanelBlockProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={
-				"panel-block",
-				templ.KV("is-active", p.IsActive),
-				templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-			}
+			class={ propsutil.NewClass("panel-block").Add("is-active", p.IsActive).AddAll(p.Class).CSS() }
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -259,18 +225,12 @@ type PanelIconProps struct {
 // Perfect for status indicators, category icons, or visual elements
 // that complement panel text and controls.
 templ PanelIcon(props ...PanelIconProps) {
-	{{ var p PanelIconProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<span
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"panel-icon",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("panel-icon").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }

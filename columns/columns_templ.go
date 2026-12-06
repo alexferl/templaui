@@ -9,7 +9,9 @@ package columns
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // Size represents column size types for Bulma's flexbox system
 type Size string
@@ -48,15 +50,15 @@ const (
 type Gap *int
 
 var (
-	Gap0 Gap = &[]int{0}[0] // No gap between columns
-	Gap1 Gap = &[]int{1}[0] // 0.25rem gap
-	Gap2 Gap = &[]int{2}[0] // 0.5rem gap
-	Gap3 Gap = &[]int{3}[0] // 0.75rem gap (default)
-	Gap4 Gap = &[]int{4}[0] // 1rem gap
-	Gap5 Gap = &[]int{5}[0] // 1.25rem gap
-	Gap6 Gap = &[]int{6}[0] // 1.5rem gap
-	Gap7 Gap = &[]int{7}[0] // 1.75rem gap
-	Gap8 Gap = &[]int{8}[0] // 2rem gap
+	Gap0 Gap = new(0) // No gap between columns
+	Gap1 Gap = new(1) // 0.25rem gap
+	Gap2 Gap = new(2) // 0.5rem gap
+	Gap3 Gap = new(3) // 0.75rem gap (default)
+	Gap4 Gap = new(4) // 1rem gap
+	Gap5 Gap = new(5) // 1.25rem gap
+	Gap6 Gap = new(6) // 1.5rem gap
+	Gap7 Gap = new(7) // 1.75rem gap
+	Gap8 Gap = new(8) // 2rem gap
 )
 
 // ColumnsProps defines configuration for flexbox columns containers.
@@ -164,10 +166,7 @@ func Columns(props ...ColumnsProps) templ.Component {
 		ctx = templ.InitializeContext(ctx)
 		templ_7745c5c3_Var1 := templ.GetChildren(ctx)
 		ctx = templ.ClearChildren(ctx)
-		var p ColumnsProps
-		if len(props) > 0 {
-			p = props[0]
-		}
+		p := propsutil.First(props...)
 		gapClass, hasGap := formatGapClass(p.Gap, "")
 		gapMobileClass, hasGapMobile := formatGapClass(p.GapMobile, "mobile")
 		gapTabletClass, hasGapTablet := formatGapClass(p.GapTablet, "tablet")
@@ -194,7 +193,7 @@ func Columns(props ...ColumnsProps) templ.Component {
 				var templ_7745c5c3_Var2 string
 				templ_7745c5c3_Var2, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `columns/columns.templ`, Line: 157, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `columns/columns.templ`, Line: 156, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var2)
 				if templ_7745c5c3_Err != nil {
@@ -209,25 +208,7 @@ func Columns(props ...ColumnsProps) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var3 = []any{"columns",
-				templ.KV("is-mobile", p.IsMobile),
-				templ.KV("is-multiline", p.IsMultiline),
-				templ.KV("is-desktop", p.IsDesktop),
-				templ.KV("is-gapless", p.IsGapless),
-				templ.KV("is-centered", p.IsCentered),
-				templ.KV("is-vcentered", p.IsVCentered),
-				templ.KV(gapClass, hasGap),
-				templ.KV(gapMobileClass, hasGapMobile),
-				templ.KV(gapTabletClass, hasGapTablet),
-				templ.KV(gapTabletOnlyClass, hasGapTabletOnly),
-				templ.KV(gapTouchClass, hasGapTouch),
-				templ.KV(gapDesktopClass, hasGapDesktop),
-				templ.KV(gapDesktopOnlyClass, hasGapDesktopOnly),
-				templ.KV(gapWidescreenClass, hasGapWidescreen),
-				templ.KV(gapWidescreenOnlyClass, hasGapWidescreenOnly),
-				templ.KV(gapFullHDClass, hasGapFullHD),
-				templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-			}
+			var templ_7745c5c3_Var3 = []any{propsutil.NewClass("columns").Add("is-mobile", p.IsMobile).Add("is-multiline", p.IsMultiline).Add("is-desktop", p.IsDesktop).Add("is-gapless", p.IsGapless).Add("is-centered", p.IsCentered).Add("is-vcentered", p.IsVCentered).Add(gapClass, hasGap).Add(gapMobileClass, hasGapMobile).Add(gapTabletClass, hasGapTablet).Add(gapTabletOnlyClass, hasGapTabletOnly).Add(gapTouchClass, hasGapTouch).Add(gapDesktopClass, hasGapDesktop).Add(gapDesktopOnlyClass, hasGapDesktopOnly).Add(gapWidescreenClass, hasGapWidescreen).Add(gapWidescreenOnlyClass, hasGapWidescreenOnly).Add(gapFullHDClass, hasGapFullHD).AddAll(p.Class).CSS()}
 			templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var3...)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
@@ -355,10 +336,7 @@ func Column(props ...ColumnProps) templ.Component {
 		ctx = templ.InitializeContext(ctx)
 		templ_7745c5c3_Var5 := templ.GetChildren(ctx)
 		ctx = templ.ClearChildren(ctx)
-		var p ColumnProps
-		if len(props) > 0 {
-			p = props[0]
-		}
+		p := propsutil.First(props...)
 		sizeClass, hasSize := formatSizeClass("is", p.Size, "")
 		offsetClass, hasOffset := formatSizeClass("is-offset", p.Offset, "")
 		sizeMobileClass, hasSizeMobile := formatSizeClass("is", p.SizeMobile, "mobile")
@@ -389,7 +367,7 @@ func Column(props ...ColumnProps) templ.Component {
 				var templ_7745c5c3_Var6 string
 				templ_7745c5c3_Var6, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `columns/columns.templ`, Line: 268, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `columns/columns.templ`, Line: 245, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var6)
 				if templ_7745c5c3_Err != nil {
@@ -404,23 +382,7 @@ func Column(props ...ColumnProps) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var7 = []any{"column",
-				templ.KV(sizeClass, hasSize),
-				templ.KV(offsetClass, hasOffset),
-				templ.KV(sizeMobileClass, hasSizeMobile),
-				templ.KV(offsetMobileClass, hasOffsetMobile),
-				templ.KV(sizeTabletClass, hasSizeTablet),
-				templ.KV(offsetTabletClass, hasOffsetTablet),
-				templ.KV(sizeTouchClass, hasSizeTouch),
-				templ.KV(offsetTouchClass, hasOffsetTouch),
-				templ.KV(sizeDesktopClass, hasSizeDesktop),
-				templ.KV(offsetDesktopClass, hasOffsetDesktop),
-				templ.KV(sizeWidescreenClass, hasSizeWidescreen),
-				templ.KV(offsetWidescreenClass, hasOffsetWidescreen),
-				templ.KV(sizeFullHDClass, hasSizeFullHD),
-				templ.KV(offsetFullHDClass, hasOffsetFullHD),
-				templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-			}
+			var templ_7745c5c3_Var7 = []any{propsutil.NewClass("column").Add(sizeClass, hasSize).Add(offsetClass, hasOffset).Add(sizeMobileClass, hasSizeMobile).Add(offsetMobileClass, hasOffsetMobile).Add(sizeTabletClass, hasSizeTablet).Add(offsetTabletClass, hasOffsetTablet).Add(sizeTouchClass, hasSizeTouch).Add(offsetTouchClass, hasOffsetTouch).Add(sizeDesktopClass, hasSizeDesktop).Add(offsetDesktopClass, hasOffsetDesktop).Add(sizeWidescreenClass, hasSizeWidescreen).Add(offsetWidescreenClass, hasOffsetWidescreen).Add(sizeFullHDClass, hasSizeFullHD).Add(offsetFullHDClass, hasOffsetFullHD).AddAll(p.Class).CSS()}
 			templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var7...)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err

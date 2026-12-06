@@ -1,6 +1,8 @@
 package block
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // BlockProps - Props for the block container
 //
@@ -23,18 +25,12 @@ type BlockProps struct {
 // useful for vertical spacing and layout separation. Additional
 // classes, id, and HTML attributes can be provided via BlockProps.
 templ Block(props ...BlockProps) {
-	{{ var p BlockProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"block",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("block").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }

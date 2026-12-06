@@ -1,6 +1,8 @@
 package input
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // InputType represents HTML input type variants
 type InputType string
@@ -110,6 +112,9 @@ type InputProps struct {
 
 	// Apply rounded corners to the input
 	IsRounded bool
+
+	// Render as a pulsing skeleton placeholder while content loads
+	IsSkeleton bool
 }
 
 // Input renders styled text input elements.
@@ -121,10 +126,7 @@ type InputProps struct {
 // containers for proper spacing and icon support, and .field
 // containers for complete form layout integration.
 templ Input(props ...InputProps) {
-	{{ var p InputProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	{{ inputType := string(p.Type) }}
 	if inputType == "" {
 		{{ inputType = "text" }}
@@ -167,17 +169,7 @@ templ Input(props ...InputProps) {
 		if p.Required {
 			required
 		}
-		class={
-			"input",
-			templ.KV(string(p.Size), p.Size != ""),
-			templ.KV(string(p.Color), p.Color != ""),
-			templ.KV("is-hovered", p.IsHovered),
-			templ.KV("is-focused", p.IsFocused),
-			templ.KV("is-active", p.IsActive),
-			templ.KV("is-static", p.IsStatic),
-			templ.KV("is-rounded", p.IsRounded),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("input").Add(p.Size, p.Size != "").Add(p.Color, p.Color != "").Add("is-hovered", p.IsHovered).Add("is-focused", p.IsFocused).Add("is-active", p.IsActive).Add("is-static", p.IsStatic).Add("is-rounded", p.IsRounded).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	/>
 }

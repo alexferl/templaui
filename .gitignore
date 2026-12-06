@@ -22,3 +22,7 @@ go.work
 
 # GoLand
 .idea
+
+# Coverage profiles (raw includes generated templ code)
+coverage.raw.out
+coverage.raw.txt

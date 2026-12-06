@@ -94,6 +94,11 @@ func TestNotification(t *testing.T) {
 			},
 			expect: `<div id="main-notification" class="notification is-success is-light foo bar" role="status" aria-label="Operation completed successfully" data-testid="notification"><button class="delete" aria-label="Dismiss success notification"></button></div>`,
 		},
+		{
+			name:   "With skeleton",
+			props:  NotificationProps{IsSkeleton: true},
+			expect: `<div class="notification is-skeleton" role="alert"></div>`,
+		},
 	}
 
 	for _, tt := range tests {

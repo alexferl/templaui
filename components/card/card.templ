@@ -1,6 +1,8 @@
 package card
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // CardProps defines configuration for card container elements.
 //
@@ -27,18 +29,12 @@ type CardProps struct {
 // in any combination. Perfect for displaying structured information
 // in an organized and visually appealing way.
 templ Card(props ...CardProps) {
-	{{ var p CardProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"card",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("card").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -66,18 +62,12 @@ type CardHeaderProps struct {
 // which creates a horizontal bar with shadow for card titles and controls.
 // Should contain CardHeaderTitle and optionally CardHeaderIcon components.
 templ CardHeader(props ...CardHeaderProps) {
-	{{ var p CardHeaderProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<header
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"card-header",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("card-header").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -108,19 +98,12 @@ type CardHeaderTitleProps struct {
 // which displays left-aligned bold text by default. Use IsCentered to
 // center the title within the header. Essential for card identification.
 templ CardHeaderTitle(props ...CardHeaderTitleProps) {
-	{{ var p CardHeaderTitleProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<p
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"card-header-title",
-			templ.KV("is-centered", p.IsCentered),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("card-header-title").Add("is-centered", p.IsCentered).AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -148,18 +131,12 @@ type CardHeaderIconProps struct {
 // which provides a placeholder for icons within card headers. Perfect for
 // action buttons, status indicators, or decorative icons.
 templ CardHeaderIcon(props ...CardHeaderIconProps) {
-	{{ var p CardHeaderIconProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<span
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"card-header-icon",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("card-header-icon").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -187,18 +164,12 @@ type CardContentProps struct {
 // which provides the main content area with appropriate padding.
 // Can contain any type of content including text, forms, lists, or media.
 templ CardContent(props ...CardContentProps) {
-	{{ var p CardContentProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"card-content",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("card-content").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -226,18 +197,12 @@ type CardImageProps struct {
 // which creates a full-width container for responsive images.
 // Should contain an img element or Bulma image component for proper scaling.
 templ CardImage(props ...CardImageProps) {
-	{{ var p CardImageProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"card-image",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("card-image").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -265,18 +230,12 @@ type CardFooterProps struct {
 // which creates a horizontal list of controls with border separators.
 // Should contain CardFooterItem components for individual actions.
 templ CardFooter(props ...CardFooterProps) {
-	{{ var p CardFooterProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<footer
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"card-footer",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("card-footer").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -304,18 +263,12 @@ type CardFooterItemProps struct {
 // which creates individual action items within card footers. Items are
 // automatically separated by borders and can contain text, icons, or buttons.
 templ CardFooterItem(props ...CardFooterItemProps) {
-	{{ var p CardFooterItemProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<a
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"card-footer-item",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("card-footer-item").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }

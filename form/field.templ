@@ -1,6 +1,8 @@
 package form
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // FieldProps defines configuration for form field containers.
 //
@@ -53,10 +55,7 @@ type FieldProps struct {
 // and attached addons. Essential wrapper that should contain
 // Control components and related form elements.
 templ Field(props ...FieldProps) {
-	{{ var p FieldProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	{{
 	// Logic: grouped modifiers imply base grouped class
 	hasGrouped := p.IsGrouped || p.IsGroupedCentered || p.IsGroupedRight || p.IsGroupedMultiline
@@ -67,18 +66,7 @@ templ Field(props ...FieldProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"field",
-			templ.KV("is-grouped", hasGrouped),
-			templ.KV("is-grouped-centered", p.IsGroupedCentered),
-			templ.KV("is-grouped-right", p.IsGroupedRight),
-			templ.KV("is-grouped-multiline", p.IsGroupedMultiline),
-			templ.KV("has-addons", hasAddons),
-			templ.KV("has-addons-centered", p.HasAddonsCentered),
-			templ.KV("has-addons-right", p.HasAddonsRight),
-			templ.KV("is-horizontal", p.IsHorizontal),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("field").Add("is-grouped", hasGrouped).Add("is-grouped-centered", p.IsGroupedCentered).Add("is-grouped-right", p.IsGroupedRight).Add("is-grouped-multiline", p.IsGroupedMultiline).Add("has-addons", hasAddons).Add("has-addons-centered", p.HasAddonsCentered).Add("has-addons-right", p.HasAddonsRight).Add("is-horizontal", p.IsHorizontal).AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -112,19 +100,12 @@ type FieldLabelProps struct {
 // Size modifiers ensure proper vertical alignment with different
 // sized form controls.
 templ FieldLabel(props ...FieldLabelProps) {
-	{{ var p FieldLabelProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"field-label",
-			templ.KV(string(p.Size), p.Size != ""),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("field-label").Add(p.Size, p.Size != "").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -154,18 +135,12 @@ type FieldBodyProps struct {
 // actual form controls and related elements. Provides flexible
 // width allocation alongside field labels.
 templ FieldBody(props ...FieldBodyProps) {
-	{{ var p FieldBodyProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"field-body",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("field-body").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }

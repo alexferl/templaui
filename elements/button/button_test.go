@@ -96,6 +96,11 @@ func TestButton(t *testing.T) {
 			},
 			expect: `<button id="main-btn" type="submit" class="button is-large is-success is-responsive is-bold is-ghost is-fullwidth is-active foo bar" data-action="save"></button>`,
 		},
+		{
+			name:   "With skeleton",
+			props:  ButtonProps{IsSkeleton: true},
+			expect: `<button type="button" class="button is-skeleton"></button>`,
+		},
 	}
 
 	for _, tt := range tests {

@@ -116,6 +116,16 @@ func TestTitle(t *testing.T) {
 			},
 			expect: `<h2 id="main-title" class="title is-1 is-spaced foo bar" data-testid="page-title"></h2>`,
 		},
+		{
+			name:   "With has-skeleton",
+			props:  TitleProps{HasSkeleton: true},
+			expect: `<h1 class="title has-skeleton"></h1>`,
+		},
+		{
+			name:   "With is-skeleton",
+			props:  TitleProps{IsSkeleton: true},
+			expect: `<h1 class="title is-skeleton"></h1>`,
+		},
 	}
 
 	for _, tt := range tests {
@@ -240,6 +250,16 @@ func TestSubtitle(t *testing.T) {
 				Attributes: templ.Attributes{"data-testid": "page-subtitle"},
 			},
 			expect: `<h3 id="main-subtitle" class="subtitle is-4 is-spaced foo bar" data-testid="page-subtitle"></h3>`,
+		},
+		{
+			name:   "With has-skeleton",
+			props:  SubtitleProps{HasSkeleton: true},
+			expect: `<h2 class="subtitle has-skeleton"></h2>`,
+		},
+		{
+			name:   "With is-skeleton",
+			props:  SubtitleProps{IsSkeleton: true},
+			expect: `<h2 class="subtitle is-skeleton"></h2>`,
 		},
 	}
 

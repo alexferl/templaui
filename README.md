@@ -5,7 +5,7 @@
 A Go library providing [Bulma](https://bulma.io/) components for the [templ](https://templ.guide) templating language.
 
 ## Requirements
-- Go 1.24+
+- Go 1.27+
 
 ## Installation
 ```shell
@@ -69,3 +69,79 @@ func main() {
     http.ListenAndServe(":3000", nil)
 }
 ```
+
+## Features
+
+TemplaUI implements the full Bulma 1.0.4 feature set:
+
+| Category | Packages |
+|---|---|
+| Elements | `block`, `box`, `button`, `content`, `delete`, `icon`, `image`, `loader`, `notification`, `paragraph`, `progress`, `skeleton`, `table`, `tag`, `title` |
+| Components | `breadcrumb`, `card`, `dropdown`, `menu`, `message`, `modal`, `navbar`, `pagination`, `panel`, `tabs` |
+| Form | `checkbox`, `file`, `input`, `radio`, `selectbox`, `textarea` plus `control`, `field`, `fieldset`, `label`, `help` |
+| Columns & Grid | `columns`, `grid` (smart grid, fixed grid, cells) |
+| Layout | `container`, `footer`, `hero`, `level`, `media`, `section` |
+| Helpers | `color`, `spacing`, `typography`, `visibility`, `flexbox`, `other`, `aspect-ratio`, `border`, `float`, `gap`, `overflow`, `position`, `palette`, `navbar` |
+
+### Theming
+
+```templ
+@templaui.Document(templaui.DocumentProps{
+    Title:          "My App",
+    DataTheme:      "dark",       // data-theme="dark" on <html>
+    ThemeTreatment: "dark",       // optional: nested theme behavior
+})
+```
+
+Automatic dark mode via the browser's `prefers-color-scheme`:
+
+```templ
+@templaui.Document(templaui.DocumentProps{
+    Title:        "My App",
+    AutoDarkMode: true,
+})
+```
+
+### Skeletons
+
+```templ
+@button.Button(button.ButtonProps{IsSkeleton: true}) { Save }
+
+@skeleton.Block()
+@skeleton.Lines(skeleton.LinesProps{Count: 3})
+```
+
+`is-skeleton` is also available on tags, notifications, icons, images,
+delete buttons, content blocks, titles/subtitles, checkboxes, inputs,
+and textareas. Titles and subtitles additionally support `HasSkeleton`,
+which skeletonizes only the inner text.
+
+When using a fixed navbar, offset the page content on the body:
+
+```templ
+@templaui.Document(templaui.DocumentProps{
+    BodyClass: string(helpers.HasNavbarFixedTop),
+})
+```
+
+### Generic data components
+
+For data-driven markup, `table.DataTable` and `list.List` render from a
+typed slice and an optional custom renderer:
+
+```templ
+@table.DataTable(table.DataTableProps[User]{
+    Rows: users,
+    Columns: []table.Column[User]{
+        {Header: "Name", Render: func(u User) templ.Component { return nameCell(u) }},
+        {Header: "Email"}, // Renders the row value itself
+    },
+    IsStriped: true,
+})
+
+@list.List(list.ListProps[string]{Items: tags})
+```
+
+When `Render` is nil, the row/item value is rendered as text, so `T` must be
+a stringable type (`~string`, `~int`, `~uint`, `~int64`, `~uint64`,
+`~float64`, `~bool`). Use `Render` for anything else.

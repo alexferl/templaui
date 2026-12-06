@@ -1,6 +1,8 @@
 package footer
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // FooterProps defines configuration for footer layout elements.
 //
@@ -30,18 +32,12 @@ type FooterProps struct {
 // for organization, and copyright notices. Perfect for creating
 // comprehensive site footers with consistent styling.
 templ Footer(props ...FooterProps) {
-	{{ var p FooterProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<footer
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"footer",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("footer").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }

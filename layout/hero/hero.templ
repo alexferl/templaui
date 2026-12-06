@@ -1,6 +1,8 @@
 package hero
 
-import "strings"
+import (
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // Color represents hero background color variants
 type Color string
@@ -65,20 +67,12 @@ type HeroProps struct {
 // provide thematic styling while sizes range from subtle padding
 // adjustments to full viewport height coverage.
 templ Hero(props ...HeroProps) {
-	{{ var p HeroProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<section
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"hero",
-			templ.KV(string(p.Color), p.Color != ""),
-			templ.KV(string(p.Size), p.Size != ""),
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("hero").Add(p.Color, p.Color != "").Add(p.Size, p.Size != "").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -109,18 +103,12 @@ type HeroHeadProps struct {
 // Typically contains navigation bars, logos, or other header elements
 // that should remain at the top of the hero banner.
 templ HeroHead(props ...HeroHeadProps) {
-	{{ var p HeroHeadProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"hero-head",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("hero-head").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -152,18 +140,12 @@ type HeroBodyProps struct {
 // vertically within the hero container. Often contains container
 // elements for proper content width management.
 templ HeroBody(props ...HeroBodyProps) {
-	{{ var p HeroBodyProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"hero-body",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("hero-body").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -194,18 +176,12 @@ type HeroFootProps struct {
 // Typically contains tabs, navigation elements, or other footer
 // content that should remain at the bottom of the hero banner.
 templ HeroFoot(props ...HeroFootProps) {
-	{{ var p HeroFootProps }}
-	if len(props) > 0 {
-		{{ p = props[0] }}
-	}
+	{{ p := propsutil.First(props...) }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={
-			"hero-foot",
-			templ.KV(strings.Join(p.Class, " "), len(p.Class) > 0),
-		}
+		class={ propsutil.NewClass("hero-foot").AddAll(p.Class).CSS() }
 		{ p.Attributes... }
 	>
 		{ children... }

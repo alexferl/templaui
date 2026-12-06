@@ -80,6 +80,11 @@ func TestContent(t *testing.T) {
 			},
 			expect: `<div id="main-content" class="content is-large is-upper-roman foo bar" data-role="article"></div>`,
 		},
+		{
+			name:   "With skeleton",
+			props:  ContentProps{IsSkeleton: true},
+			expect: `<div class="content is-skeleton"></div>`,
+		},
 	}
 
 	for _, tt := range tests {

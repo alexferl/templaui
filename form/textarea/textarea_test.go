@@ -116,6 +116,11 @@ func TestTextarea(t *testing.T) {
 			},
 			expect: `<textarea id="user-message" name="message" placeholder="Enter message" rows="6" required class="textarea is-medium is-success has-fixed-size form-control validated">Sample text</textarea>`,
 		},
+		{
+			name:   "With skeleton",
+			props:  TextareaProps{IsSkeleton: true},
+			expect: `<textarea class="textarea is-skeleton"></textarea>`,
+		},
 	}
 
 	for _, tt := range tests {
