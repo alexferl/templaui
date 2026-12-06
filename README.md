@@ -1,4 +1,8 @@
-# TemplaUI [![Coverage Status](https://coveralls.io/repos/github/alexferl/templaui/badge.svg?branch=master)](https://coveralls.io/github/alexferl/templaui?branch=master)
+# TemplaUI
+
+[![Go Reference](https://pkg.go.dev/badge/github.com/alexferl/templaui.svg)](https://pkg.go.dev/github.com/alexferl/templaui)
+[![Release](https://img.shields.io/github/v/release/alexferl/templaui)](https://github.com/alexferl/templaui/releases/latest)
+[![Coverage Status](https://coveralls.io/repos/github/alexferl/templaui/badge.svg?branch=master)](https://coveralls.io/github/alexferl/templaui?branch=master)
 
 A Go library providing [Bulma](https://bulma.io/) components for the [templ](https://templ.guide) templating language.
 
