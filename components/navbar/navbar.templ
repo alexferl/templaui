@@ -184,7 +184,8 @@ type NavbarBurgerProps struct {
 	IsActive bool
 
 	// Render an onclick handler that toggles the is-active class on the
-	// element with TargetID. Requires TargetID.
+	// menu with TargetID and closes it on item click, outside click, or
+	// Escape. Requires TargetID.
 	Interactive bool
 
 	// ID of the navbar menu to toggle when Interactive is set.
@@ -209,7 +210,7 @@ templ NavbarBurger(props ...NavbarBurgerProps) {
 			id={ p.ID }
 		}
 		if p.Interactive {
-			onclick={ interactive.ToggleScript(target) }
+			onclick={ interactive.NavbarScript(target) }
 		}
 		class={ style.New("navbar-burger").Add("is-active", p.IsActive).AddAll(p.Class).String() }
 		role="button"
@@ -219,7 +220,7 @@ templ NavbarBurger(props ...NavbarBurgerProps) {
 		} else {
 			aria-expanded="false"
 		}
-		aria-controls="navbar-menu"
+		aria-controls={ target }
 		{ p.Attributes... }
 	>
 		{ children... }

@@ -72,7 +72,8 @@ type DropdownTriggerProps struct {
 	// Additional arbitrary HTML attributes
 	Attributes templ.Attributes
 	// Render an onclick handler on this trigger that toggles the
-	// is-active class on the dropdown container with TargetID.
+	// is-active class on the dropdown container with TargetID and closes
+	// it on item click, outside click, or Escape.
 	Interactive bool
 
 	// ID of the dropdown container to toggle when Interactive is set.
@@ -92,7 +93,7 @@ templ DropdownTrigger(props ...DropdownTriggerProps) {
 			id={ p.ID }
 		}
 			if p.Interactive && p.TargetID != "" {
-			onclick={ interactive.ToggleScript(p.TargetID) }
+			onclick={ interactive.DropdownScript(p.TargetID) }
 		}
 	class={ style.New("dropdown-trigger").AddAll(p.Class).String() }
 		{ p.Attributes... }

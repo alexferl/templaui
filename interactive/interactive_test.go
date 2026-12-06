@@ -41,6 +41,40 @@ func TestScriptsContainExpectedLogic(t *testing.T) {
 	}
 }
 
+func TestBehaviorScripts(t *testing.T) {
+	tests := []struct {
+		name string
+		cs   templ.ComponentScript
+		want []string
+	}{
+		{
+			name: "DropdownScript",
+			cs:   DropdownScript("dropdown"),
+			want: []string{"classList.toggle('is-active')", "closest('.dropdown-item')", "!el.contains(event.target)", "'Escape'"},
+		},
+		{
+			name: "NavbarScript",
+			cs:   NavbarScript("navbar-menu"),
+			want: []string{"closest('.navbar-item')", "closest('.navbar-burger')", "'Escape'", "aria-expanded", "setActive"},
+		},
+		{
+			name: "ModalScript",
+			cs:   ModalScript("modal"),
+			want: []string{"MutationObserver", "lastFocus.focus()", "modal-background", "modal-close", "'Escape'"},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			for _, want := range tt.want {
+				if !strings.Contains(tt.cs.Function, want) {
+					t.Errorf("missing %q in function:\n%s", want, tt.cs.Function)
+				}
+			}
+		})
+	}
+}
+
 func TestScriptsAreUsableAsHandlers(t *testing.T) {
 	// The exported script values are meant to be used directly as event
 	// handlers, so they must carry a generated name, a function body, and
@@ -52,6 +86,9 @@ func TestScriptsAreUsableAsHandlers(t *testing.T) {
 		{"ToggleScript", ToggleScript("menu")},
 		{"AddScript", AddScript("modal")},
 		{"RemoveScript", RemoveScript("modal")},
+		{"DropdownScript", DropdownScript("dropdown")},
+		{"NavbarScript", NavbarScript("navbar-menu")},
+		{"ModalScript", ModalScript("modal")},
 		{"FileScript", FileScript("in", "out")},
 	}
 

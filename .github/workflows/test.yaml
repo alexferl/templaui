@@ -26,10 +26,13 @@ jobs:
       - name: Run Tests
         run: go run gotest.tools/gotestsum@latest -f testname -- ./... -race -count=1 -coverprofile=coverage.raw.txt -covermode=atomic -shuffle=on
 
-      # Exclude templ's generated *_templ.go files so coverage measures
-      # handwritten code. See the cover target in the Makefile.
-      - name: Filter Generated Code from Coverage
-        run: grep -v '_templ.go' coverage.raw.txt > coverage.txt
+      # Exclude templ's generated *_templ.go files and the fixture
+      # generator so coverage measures handwritten library code. See the
+      # cover target in the Makefile.
+      - name: Filter Generated and Tool Code from Coverage
+        run: |
+          grep -v '_templ.go' coverage.raw.txt \
+            | grep -v 'internal/bulma/gen' > coverage.txt
 
       - name: Upload to Coveralls
         if: ${{ matrix.os == 'ubuntu-latest' && matrix.go-version == '1.27.x' }}

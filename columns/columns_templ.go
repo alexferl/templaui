@@ -14,8 +14,12 @@ import (
 	style "github.com/alexferl/templaui/internal/style"
 )
 
-// Size represents column size types for Bulma's flexbox system
-type Size = style.Size
+// Size represents column size types for Bulma's flexbox system.
+//
+// Unlike other component sizes, these values are suffixes: Column prefixes
+// them with "is-" (or "is-offset-"). Because of that, Size stays a distinct
+// type rather than aliasing style.Size.
+type Size string
 
 const (
 	// 12-column system numeric sizes (fraction of container width)
@@ -194,7 +198,7 @@ func Columns(props ...ColumnsProps) templ.Component {
 				var templ_7745c5c3_Var2 string
 				templ_7745c5c3_Var2, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `columns/columns.templ`, Line: 157, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `columns/columns.templ`, Line: 161, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var2)
 				if templ_7745c5c3_Err != nil {
@@ -368,7 +372,7 @@ func Column(props ...ColumnProps) templ.Component {
 				var templ_7745c5c3_Var6 string
 				templ_7745c5c3_Var6, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `columns/columns.templ`, Line: 246, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `columns/columns.templ`, Line: 250, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var6)
 				if templ_7745c5c3_Err != nil {
