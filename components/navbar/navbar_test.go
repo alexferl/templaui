@@ -137,6 +137,11 @@ func TestNavbarBurger(t *testing.T) {
 			expect: `<a class="navbar-burger" role="button" aria-label="menu" aria-expanded="false" aria-controls="navbar-menu"></a>`,
 		},
 		{
+			name:   "With custom accessible label",
+			props:  NavbarBurgerProps{AriaLabel: "Open navigation"},
+			expect: `<a class="navbar-burger" role="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navbar-menu"></a>`,
+		},
+		{
 			name:   "With active state",
 			props:  NavbarBurgerProps{IsActive: true},
 			expect: `<a class="navbar-burger is-active" role="button" aria-label="menu" aria-expanded="true" aria-controls="navbar-menu"></a>`,
@@ -172,17 +177,22 @@ func TestNavbarMenu(t *testing.T) {
 		{
 			name:   "Default",
 			props:  NavbarMenuProps{},
-			expect: `<div id="navbar-menu" class="navbar-menu" aria-labelledby="navbar-burger"></div>`,
+			expect: `<div id="navbar-menu" class="navbar-menu"></div>`,
 		},
 		{
 			name:   "With custom ID",
 			props:  NavbarMenuProps{ID: "custom-menu"},
-			expect: `<div id="custom-menu" class="navbar-menu" aria-labelledby="navbar-burger"></div>`,
+			expect: `<div id="custom-menu" class="navbar-menu"></div>`,
+		},
+		{
+			name:   "With accessible label",
+			props:  NavbarMenuProps{AriaLabel: "Main navigation"},
+			expect: `<div id="navbar-menu" class="navbar-menu" aria-label="Main navigation"></div>`,
 		},
 		{
 			name:   "With active state",
 			props:  NavbarMenuProps{IsActive: true},
-			expect: `<div id="navbar-menu" class="navbar-menu is-active" aria-labelledby="navbar-burger"></div>`,
+			expect: `<div id="navbar-menu" class="navbar-menu is-active"></div>`,
 		},
 	}
 
@@ -331,17 +341,17 @@ func TestNavbarLink(t *testing.T) {
 		{
 			name:   "Default",
 			props:  NavbarLinkProps{},
-			expect: `<a class="navbar-link"></a>`,
+			expect: `<a class="navbar-link" aria-haspopup="true" aria-expanded="false"></a>`,
 		},
 		{
 			name:   "With active state",
 			props:  NavbarLinkProps{IsActive: true},
-			expect: `<a class="navbar-link is-active"></a>`,
+			expect: `<a class="navbar-link is-active" aria-haspopup="true" aria-expanded="true"></a>`,
 		},
 		{
 			name:   "With arrowless style",
 			props:  NavbarLinkProps{IsArrowless: true},
-			expect: `<a class="navbar-link is-arrowless"></a>`,
+			expect: `<a class="navbar-link is-arrowless" aria-haspopup="true" aria-expanded="false"></a>`,
 		},
 		{
 			name: "All fields combined",
@@ -351,7 +361,7 @@ func TestNavbarLink(t *testing.T) {
 				IsActive:    true,
 				IsArrowless: true,
 			},
-			expect: `<a id="link1" class="navbar-link is-active is-arrowless custom-link"></a>`,
+			expect: `<a id="link1" class="navbar-link is-active is-arrowless custom-link" aria-haspopup="true" aria-expanded="true"></a>`,
 		},
 	}
 

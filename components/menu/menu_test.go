@@ -20,6 +20,11 @@ func TestMenu(t *testing.T) {
 			expect: `<aside class="menu"></aside>`,
 		},
 		{
+			name:   "With accessible label",
+			props:  MenuProps{AriaLabel: "Documentation"},
+			expect: `<aside class="menu" aria-label="Documentation"></aside>`,
+		},
+		{
 			name:   "With ID and custom classes",
 			props:  MenuProps{ID: "menu1", Class: []string{"custom-menu"}},
 			expect: `<aside id="menu1" class="menu custom-menu"></aside>`,

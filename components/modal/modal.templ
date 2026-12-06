@@ -38,8 +38,15 @@ type ModalProps struct {
 	// Show modal overlay (controlled by JavaScript)
 	IsActive bool
 
-	// Enable closing on background click or Escape and restore focus to the
-	// element that opened the modal. Requires ID.
+	// Accessible label for the dialog. Use AriaLabelledBy instead when the
+	// dialog contains a visible title element.
+	AriaLabel string
+
+	// ID of the element that labels the dialog, usually its title.
+	AriaLabelledBy string
+
+	// Enable closing on background click or Escape, trap focus inside the
+	// dialog, and restore focus when it closes. Requires ID.
 	Interactive bool
 }
 
@@ -57,6 +64,18 @@ templ Modal(props ...ModalProps) {
 			id={ p.ID }
 		}
 		class={ style.New("modal").Add(p.Size, p.Size != "").Add("is-active", p.IsActive).AddAll(p.Class).String() }
+		if !propsutil.Has(p.Attributes, "role") {
+			role="dialog"
+		}
+		if !propsutil.Has(p.Attributes, "aria-modal") {
+			aria-modal="true"
+		}
+		if p.AriaLabel != "" {
+			aria-label={ p.AriaLabel }
+		}
+		if p.AriaLabelledBy != "" {
+			aria-labelledby={ p.AriaLabelledBy }
+		}
 		{ p.Attributes... }
 	>
 		if p.Interactive && p.ID != "" {
@@ -145,6 +164,9 @@ type ModalCloseProps struct {
 	// List of additional CSS classes to apply to the close button
 	Class []string
 
+	// Accessible label announced by screen readers (defaults to "Close")
+	AriaLabel string
+
 	// Additional arbitrary HTML attributes
 	Attributes templ.Attributes
 	// Render an onclick handler that removes the is-active class from the
@@ -164,6 +186,7 @@ type ModalCloseProps struct {
 // actually close the modal when activated.
 templ ModalClose(props ...ModalCloseProps) {
 	{{ p := propsutil.First(props...) }}
+	{{ label := propsutil.ARIAValue(p.AriaLabel, p.Attributes, "aria-label", "Close") }}
 	<button
 		if p.ID != "" {
 			id={ p.ID }
@@ -172,6 +195,9 @@ templ ModalClose(props ...ModalCloseProps) {
 			onclick={ interactive.RemoveScript(p.TargetID) }
 		}
 	class={ style.New("modal-close").AddAll(p.Class).String() }
+		if label != "" {
+			aria-label={ label }
+		}
 		{ p.Attributes... }
 	></button>
 }

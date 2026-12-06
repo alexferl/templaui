@@ -17,17 +17,22 @@ func TestBreadcrumb(t *testing.T) {
 		{
 			name:   "Default",
 			props:  BreadcrumbProps{},
-			expect: `<nav class="breadcrumb"></nav>`,
+			expect: `<nav class="breadcrumb" aria-label="breadcrumbs"></nav>`,
+		},
+		{
+			name:   "With custom accessible label",
+			props:  BreadcrumbProps{AriaLabel: "You are here"},
+			expect: `<nav class="breadcrumb" aria-label="You are here"></nav>`,
 		},
 		{
 			name:   "With ID and custom classes",
 			props:  BreadcrumbProps{ID: "crumb1", Class: []string{"is-small", "custom-foo"}},
-			expect: `<nav id="crumb1" class="breadcrumb is-small custom-foo"></nav>`,
+			expect: `<nav id="crumb1" class="breadcrumb is-small custom-foo" aria-label="breadcrumbs"></nav>`,
 		},
 		{
 			name:   "With alignment and active",
 			props:  BreadcrumbProps{IsCentered: true, IsRight: true, IsActive: true},
-			expect: `<nav class="breadcrumb is-centered is-right is-active"></nav>`,
+			expect: `<nav class="breadcrumb is-centered is-right is-active" aria-label="breadcrumbs"></nav>`,
 		},
 		{
 			name: "All fields combined",
@@ -41,7 +46,7 @@ func TestBreadcrumb(t *testing.T) {
 				Style:      HasDotSeparator,
 				Attributes: templ.Attributes{"data-role": "navi"},
 			},
-			expect: `<nav id="crumb2" class="breadcrumb is-centered is-right is-medium has-dot-separator is-active foo bar" data-role="navi"></nav>`,
+			expect: `<nav id="crumb2" class="breadcrumb is-centered is-right is-medium has-dot-separator is-active foo bar" aria-label="breadcrumbs" data-role="navi"></nav>`,
 		},
 	}
 

@@ -316,12 +316,12 @@ func TestFileName(t *testing.T) {
 		{
 			name:   "Default",
 			props:  FileNameProps{},
-			expect: `<span class="file-name"></span>`,
+			expect: `<span class="file-name" aria-live="polite"></span>`,
 		},
 		{
 			name:   "With ID and classes",
 			props:  FileNameProps{ID: "test-name", Class: []string{"custom"}},
-			expect: `<span id="test-name" class="file-name custom"></span>`,
+			expect: `<span id="test-name" class="file-name custom" aria-live="polite"></span>`,
 		},
 	}
 

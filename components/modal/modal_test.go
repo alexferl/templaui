@@ -17,17 +17,27 @@ func TestModal(t *testing.T) {
 		{
 			name:   "Default",
 			props:  ModalProps{},
-			expect: `<div class="modal"></div>`,
+			expect: `<div class="modal" role="dialog" aria-modal="true"></div>`,
 		},
 		{
 			name:   "With ID and custom classes",
 			props:  ModalProps{ID: "modal1", Class: []string{"custom-modal"}},
-			expect: `<div id="modal1" class="modal custom-modal"></div>`,
+			expect: `<div id="modal1" class="modal custom-modal" role="dialog" aria-modal="true"></div>`,
+		},
+		{
+			name:   "With accessible label",
+			props:  ModalProps{AriaLabel: "Confirm deletion"},
+			expect: `<div class="modal" role="dialog" aria-modal="true" aria-label="Confirm deletion"></div>`,
+		},
+		{
+			name:   "Labelled by a title",
+			props:  ModalProps{AriaLabelledBy: "modal-title"},
+			expect: `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"></div>`,
 		},
 		{
 			name:   "With size and active state",
 			props:  ModalProps{Size: IsLarge, IsActive: true},
-			expect: `<div class="modal is-large is-active"></div>`,
+			expect: `<div class="modal is-large is-active" role="dialog" aria-modal="true"></div>`,
 		},
 		{
 			name: "All fields combined",
@@ -38,7 +48,7 @@ func TestModal(t *testing.T) {
 				IsActive:   true,
 				Attributes: templ.Attributes{"data-role": "dialog"},
 			},
-			expect: `<div id="main-modal" class="modal is-medium is-active foo bar" data-role="dialog"></div>`,
+			expect: `<div id="main-modal" class="modal is-medium is-active foo bar" role="dialog" aria-modal="true" data-role="dialog"></div>`,
 		},
 	}
 
@@ -132,12 +142,12 @@ func TestModalClose(t *testing.T) {
 		{
 			name:   "Default",
 			props:  ModalCloseProps{},
-			expect: `<button class="modal-close"></button>`,
+			expect: `<button class="modal-close" aria-label="Close"></button>`,
 		},
 		{
 			name:   "With ID and custom classes",
 			props:  ModalCloseProps{ID: "close1", Class: []string{"custom-close"}},
-			expect: `<button id="close1" class="modal-close custom-close"></button>`,
+			expect: `<button id="close1" class="modal-close custom-close" aria-label="Close"></button>`,
 		},
 		{
 			name: "With attributes",

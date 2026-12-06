@@ -18,47 +18,47 @@ func TestIcon(t *testing.T) {
 		{
 			name:   "Default",
 			props:  IconProps{},
-			expect: `<span class="icon"></span>`,
+			expect: `<span class="icon" aria-hidden="true"></span>`,
 		},
 		{
 			name:   "With ID and classes",
 			props:  IconProps{ID: "test-icon", Class: []string{"custom", "icon-wrapper"}},
-			expect: `<span id="test-icon" class="icon custom icon-wrapper"></span>`,
+			expect: `<span id="test-icon" class="icon custom icon-wrapper" aria-hidden="true"></span>`,
 		},
 		{
 			name:   "With left position",
 			props:  IconProps{Position: IsLeft},
-			expect: `<span class="icon is-left"></span>`,
+			expect: `<span class="icon is-left" aria-hidden="true"></span>`,
 		},
 		{
 			name:   "With right position",
 			props:  IconProps{Position: IsRight},
-			expect: `<span class="icon is-right"></span>`,
+			expect: `<span class="icon is-right" aria-hidden="true"></span>`,
 		},
 		{
 			name:   "With small size",
 			props:  IconProps{Size: IsSmall},
-			expect: `<span class="icon is-small"></span>`,
+			expect: `<span class="icon is-small" aria-hidden="true"></span>`,
 		},
 		{
 			name:   "With medium size",
 			props:  IconProps{Size: IsMedium},
-			expect: `<span class="icon is-medium"></span>`,
+			expect: `<span class="icon is-medium" aria-hidden="true"></span>`,
 		},
 		{
 			name:   "With large size",
 			props:  IconProps{Size: IsLarge},
-			expect: `<span class="icon is-large"></span>`,
+			expect: `<span class="icon is-large" aria-hidden="true"></span>`,
 		},
 		{
 			name:   "Left position with size",
 			props:  IconProps{Position: IsLeft, Size: IsLarge},
-			expect: `<span class="icon is-left is-large"></span>`,
+			expect: `<span class="icon is-left is-large" aria-hidden="true"></span>`,
 		},
 		{
 			name:   "Right position with size",
 			props:  IconProps{Position: IsRight, Size: IsSmall},
-			expect: `<span class="icon is-right is-small"></span>`,
+			expect: `<span class="icon is-right is-small" aria-hidden="true"></span>`,
 		},
 		{
 			name: "Complete configuration",
@@ -68,7 +68,7 @@ func TestIcon(t *testing.T) {
 				Position: IsLeft,
 				Size:     IsMedium,
 			},
-			expect: `<span id="main-icon" class="icon is-left is-medium fa fa-user"></span>`,
+			expect: `<span id="main-icon" class="icon is-left is-medium fa fa-user" aria-hidden="true"></span>`,
 		},
 	}
 

@@ -17,12 +17,12 @@ func TestBlock(t *testing.T) {
 		{
 			name:   "Default",
 			props:  BlockProps{},
-			expect: `<div class="skeleton-block"></div>`,
+			expect: `<div class="skeleton-block" aria-hidden="true"></div>`,
 		},
 		{
 			name:   "With ID and custom classes",
 			props:  BlockProps{ID: "block1", Class: []string{"foo", "bar"}},
-			expect: `<div id="block1" class="skeleton-block foo bar"></div>`,
+			expect: `<div id="block1" class="skeleton-block foo bar" aria-hidden="true"></div>`,
 		},
 	}
 
@@ -51,22 +51,22 @@ func TestLines(t *testing.T) {
 		{
 			name:   "Default five lines",
 			props:  LinesProps{},
-			expect: `<div class="skeleton-lines">` + strings.Repeat(emptyLine, 5) + `</div>`,
+			expect: `<div class="skeleton-lines" aria-hidden="true">` + strings.Repeat(emptyLine, 5) + `</div>`,
 		},
 		{
 			name:   "Custom line count",
 			props:  LinesProps{Count: 3},
-			expect: `<div class="skeleton-lines">` + strings.Repeat(emptyLine, 3) + `</div>`,
+			expect: `<div class="skeleton-lines" aria-hidden="true">` + strings.Repeat(emptyLine, 3) + `</div>`,
 		},
 		{
 			name:   "Non-positive count falls back to default",
 			props:  LinesProps{Count: -1},
-			expect: `<div class="skeleton-lines">` + strings.Repeat(emptyLine, 5) + `</div>`,
+			expect: `<div class="skeleton-lines" aria-hidden="true">` + strings.Repeat(emptyLine, 5) + `</div>`,
 		},
 		{
 			name:   "With ID and custom classes",
 			props:  LinesProps{ID: "lines1", Class: []string{"foo"}, Count: 2},
-			expect: `<div id="lines1" class="skeleton-lines foo">` + strings.Repeat(emptyLine, 2) + `</div>`,
+			expect: `<div id="lines1" class="skeleton-lines foo" aria-hidden="true">` + strings.Repeat(emptyLine, 2) + `</div>`,
 		},
 	}
 
@@ -91,7 +91,7 @@ func TestBlockChildren(t *testing.T) {
 	if err != nil {
 		t.Fatalf("render failed: %v", err)
 	}
-	if got := strings.TrimSpace(buf.String()); got != `<div class="skeleton-block"></div>` {
+	if got := strings.TrimSpace(buf.String()); got != `<div class="skeleton-block" aria-hidden="true"></div>` {
 		t.Errorf("unexpected output: %s", got)
 	}
 }
@@ -104,5 +104,23 @@ func TestAttributes(t *testing.T) {
 	}
 	if !strings.Contains(buf.String(), `data-testid="loader"`) {
 		t.Errorf("missing data attribute in: %s", buf.String())
+	}
+	if !strings.Contains(buf.String(), `aria-hidden="true"`) {
+		t.Errorf("missing default aria-hidden in: %s", buf.String())
+	}
+}
+
+func TestAriaHiddenOverride(t *testing.T) {
+	var buf strings.Builder
+	err := Block(BlockProps{Attributes: templ.Attributes{"aria-hidden": "false"}}).Render(context.Background(), &buf)
+	if err != nil {
+		t.Fatalf("render failed: %v", err)
+	}
+	got := buf.String()
+	if !strings.Contains(got, `aria-hidden="false"`) {
+		t.Errorf("missing caller aria-hidden in: %s", got)
+	}
+	if strings.Count(got, "aria-hidden=") != 1 {
+		t.Errorf("duplicate aria-hidden in: %s", got)
 	}
 }

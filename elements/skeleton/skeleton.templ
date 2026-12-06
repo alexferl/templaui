@@ -35,6 +35,9 @@ templ Block(props ...BlockProps) {
 			id={ p.ID }
 		}
 		class={ style.New("skeleton-block").AddAll(p.Class).String() }
+		if !propsutil.Has(p.Attributes, "aria-hidden") {
+			aria-hidden="true"
+		}
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -77,6 +80,9 @@ templ Lines(props ...LinesProps) {
 			id={ p.ID }
 		}
 		class={ style.New("skeleton-lines").AddAll(p.Class).String() }
+		if !propsutil.Has(p.Attributes, "aria-hidden") {
+			aria-hidden="true"
+		}
 		{ p.Attributes... }
 	>
 		for i := 0; i < count; i++ {

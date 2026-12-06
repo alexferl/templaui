@@ -331,6 +331,9 @@ templ FileName(props ...FileNameProps) {
 			id={ p.ID }
 		}
 		class={ style.New("file-name").AddAll(p.Class).String() }
+		if !propsutil.Has(p.Attributes, "aria-live") {
+			aria-live="polite"
+		}
 		{ p.Attributes... }
 	>
 		{ children... }

@@ -141,6 +141,11 @@ type ButtonProps struct {
 	IsSkeleton bool
 }
 
+// buttonBusy reports whether the button should announce a busy state.
+func buttonBusy(p ButtonProps) bool {
+	return p.IsLoading && !propsutil.Has(p.Attributes, "aria-busy")
+}
+
 // resolvedKind returns the element kind, falling back to the deprecated
 // IsAnchor and IsInput booleans when Kind is unset. IsInput wins when both
 // legacy booleans are set, matching the previous render order.
@@ -203,6 +208,9 @@ templ Button(props ...ButtonProps) {
 				type="button"
 			}
 			class={ buttonClass(p) }
+			if buttonBusy(p) {
+				aria-busy="true"
+			}
 			{ p.Attributes... }
 		/>
 	} else if kind == KindAnchor {
@@ -211,6 +219,9 @@ templ Button(props ...ButtonProps) {
 				id={ p.ID }
 			}
 			class={ buttonClass(p) }
+			if buttonBusy(p) {
+				aria-busy="true"
+			}
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -226,6 +237,9 @@ templ Button(props ...ButtonProps) {
 				type="button"
 			}
 			class={ buttonClass(p) }
+			if buttonBusy(p) {
+				aria-busy="true"
+			}
 			{ p.Attributes... }
 		>
 			{ children... }

@@ -37,6 +37,10 @@ type BreadcrumbProps struct {
 	// List of additional CSS classes to apply to the breadcrumb
 	Class []string
 
+	// Accessible label for the navigation landmark (defaults to
+	// "breadcrumbs")
+	AriaLabel string
+
 	// Additional arbitrary HTML attributes
 	Attributes templ.Attributes
 
@@ -66,11 +70,15 @@ type BreadcrumbProps struct {
 // and showing user location within content hierarchy.
 templ Breadcrumb(props ...BreadcrumbProps) {
 	{{ p := propsutil.First(props...) }}
+	{{ label := propsutil.ARIAValue(p.AriaLabel, p.Attributes, "aria-label", "breadcrumbs") }}
 	<nav
 		if p.ID != "" {
 			id={ p.ID }
 		}
 		class={ style.New("breadcrumb").Add("is-centered", p.IsCentered).Add("is-right", p.IsRight).Add(p.Size, p.Size != "").Add(p.Style, p.Style != "").Add("is-active", p.IsActive).AddAll(p.Class).String() }
+		if label != "" {
+			aria-label={ label }
+		}
 		{ p.Attributes... }
 	>
 		{ children... }

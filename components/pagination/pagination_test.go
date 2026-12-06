@@ -20,6 +20,11 @@ func TestPagination(t *testing.T) {
 			expect: `<nav class="pagination" role="navigation" aria-label="pagination"></nav>`,
 		},
 		{
+			name:   "With custom accessible label",
+			props:  PaginationProps{AriaLabel: "Search results pages"},
+			expect: `<nav class="pagination" role="navigation" aria-label="Search results pages"></nav>`,
+		},
+		{
 			name:   "With ID and custom classes",
 			props:  PaginationProps{ID: "pagination1", Class: []string{"custom-pagination"}},
 			expect: `<nav id="pagination1" class="pagination custom-pagination" role="navigation" aria-label="pagination"></nav>`,

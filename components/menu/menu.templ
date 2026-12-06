@@ -27,6 +27,9 @@ type MenuProps struct {
 	// List of additional CSS classes to apply to the menu
 	Class []string
 
+	// Accessible label for the complementary landmark
+	AriaLabel string
+
 	// Additional arbitrary HTML attributes
 	Attributes templ.Attributes
 
@@ -54,6 +57,9 @@ templ Menu(props ...MenuProps) {
 			id={ p.ID }
 		}
 		class={ style.New("menu").Add(p.Size, p.Size != "").Add("is-active", p.IsActive).Add("is-selected", p.IsSelected).AddAll(p.Class).String() }
+		if p.AriaLabel != "" {
+			aria-label={ p.AriaLabel }
+		}
 		{ p.Attributes... }
 	>
 		{ children... }

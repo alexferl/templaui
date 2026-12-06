@@ -30,6 +30,10 @@ type IconProps struct {
 	// List of additional CSS classes to apply to the icon container
 	Class []string
 
+	// Accessible label. When empty the icon is treated as decorative and
+	// hidden from screen readers.
+	AriaLabel string
+
 	// Additional arbitrary HTML attributes
 	Attributes templ.Attributes
 
@@ -52,11 +56,20 @@ type IconProps struct {
 // text color and can be styled using Bulma's color helpers.
 templ Icon(props ...IconProps) {
 	{{ p := propsutil.First(props...) }}
+	{{ label := propsutil.ARIAValue(p.AriaLabel, p.Attributes, "aria-label", "") }}
+	{{ decorative := label == "" && !propsutil.Has(p.Attributes, "aria-hidden") && !propsutil.Has(p.Attributes, "role") }}
 	<span
 		if p.ID != "" {
 			id={ p.ID }
 		}
 		class={ style.New("icon").Add(p.Color, p.Color != "").Add(p.Size, p.Size != "").Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String() }
+		if label != "" {
+			role="img"
+			aria-label={ label }
+		}
+		if decorative {
+			aria-hidden="true"
+		}
 		{ p.Attributes... }
 	>
 		{ children... }

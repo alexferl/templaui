@@ -85,35 +85,46 @@ func RemoveScript(id string) templ.ComponentScript {
 // listeners are installed on the first click, not on page load.
 func DropdownScript(id string) templ.ComponentScript {
 	return templ.ComponentScript{
-		Name: `__templ_DropdownScript_b100`,
-		Function: `function __templ_DropdownScript_b100(id){var el = document.getElementById(id);
+		Name: `__templ_DropdownScript_f646`,
+		Function: `function __templ_DropdownScript_f646(id){var el = document.getElementById(id);
 	if (!el) {
 		return;
 	}
+	var setActive = function (active) {
+		if (active) {
+			el.classList.add('is-active');
+		} else {
+			el.classList.remove('is-active');
+		}
+		var trigger = document.querySelector('[aria-controls="' + id + '"]');
+		if (trigger) {
+			trigger.setAttribute('aria-expanded', active ? 'true' : 'false');
+		}
+	};
 	if (!el.__templauiDropdown) {
 		el.__templauiDropdown = true;
 		// The trigger's own onclick handler toggles the dropdown; this
 		// listener only closes it after an item is chosen.
 		el.addEventListener('click', function (event) {
 			if (event.target.closest('.dropdown-item')) {
-				el.classList.remove('is-active');
+				setActive(false);
 			}
 		});
 		document.addEventListener('click', function (event) {
 			if (!el.contains(event.target)) {
-				el.classList.remove('is-active');
+				setActive(false);
 			}
 		});
 		document.addEventListener('keydown', function (event) {
 			if (event.key === 'Escape') {
-				el.classList.remove('is-active');
+				setActive(false);
 			}
 		});
 	}
-	el.classList.toggle('is-active');
+	setActive(!el.classList.contains('is-active'));
 }`,
-		Call:       templ.SafeScript(`__templ_DropdownScript_b100`, id),
-		CallInline: templ.SafeScriptInline(`__templ_DropdownScript_b100`, id),
+		Call:       templ.SafeScript(`__templ_DropdownScript_f646`, id),
+		CallInline: templ.SafeScriptInline(`__templ_DropdownScript_f646`, id),
 	}
 }
 
@@ -173,23 +184,37 @@ func NavbarScript(id string) templ.ComponentScript {
 }
 
 // ModalScript closes the modal with the given ID when its background or close
-// button is clicked or when Escape is pressed, and restores focus to the
-// element that was focused when the modal opened.
+// button is clicked or when Escape is pressed. It moves focus into the dialog
+// when it opens, traps Tab focus inside it, and restores focus to the
+// previously focused element when it closes.
 //
 // Render it inside the modal container. modal.Modal does this when its
 // Interactive property is set.
 func ModalScript(id string) templ.ComponentScript {
 	return templ.ComponentScript{
-		Name: `__templ_ModalScript_ab60`,
-		Function: `function __templ_ModalScript_ab60(id){var el = document.getElementById(id);
+		Name: `__templ_ModalScript_d3d9`,
+		Function: `function __templ_ModalScript_d3d9(id){var el = document.getElementById(id);
 	if (!el || el.__templauiModal) {
 		return;
 	}
 	el.__templauiModal = true;
+	var focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+	var focusables = function () {
+		return el.querySelectorAll(focusableSelector);
+	};
+	if (!el.hasAttribute('tabindex')) {
+		el.setAttribute('tabindex', '-1');
+	}
 	var lastFocus = null;
 	new MutationObserver(function () {
 		if (el.classList.contains('is-active')) {
 			lastFocus = document.activeElement;
+			var nodes = focusables();
+			if (nodes.length > 0) {
+				nodes[0].focus();
+			} else {
+				el.focus();
+			}
 		} else if (lastFocus) {
 			lastFocus.focus();
 			lastFocus = null;
@@ -201,13 +226,35 @@ func ModalScript(id string) templ.ComponentScript {
 		}
 	});
 	document.addEventListener('keydown', function (event) {
-		if (event.key === 'Escape' && el.classList.contains('is-active')) {
+		if (!el.classList.contains('is-active')) {
+			return;
+		}
+		if (event.key === 'Escape') {
 			el.classList.remove('is-active');
+			return;
+		}
+		if (event.key !== 'Tab') {
+			return;
+		}
+		var nodes = focusables();
+		if (nodes.length === 0) {
+			event.preventDefault();
+			el.focus();
+			return;
+		}
+		var first = nodes[0];
+		var last = nodes[nodes.length - 1];
+		if (event.shiftKey && (document.activeElement === first || document.activeElement === el)) {
+			event.preventDefault();
+			last.focus();
+		} else if (!event.shiftKey && document.activeElement === last) {
+			event.preventDefault();
+			first.focus();
 		}
 	});
 }`,
-		Call:       templ.SafeScript(`__templ_ModalScript_ab60`, id),
-		CallInline: templ.SafeScriptInline(`__templ_ModalScript_ab60`, id),
+		Call:       templ.SafeScript(`__templ_ModalScript_d3d9`, id),
+		CallInline: templ.SafeScriptInline(`__templ_ModalScript_d3d9`, id),
 	}
 }
 

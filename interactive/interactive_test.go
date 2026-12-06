@@ -50,7 +50,7 @@ func TestBehaviorScripts(t *testing.T) {
 		{
 			name: "DropdownScript",
 			cs:   DropdownScript("dropdown"),
-			want: []string{"classList.toggle('is-active')", "closest('.dropdown-item')", "!el.contains(event.target)", "'Escape'"},
+			want: []string{"setActive", "aria-expanded", "closest('.dropdown-item')", "!el.contains(event.target)", "'Escape'"},
 		},
 		{
 			name: "NavbarScript",
@@ -60,7 +60,7 @@ func TestBehaviorScripts(t *testing.T) {
 		{
 			name: "ModalScript",
 			cs:   ModalScript("modal"),
-			want: []string{"MutationObserver", "lastFocus.focus()", "modal-background", "modal-close", "'Escape'"},
+			want: []string{"MutationObserver", "lastFocus.focus()", "modal-background", "modal-close", "'Escape'", "focusableSelector", "'Tab'", "tabindex"},
 		},
 	}
 
