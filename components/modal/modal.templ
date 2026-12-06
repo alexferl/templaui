@@ -2,6 +2,8 @@ package modal
 
 import (
 	propsutil "github.com/alexferl/templaui/internal/props"
+	style "github.com/alexferl/templaui/internal/style"
+	"github.com/alexferl/templaui/interactive"
 )
 
 // Size represents modal size modifiers for content width
@@ -50,7 +52,7 @@ templ Modal(props ...ModalProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={ propsutil.NewClass("modal").Add(p.Size, p.Size != "").Add("is-active", p.IsActive).AddAll(p.Class).CSS() }
+		class={ style.New("modal").Add(p.Size, p.Size != "").Add("is-active", p.IsActive).AddAll(p.Class).String() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -84,7 +86,7 @@ templ ModalBackground(props ...ModalBackgroundProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={ propsutil.NewClass("modal-background").AddAll(p.Class).CSS() }
+		class={ style.New("modal-background").AddAll(p.Class).String() }
 		{ p.Attributes... }
 	></div>
 }
@@ -117,7 +119,7 @@ templ ModalContent(props ...ModalContentProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={ propsutil.NewClass("modal-content").AddAll(p.Class).CSS() }
+		class={ style.New("modal-content").AddAll(p.Class).String() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -138,6 +140,13 @@ type ModalCloseProps struct {
 
 	// Additional arbitrary HTML attributes
 	Attributes templ.Attributes
+	// Render an onclick handler that removes the is-active class from the
+	// modal with TargetID.
+	Interactive bool
+
+	// ID of the modal to close when Interactive is set.
+	TargetID string
+
 }
 
 // ModalClose renders modal close buttons.
@@ -152,7 +161,10 @@ templ ModalClose(props ...ModalCloseProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={ propsutil.NewClass("modal-close").AddAll(p.Class).CSS() }
+			if p.Interactive && p.TargetID != "" {
+			onclick={ interactive.RemoveScript(p.TargetID) }
+		}
+	class={ style.New("modal-close").AddAll(p.Class).String() }
 		{ p.Attributes... }
 	></button>
 }
@@ -185,7 +197,7 @@ templ ModalCard(props ...ModalCardProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={ propsutil.NewClass("modal-card").AddAll(p.Class).CSS() }
+		class={ style.New("modal-card").AddAll(p.Class).String() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -218,7 +230,7 @@ templ ModalCardHead(props ...ModalCardHeadProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={ propsutil.NewClass("modal-card-head").AddAll(p.Class).CSS() }
+		class={ style.New("modal-card-head").AddAll(p.Class).String() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -251,7 +263,7 @@ templ ModalCardTitle(props ...ModalCardTitleProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={ propsutil.NewClass("modal-card-title").AddAll(p.Class).CSS() }
+		class={ style.New("modal-card-title").AddAll(p.Class).String() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -285,7 +297,7 @@ templ ModalCardBody(props ...ModalCardBodyProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={ propsutil.NewClass("modal-card-body").AddAll(p.Class).CSS() }
+		class={ style.New("modal-card-body").AddAll(p.Class).String() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -319,7 +331,7 @@ templ ModalCardFoot(props ...ModalCardFootProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={ propsutil.NewClass("modal-card-foot").AddAll(p.Class).CSS() }
+		class={ style.New("modal-card-foot").AddAll(p.Class).String() }
 		{ p.Attributes... }
 	>
 		{ children... }

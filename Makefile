@@ -1,4 +1,4 @@
-.PHONY: dev audit cover cover-html fmt lint pre-commit test tidy update-deps
+.PHONY: dev audit bench cover cover-html fmt lint pre-commit test tidy update-deps
 
 .DEFAULT: help
 help:
@@ -8,6 +8,8 @@ help:
 	@echo "	conduct quality checks"
 	@echo "make cover"
 	@echo "	generate coverage report (handwritten code only)"
+	@echo "make bench"
+	@echo "	run benchmarks and allocation budgets"
 	@echo "make cover-html"
 	@echo "	generate coverage HTML report (handwritten code only)"
 	@echo "make fmt"
@@ -44,6 +46,9 @@ dev: check-pre-commit
 audit:
 	go mod verify
 	go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+
+bench:
+	go test ./benchmarks/ -bench . -benchmem -run TestAllocationBudget -count=1
 
 cover:
 	$(GOTESTSUM) $(TESTFLAGS) $(COVERFLAGS) -coverprofile=coverage.raw.out

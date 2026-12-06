@@ -2,6 +2,7 @@ package notification
 
 import (
 	propsutil "github.com/alexferl/templaui/internal/props"
+	style "github.com/alexferl/templaui/internal/style"
 )
 
 type Color string
@@ -56,7 +57,7 @@ templ Notification(props ...NotificationProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={ propsutil.NewClass("notification").Add(p.Color, p.Color != "").Add(p.Variant, p.Variant != "").Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
+		class={ style.New("notification").Add(p.Color, p.Color != "").Add(p.Variant, p.Variant != "").Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String() }
 		if p.Role != "" {
 			role={ p.Role }
 		} else {

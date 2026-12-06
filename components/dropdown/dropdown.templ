@@ -2,6 +2,8 @@ package dropdown
 
 import (
 	propsutil "github.com/alexferl/templaui/internal/props"
+	style "github.com/alexferl/templaui/internal/style"
+	"github.com/alexferl/templaui/interactive"
 )
 
 // DropdownProps defines configuration for dropdown container elements.
@@ -49,7 +51,7 @@ templ Dropdown(props ...DropdownProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={ propsutil.NewClass("dropdown").Add("is-right", p.IsRight).Add("is-active", p.IsActive).Add("is-hoverable", p.IsHoverable).Add("is-selected", p.IsSelected).Add("is-up", p.IsUp).AddAll(p.Class).CSS() }
+		class={ style.New("dropdown").Add("is-right", p.IsRight).Add("is-active", p.IsActive).Add("is-hoverable", p.IsHoverable).Add("is-selected", p.IsSelected).Add("is-up", p.IsUp).AddAll(p.Class).String() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -69,6 +71,13 @@ type DropdownTriggerProps struct {
 
 	// Additional arbitrary HTML attributes
 	Attributes templ.Attributes
+	// Render an onclick handler on this trigger that toggles the
+	// is-active class on the dropdown container with TargetID.
+	Interactive bool
+
+	// ID of the dropdown container to toggle when Interactive is set.
+	TargetID string
+
 }
 
 // DropdownTrigger renders dropdown activation triggers.
@@ -82,7 +91,10 @@ templ DropdownTrigger(props ...DropdownTriggerProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={ propsutil.NewClass("dropdown-trigger").AddAll(p.Class).CSS() }
+			if p.Interactive && p.TargetID != "" {
+			onclick={ interactive.ToggleScript(p.TargetID) }
+		}
+	class={ style.New("dropdown-trigger").AddAll(p.Class).String() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -116,7 +128,7 @@ templ DropdownMenu(props ...DropdownMenuProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={ propsutil.NewClass("dropdown-menu").AddAll(p.Class).CSS() }
+		class={ style.New("dropdown-menu").AddAll(p.Class).String() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -150,7 +162,7 @@ templ DropdownContent(props ...DropdownContentProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={ propsutil.NewClass("dropdown-content").AddAll(p.Class).CSS() }
+		class={ style.New("dropdown-content").AddAll(p.Class).String() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -187,7 +199,7 @@ templ DropdownItem(props ...DropdownItemProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={ propsutil.NewClass("dropdown-item").Add("is-active", p.IsActive).AddAll(p.Class).CSS() }
+		class={ style.New("dropdown-item").Add("is-active", p.IsActive).AddAll(p.Class).String() }
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -221,7 +233,7 @@ templ DropdownDivider(props ...DropdownDividerProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={ propsutil.NewClass("dropdown-divider").AddAll(p.Class).CSS() }
+		class={ style.New("dropdown-divider").AddAll(p.Class).String() }
 		{ p.Attributes... }
 	/>
 }

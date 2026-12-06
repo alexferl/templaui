@@ -2,6 +2,7 @@ package title
 
 import (
 	propsutil "github.com/alexferl/templaui/internal/props"
+	style "github.com/alexferl/templaui/internal/style"
 	"strconv"
 )
 
@@ -80,7 +81,7 @@ templ Title(props ...TitleProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={ propsutil.NewClass("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
+			class={ style.New("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String() }
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -90,7 +91,7 @@ templ Title(props ...TitleProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={ propsutil.NewClass("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
+			class={ style.New("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String() }
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -100,7 +101,7 @@ templ Title(props ...TitleProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={ propsutil.NewClass("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
+			class={ style.New("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String() }
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -110,7 +111,7 @@ templ Title(props ...TitleProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={ propsutil.NewClass("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
+			class={ style.New("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String() }
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -120,7 +121,7 @@ templ Title(props ...TitleProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={ propsutil.NewClass("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
+			class={ style.New("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String() }
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -130,7 +131,7 @@ templ Title(props ...TitleProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={ propsutil.NewClass("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
+			class={ style.New("title").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String() }
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -199,7 +200,7 @@ templ Subtitle(props ...SubtitleProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={ propsutil.NewClass("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
+			class={ style.New("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String() }
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -209,7 +210,7 @@ templ Subtitle(props ...SubtitleProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={ propsutil.NewClass("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
+			class={ style.New("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String() }
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -219,7 +220,7 @@ templ Subtitle(props ...SubtitleProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={ propsutil.NewClass("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
+			class={ style.New("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String() }
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -229,7 +230,7 @@ templ Subtitle(props ...SubtitleProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={ propsutil.NewClass("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
+			class={ style.New("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String() }
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -239,7 +240,7 @@ templ Subtitle(props ...SubtitleProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={ propsutil.NewClass("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
+			class={ style.New("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String() }
 			{ p.Attributes... }
 		>
 			{ children... }
@@ -249,7 +250,7 @@ templ Subtitle(props ...SubtitleProps) {
 			if p.ID != "" {
 				id={ p.ID }
 			}
-			class={ propsutil.NewClass("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
+			class={ style.New("subtitle").Add(p.Size, p.Size != "").Add("is-spaced", p.IsSpaced).Add("has-skeleton", p.HasSkeleton).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String() }
 			{ p.Attributes... }
 		>
 			{ children... }

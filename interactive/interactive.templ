@@ -1,0 +1,80 @@
+// Package interactive provides the small amount of JavaScript needed by
+// Bulma's interactive components.
+//
+// Bulma is CSS-only: dropdowns, the navbar burger, modals and file inputs
+// all rely on a class being toggled at runtime. This package ships that
+// logic as templ ComponentScripts, which templ deduplicates and renders
+// with a CSP nonce when one is set on the context.
+//
+// Components in this library opt in through their Interactive properties,
+// so default markup stays script-free. The exported ToggleScript,
+// AddScript, RemoveScript and FileScript values can also be used directly
+// as onclick handlers or inside your own components.
+package interactive
+
+// ToggleScript toggles the is-active class on the element with the given ID.
+script ToggleScript(id string) {
+	var el = document.getElementById(id);
+	if (el) {
+		el.classList.toggle('is-active');
+	}
+}
+
+// AddScript adds the is-active class to the element with the given ID.
+script AddScript(id string) {
+	var el = document.getElementById(id);
+	if (el) {
+		el.classList.add('is-active');
+	}
+}
+
+// RemoveScript removes the is-active class from the element with the given ID.
+script RemoveScript(id string) {
+	var el = document.getElementById(id);
+	if (el) {
+		el.classList.remove('is-active');
+	}
+}
+
+// FileScript mirrors the selected file names from the input with inputID
+// into the element with outputID.
+script FileScript(inputID, outputID string) {
+	var input = document.getElementById(inputID);
+	var output = document.getElementById(outputID);
+	if (!input || !output) {
+		return;
+	}
+	input.onchange = function () {
+		var names = [];
+		for (var i = 0; i < input.files.length; i++) {
+			names.push(input.files[i].name);
+		}
+		output.textContent = names.join(', ');
+	};
+}
+
+// Toggle renders a script that toggles is-active on the element with the
+// given ID. Use it as an onclick handler.
+//
+//	<button onclick={ interactive.Toggle("my-dropdown") }>Toggle</button>
+templ Toggle(id string) {
+	@ToggleScript(id)
+}
+
+// Add renders a script that adds is-active to the element with the given
+// ID. Use it as an onclick handler to open a modal or dropdown.
+templ Add(id string) {
+	@AddScript(id)
+}
+
+// Remove renders a script that removes is-active from the element with the
+// given ID. Use it as an onclick handler to close a modal or dropdown.
+templ Remove(id string) {
+	@RemoveScript(id)
+}
+
+// FileName renders a script that mirrors the selected file names from the
+// input with inputID into the element with outputID.
+templ FileName(inputID, outputID string) {
+	@FileScript(inputID, outputID)
+}

@@ -2,6 +2,7 @@ package textarea
 
 import (
 	propsutil "github.com/alexferl/templaui/internal/props"
+	style "github.com/alexferl/templaui/internal/style"
 	"strconv"
 )
 
@@ -125,7 +126,7 @@ templ Textarea(props ...TextareaProps) {
 		if p.Required {
 			required
 		}
-		class={ propsutil.NewClass("textarea").Add(p.Size, p.Size != "").Add(p.Color, p.Color != "").Add("is-hovered", p.IsHovered).Add("is-focused", p.IsFocused).Add("is-active", p.IsActive).Add("has-fixed-size", p.HasFixedSize).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
+		class={ style.New("textarea").Add(p.Size, p.Size != "").Add(p.Color, p.Color != "").Add("is-hovered", p.IsHovered).Add("is-focused", p.IsFocused).Add("is-active", p.IsActive).Add("has-fixed-size", p.HasFixedSize).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String() }
 		{ p.Attributes... }
 	>{ p.Value }</textarea>
 }

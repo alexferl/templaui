@@ -2,6 +2,7 @@ package delete
 
 import (
 	propsutil "github.com/alexferl/templaui/internal/props"
+	style "github.com/alexferl/templaui/internal/style"
 )
 
 // Size represents delete button size modifiers
@@ -49,7 +50,7 @@ templ Delete(props ...DeleteProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={ propsutil.NewClass("delete").Add(p.Size, p.Size != "").Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).CSS() }
+		class={ style.New("delete").Add(p.Size, p.Size != "").Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String() }
 		{ p.Attributes... }
 	>
 		{ children... }

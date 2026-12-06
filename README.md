@@ -124,6 +124,38 @@ When using a fixed navbar, offset the page content on the body:
 })
 ```
 
+### Interactivity
+
+Bulma is CSS-only, so components that toggle a class at runtime ship the
+JavaScript needed to do it. It is opt-in, emitted through templ's
+`ComponentScript`, and deduplicated across the page.
+
+```templ
+@navbar.Navbar() {
+    @navbar.NavbarBrand() {
+        @navbar.NavbarBurger(navbar.NavbarBurgerProps{Interactive: true})
+    }
+    @navbar.NavbarMenu(navbar.NavbarMenuProps{ID: "navbar-menu"}) {
+        // items
+    }
+}
+```
+
+The same `Interactive` and `TargetID` options are available on
+`navbar.NavbarBurger` (toggles the menu), `dropdown.DropdownTrigger`
+(toggles the dropdown), `modal.ModalClose` (closes the modal) and
+`file.File` (mirrors selected file names into a `file.FileName`).
+
+For custom controls, use the scripts directly as event handlers:
+
+```templ
+<button onclick={ interactive.Add("my-modal") }>Open</button>
+<button onclick={ interactive.Remove("my-modal") }>Close</button>
+```
+
+When your app already has CSP enabled, pass a nonce through the render
+context and templ will add it to the generated `<script>` tags.
+
 ### Generic data components
 
 For data-driven markup, `table.DataTable` and `list.List` render from a
