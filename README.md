@@ -1,7 +1,5 @@
 # TemplaUI [![Coverage Status](https://coveralls.io/repos/github/alexferl/templaui/badge.svg?branch=master)](https://coveralls.io/github/alexferl/templaui?branch=master)
 
-**⚠️ This is a pre-v1 release - APIs may change as we work toward a stable v1.0.**
-
 A Go library providing [Bulma](https://bulma.io/) components for the [templ](https://templ.guide) templating language.
 
 ## Requirements
@@ -272,7 +270,6 @@ a stringable type (`~string`, `~int`, `~uint`, `~int64`, `~uint64`,
 
 ## Versioning
 
-TemplaUI follows semantic versioning. Before v1.0, minor releases may include
-breaking API changes. From v1.0 onward, exported API will remain compatible
-within the major version; deprecated symbols will be kept for at least one
-minor release before removal.
+TemplaUI follows semantic versioning. Exported API remains compatible within
+the major version; deprecated symbols are kept for at least one minor release
+before removal.
