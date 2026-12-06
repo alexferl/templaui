@@ -320,7 +320,7 @@ func SiteNavbar(active string) templ.Component {
 							return nil
 						})
 						templ_7745c5c3_Err = anchor.Anchor(anchor.AnchorProps{
-							Href:      "/",
+							Href:      link("/"),
 							TextColor: anchor.HasTextWhite,
 							Class:     []string{"is-size-4", "has-text-weight-semibold"},
 						}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var15), templ_7745c5c3_Buffer)
@@ -397,7 +397,7 @@ func SiteNavbar(active string) templ.Component {
 								}
 								return nil
 							})
-							templ_7745c5c3_Err = anchor.Anchor(anchor.AnchorProps{Href: "/getting-started", TextColor: anchor.HasTextWhite}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var19), templ_7745c5c3_Buffer)
+							templ_7745c5c3_Err = anchor.Anchor(anchor.AnchorProps{Href: link("/getting-started"), TextColor: anchor.HasTextWhite}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var19), templ_7745c5c3_Buffer)
 							if templ_7745c5c3_Err != nil {
 								return templ_7745c5c3_Err
 							}
@@ -437,7 +437,7 @@ func SiteNavbar(active string) templ.Component {
 								}
 								return nil
 							})
-							templ_7745c5c3_Err = anchor.Anchor(anchor.AnchorProps{Href: "/theming", TextColor: anchor.HasTextWhite}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var21), templ_7745c5c3_Buffer)
+							templ_7745c5c3_Err = anchor.Anchor(anchor.AnchorProps{Href: link("/theming"), TextColor: anchor.HasTextWhite}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var21), templ_7745c5c3_Buffer)
 							if templ_7745c5c3_Err != nil {
 								return templ_7745c5c3_Err
 							}
@@ -477,7 +477,7 @@ func SiteNavbar(active string) templ.Component {
 								}
 								return nil
 							})
-							templ_7745c5c3_Err = anchor.Anchor(anchor.AnchorProps{Href: "/interactivity", TextColor: anchor.HasTextWhite}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var23), templ_7745c5c3_Buffer)
+							templ_7745c5c3_Err = anchor.Anchor(anchor.AnchorProps{Href: link("/interactivity"), TextColor: anchor.HasTextWhite}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var23), templ_7745c5c3_Buffer)
 							if templ_7745c5c3_Err != nil {
 								return templ_7745c5c3_Err
 							}
@@ -786,9 +786,9 @@ func SidebarLink(href, label, active string) templ.Component {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var35 string
-		templ_7745c5c3_Var35, templ_7745c5c3_Err = templruntime.NewAttributeExpression(href).ResolveURL(ctx)
+		templ_7745c5c3_Var35, templ_7745c5c3_Err = templruntime.NewAttributeExpression(link(href)).ResolveURL(ctx)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `examples/showcase/layout.templ`, Line: 159, Col: 14}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `examples/showcase/layout.templ`, Line: 159, Col: 20}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var35)
 		if templ_7745c5c3_Err != nil {

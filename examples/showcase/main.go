@@ -7,6 +7,11 @@
 // or write a static HTML version with:
 //
 //	go run ./examples/showcase -out dist
+//
+// Project GitHub Pages sites live under a subpath; prefix internal links
+// with -base when exporting:
+//
+//	go run ./examples/showcase -base /templaui -out dist
 package main
 
 import (
@@ -41,8 +46,10 @@ func routes() map[string]templ.Component {
 func main() {
 	addr := flag.String("addr", ":8080", "HTTP listen address")
 	out := flag.String("out", "", "write static HTML to this directory instead of serving")
+	base := flag.String("base", "", "base path for internal links, for example /templaui")
 	flag.Parse()
 
+	basePath = normalizeBase(*base)
 	pages := routes()
 	if *out != "" {
 		if err := writeStatic(*out, pages); err != nil {

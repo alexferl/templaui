@@ -161,7 +161,7 @@ func HomePage() templ.Component {
 						Kind:  button.KindAnchor,
 						Color: button.IsPrimary,
 						Attributes: templ.Attributes{
-							"href": "/getting-started",
+							"href": link("/getting-started"),
 						},
 					}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var8), templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {
@@ -189,7 +189,7 @@ func HomePage() templ.Component {
 						Kind:  button.KindAnchor,
 						Color: button.IsLink,
 						Attributes: templ.Attributes{
-							"href": "/elements",
+							"href": link("/elements"),
 						},
 					}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var9), templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {

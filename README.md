@@ -74,13 +74,18 @@ func main() {
 
 The `examples/showcase` directory is a documentation site built with TemplaUI
 itself. It covers every package with live markup, working interactive
-components and copyable snippets.
+components and copyable snippets. It is published at
+<https://alexferl.github.io/templaui/>.
 
 ```shell
 make showcase                          # http://localhost:8080
 go run ./examples/showcase -addr :3000 # choose the address
 make showcase-export                   # static HTML in dist/
+go run ./examples/showcase -base /templaui -out dist # for a project Pages subpath
 ```
+
+The `pages` workflow builds the static site and deploys it whenever `master`
+changes.
 
 ## Features
 
