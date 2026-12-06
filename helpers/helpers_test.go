@@ -14,6 +14,8 @@ func TestHelperValues(t *testing.T) {
 		{"is-palette-primary", string(IsPalettePrimary), "is-palette-primary"},
 		{"is-palette-danger", string(IsPaletteDanger), "is-palette-danger"},
 		{"is-palette-white", string(IsPaletteWhite), "is-palette-white"},
+		{"has-spaced-navbar-fixed-top", string(HasSpacedNavbarFixedTop), "has-spaced-navbar-fixed-top"},
+		{"has-spaced-navbar-fixed-bottom", string(HasSpacedNavbarFixedBottom), "has-spaced-navbar-fixed-bottom"},
 	}
 
 	for _, tt := range tests {

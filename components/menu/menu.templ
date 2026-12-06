@@ -138,3 +138,220 @@ templ MenuList(props ...MenuListProps) {
 		{ children... }
 	</ul>
 }
+
+// ItemKind is the element a menu item renders as.
+type ItemKind string
+
+const (
+	ItemKindAnchor ItemKind = "a"      // Render as <a> (default when Href is set)
+	ItemKindButton ItemKind = "button" // Render as <button>
+	ItemKindDiv    ItemKind = "div"    // Render as <div>
+)
+
+// MenuItemProps defines configuration for a single menu item.
+//
+// Use this type outside a typed MenuItems list, for example inside a
+// nested sub-list:
+//
+//	@menu.MenuList() {
+//		<li>@menu.MenuItem(menu.MenuItemProps{Href: "/", IsActive: true}) { Home }</li>
+//	}
+type MenuItemProps struct {
+	// Optional HTML id attribute for the item
+	ID string
+
+	// URL to link to. When set and Kind is empty, the item renders as an
+	// anchor.
+	Href string
+
+	// List of additional CSS classes to apply to the item
+	Class []string
+
+	// Additional arbitrary HTML attributes
+	Attributes templ.Attributes
+
+	// Element kind to render. Defaults to an anchor when Href is set and
+	// a div otherwise.
+	Kind ItemKind
+
+	// Apply active state styling to the item
+	IsActive bool
+
+	// Apply selected state styling to the item
+	IsSelected bool
+}
+
+// MenuItem renders one item inside a menu list.
+//
+// Bulma 1.0 also styles .menu-item on buttons and divs, so click-driven
+// menu entries do not need to pretend to be links.
+templ MenuItem(props ...MenuItemProps) {
+	{{ p := propsutil.First(props...) }}
+	{{ kind := p.Kind }}
+	{{
+		if kind == "" {
+			if p.Href != "" {
+				kind = ItemKindAnchor
+			} else {
+				kind = ItemKindDiv
+			}
+		}
+	}}
+	{{ class := style.New("menu-item").Add("is-active", p.IsActive).Add("is-selected", p.IsSelected).AddAll(p.Class).String() }}
+	if kind == ItemKindAnchor {
+		<a
+			if p.ID != "" {
+				id={ p.ID }
+			}
+			if p.Href != "" {
+				href={ templ.SafeURL(p.Href) }
+			}
+			if p.IsActive {
+				aria-current="page"
+			}
+			class={ class }
+			{ p.Attributes... }
+		>
+			{ children... }
+		</a>
+	} else if kind == ItemKindButton {
+		<button
+			if p.ID != "" {
+				id={ p.ID }
+			}
+			type="button"
+			class={ class }
+			{ p.Attributes... }
+		>
+			{ children... }
+		</button>
+	} else {
+		<div
+			if p.ID != "" {
+				id={ p.ID }
+			}
+			class={ class }
+			{ p.Attributes... }
+		>
+			{ children... }
+		</div>
+	}
+}
+
+// Item is one entry in a MenuItems list.
+type Item struct {
+	// Item label
+	Label string
+
+	// URL to link to. Leave empty for click-driven items, which render as
+	// buttons when IsButton is set and as divs otherwise.
+	Href string
+
+	// Mark the item as the current page. It renders with is-active and
+	// aria-current="page".
+	IsActive bool
+
+	// Render the item as a button when Href is empty. To attach a handler,
+	// render the entry with MenuItem directly and pass it through
+	// Attributes, for example an hx-get or a data attribute your script
+	// reads.
+	IsButton bool
+
+	// Nested items, rendered as a sub-list inside this item
+	Children []Item
+}
+
+// ItemsProps defines configuration for typed menus.
+//
+// Use this type when navigation comes from data. MenuItems renders the
+// aside, the menu lists and the nested sub-lists Bulma requires.
+type ItemsProps struct {
+	// Optional HTML id attribute for the menu container
+	ID string
+
+	// List of additional CSS classes to apply to the menu
+	Class []string
+
+	// Accessible label for the complementary landmark
+	AriaLabel string
+
+	// Additional arbitrary HTML attributes
+	Attributes templ.Attributes
+
+	// Text size for all menu elements
+	Size Size
+
+	// Apply active state styling to the entire menu
+	IsActive bool
+
+	// Items to render, in order
+	Items []Item
+}
+
+// MenuItems renders a typed menu from a slice of items.
+//
+// Children render as a nested ul inside their parent li, which Bulma
+// styles as an indented sub-list. Items without an Href render as divs,
+// or as buttons when IsButton is set:
+//
+//	@menu.MenuItems(menu.ItemsProps{
+//		AriaLabel: "Sections",
+//		Items: []menu.Item{
+//			{Label: "Dashboard", Href: "/dashboard", IsActive: true},
+//			{Label: "Settings", Href: "/settings", Children: []menu.Item{
+//				{Label: "Profile", Href: "/settings/profile"},
+//				{Label: "Billing", Href: "/settings/billing"},
+//			}},
+//		},
+//	})
+templ MenuItems(props ...ItemsProps) {
+	{{ p := propsutil.First(props...) }}
+	@Menu(MenuProps{
+		ID:         p.ID,
+		Class:      p.Class,
+		AriaLabel:  p.AriaLabel,
+		Attributes: p.Attributes,
+		Size:       p.Size,
+		IsActive:   p.IsActive,
+	}) {
+		@MenuList() {
+			for _, item := range p.Items {
+				<li>
+					@MenuItem(MenuItemProps{
+						Href:     item.Href,
+						Kind:     itemKind(item),
+						IsActive: item.IsActive,
+					}) {
+						{ item.Label }
+					}
+					if len(item.Children) > 0 {
+						<ul>
+							for _, child := range item.Children {
+								<li>
+									@MenuItem(MenuItemProps{
+										Href:     child.Href,
+										Kind:     itemKind(child),
+										IsActive: child.IsActive,
+									}) {
+										{ child.Label }
+									}
+								</li>
+							}
+						</ul>
+					}
+				</li>
+			}
+		}
+	}
+}
+
+// itemKind picks the element for a typed item.
+func itemKind(item Item) ItemKind {
+	if item.Href != "" {
+		return ItemKindAnchor
+	}
+	if item.IsButton {
+		return ItemKindButton
+	}
+	return ItemKindDiv
+}

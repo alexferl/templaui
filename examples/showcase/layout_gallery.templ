@@ -4,6 +4,7 @@ import (
 	"github.com/alexferl/templaui/elements/button"
 	"github.com/alexferl/templaui/elements/image"
 	"github.com/alexferl/templaui/elements/title"
+	"github.com/alexferl/templaui/helpers"
 	"github.com/alexferl/templaui/layout/container"
 	"github.com/alexferl/templaui/layout/footer"
 	"github.com/alexferl/templaui/layout/hero"
@@ -22,7 +23,6 @@ templ LayoutPage() {
 		@title.Title(title.TitleProps{Size: title.Is2}) {
 			Layout
 		}
-
 		@Demo(DemoProps{Title: "Container", Code: containerSnippet}) {
 			@container.Container(container.ContainerProps{Responsive: container.IsMaxDesktop}) {
 				<div class="box">
@@ -30,7 +30,6 @@ templ LayoutPage() {
 				</div>
 			}
 		}
-
 		@Demo(DemoProps{Title: "Section", Code: sectionSnippet}) {
 			@section.Section(section.SectionProps{Size: section.IsMedium}) {
 				<div class="box">
@@ -38,7 +37,6 @@ templ LayoutPage() {
 				</div>
 			}
 		}
-
 		@Demo(DemoProps{Title: "Hero", Code: heroSnippet}) {
 			@hero.Hero(hero.HeroProps{Color: hero.IsInfo, Size: hero.IsSmall}) {
 				@hero.HeroBody() {
@@ -49,20 +47,60 @@ templ LayoutPage() {
 						@title.Subtitle(title.SubtitleProps{Size: title.Is5}) {
 							A hero groups a headline with call-to-action content.
 						}
-						@button.Button(button.ButtonProps{Color: button.IsPrimary, IsInverted: true}) {
-							Learn more
+						@hero.Buttons() {
+							@button.Button(button.ButtonProps{Color: button.IsPrimary, IsInverted: true}) {
+								Learn more
+							}
+							@button.Button(button.ButtonProps{Color: button.IsPrimary, IsInverted: true, IsOutlined: true}) {
+								Documentation
+							}
 						}
 					}
 				}
 			}
 		}
-
+		@Demo(DemoProps{Title: "Hero video", Code: heroVideoSnippet}) {
+			<div class="content">
+				<p>
+					<code>hero.Video</code> renders Bulma's <code>.hero-video</code>,
+					an absolutely positioned overlay that fills its nearest positioned
+					ancestor. The hero must be that ancestor, so set
+					<code>IsRelative</code> on it; the overlay is hidden below the
+					tablet breakpoint.
+				</p>
+			</div>
+			@hero.Hero(hero.HeroProps{
+				Color: hero.IsDark,
+				Size:  hero.IsMedium,
+				Class: []string{string(helpers.IsRelative)},
+			}) {
+				@hero.Video(hero.VideoProps{IsTransparent: true}) {
+					<img
+						src="https://bulma.io/assets/images/placeholders/1280x720.png"
+						alt=""
+						style="width: 100%; height: 100%; object-fit: cover;"
+					/>
+				}
+				@hero.HeroBody() {
+					@container.Container() {
+						@title.Title(title.TitleProps{Size: title.Is3, Class: []string{"has-text-white"}}) {
+							Overlaid background
+						}
+						@title.Subtitle(title.SubtitleProps{Size: title.Is5, Class: []string{"has-text-white"}}) {
+							The overlay sits behind the hero body, not in the layout.
+						}
+					}
+				}
+			}
+		}
+		@Demo(DemoProps{Title: "Navbar structure", Code: navbarStructureSnippet}) {
+			@NavbarStructureDemo()
+		}
 		@Demo(DemoProps{Title: "Footer", Code: footerSnippet}) {
 			@footer.Footer() {
 				<p class="has-text-centered">A footer with centered content.</p>
 			}
 		}
-
 		@Demo(DemoProps{Title: "Level", Code: levelSnippet}) {
 			@level.Level() {
 				@level.LevelLeft() {
@@ -88,7 +126,6 @@ templ LayoutPage() {
 				}
 			}
 		}
-
 		@Demo(DemoProps{Title: "Media object", Code: mediaSnippet}) {
 			@media.Media() {
 				@media.MediaLeft() {

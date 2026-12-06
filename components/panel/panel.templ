@@ -141,9 +141,9 @@ templ PanelTabs(props ...PanelTabsProps) {
 type Kind string
 
 const (
-	KindDiv    Kind = "div"    // Render as <div> (default)
-	KindAnchor Kind = "a"      // Render as <a>
-	KindLabel  Kind = "label"  // Render as <label>
+	KindDiv    Kind = "div"   // Render as <div> (default)
+	KindAnchor Kind = "a"     // Render as <a>
+	KindLabel  Kind = "label" // Render as <label>
 )
 
 // PanelBlockProps defines configuration for panel content blocks.
@@ -180,9 +180,10 @@ type PanelBlockProps struct {
 templ PanelBlock(props ...PanelBlockProps) {
 	{{ p := propsutil.First(props...) }}
 	{{ kind := p.Kind }}
-	{{if kind == "" {
-	kind = KindDiv
-}
+	{{
+		if kind == "" {
+			kind = KindDiv
+		}
 	}}
 	if kind == KindAnchor {
 		<a
@@ -253,4 +254,116 @@ templ PanelIcon(props ...PanelIconProps) {
 	>
 		{ children... }
 	</span>
+}
+
+// PanelListProps defines configuration for lists of panel links.
+// Use this type to configure .panel-list elements, which Bulma styles as
+// a plain list of links inside a panel. Unlike panel blocks, list links
+// carry no background or active block styling.
+type PanelListProps struct {
+	// Optional HTML id attribute for the list
+	ID string
+
+	// List of additional CSS classes to apply to the list
+	Class []string
+
+	// Additional arbitrary HTML attributes
+	Attributes templ.Attributes
+}
+
+// PanelList renders a list of links inside a panel.
+//
+// This component renders Bulma's .panel-list class as a ul element. It is
+// intended for supplementary navigation or reference links, where panel
+// blocks would be too heavy. Each list item is a plain li with an anchor.
+templ PanelList(props ...PanelListProps) {
+	{{ p := propsutil.First(props...) }}
+	<ul
+		if p.ID != "" {
+			id={ p.ID }
+		}
+		class={ style.New("panel-list").AddAll(p.Class).String() }
+		{ p.Attributes... }
+	>
+		{ children... }
+	</ul>
+}
+
+// Link is one entry in a PanelItems list.
+type Link struct {
+	// Link text
+	Label string
+
+	// URL to link to
+	Href string
+
+	// Mark the link as the current page with aria-current="page"
+	IsActive bool
+}
+
+// ItemsProps defines configuration for typed panel navigation.
+//
+// Use this type to render the panel heading, tabs and list from data.
+// PanelItems renders the panel container and a PanelList of links.
+type ItemsProps struct {
+	// Optional HTML id attribute for the panel container
+	ID string
+
+	// List of additional CSS classes to apply to the panel
+	Class []string
+
+	// Additional arbitrary HTML attributes
+	Attributes templ.Attributes
+
+	// Panel color theme affecting heading and active elements
+	Color Color
+
+	// Allow panel content to wrap on smaller screens
+	IsWrapped bool
+
+	// Optional heading text
+	Heading string
+
+	// Links to render in the panel list
+	Links []Link
+}
+
+// PanelItems renders a panel with headings and links from data.
+//
+//	@panel.PanelItems(panel.ItemsProps{
+//		Heading: "Tags",
+//		Links: []panel.Link{
+//			{Label: "Go", Href: "/tags/go", IsActive: true},
+//			{Label: "Templ", Href: "/tags/templ"},
+//		},
+//	})
+templ PanelItems(props ...ItemsProps) {
+	{{ p := propsutil.First(props...) }}
+	@Panel(PanelProps{
+		ID:         p.ID,
+		Class:      p.Class,
+		Attributes: p.Attributes,
+		Color:      p.Color,
+		IsWrapped:  p.IsWrapped,
+	}) {
+		if p.Heading != "" {
+			@PanelHeading() {
+				{ p.Heading }
+			}
+		}
+		@PanelList() {
+			for _, listLink := range p.Links {
+				<li>
+					<a
+						if listLink.Href != "" {
+							href={ templ.SafeURL(listLink.Href) }
+						}
+						if listLink.IsActive {
+							aria-current="page"
+						}
+					>{ listLink.Label }</a>
+				</li>
+			}
+		}
+	}
 }

@@ -38,10 +38,6 @@ type DocumentProps struct {
 	// on the html element. Leave empty to follow the browser's
 	// prefers-color-scheme preference.
 	DataTheme string
-	// Bulma theme treatment: "default", "dark", "light", "light-dark",
-	// or "dark-light". Sets the data-theme-treatment attribute on the html
-	// element, which controls how nested themes behave.
-	ThemeTreatment string
 	// Additional attributes for the html element
 	HTMLAttributes templ.Attributes
 }
@@ -53,30 +49,31 @@ type DocumentProps struct {
 templ Document(props DocumentProps, headContents ...templ.Component) {
 	{{ var p = props }}
 	// Set sensible defaults for empty properties
-	{{if p.Lang == "" {
-	p.Lang = "en"
-}
+	{{
+		if p.Lang == "" {
+			p.Lang = "en"
+		}
 	}}
-	{{if p.Title == "" {
-	p.Title = "My App"
-}
+	{{
+		if p.Title == "" {
+			p.Title = "My App"
+		}
 	}}
-	{{if p.Charset == "" {
-	p.Charset = "UTF-8"
-}
+	{{
+		if p.Charset == "" {
+			p.Charset = "UTF-8"
+		}
 	}}
-	{{if p.Viewport == "" {
-	p.Viewport = "width=device-width, initial-scale=1.0"
-}
+	{{
+		if p.Viewport == "" {
+			p.Viewport = "width=device-width, initial-scale=1.0"
+		}
 	}}
 	<!DOCTYPE html>
 	<html
 		lang={ p.Lang }
 		if p.DataTheme != "" {
 			data-theme={ p.DataTheme }
-		}
-		if p.ThemeTreatment != "" {
-			data-theme-treatment={ p.ThemeTreatment }
 		}
 		{ p.HTMLAttributes... }
 	>
@@ -163,14 +160,16 @@ type MetaHeadProps struct {
 templ MetaHead(props ...MetaHeadProps) {
 	{{ p := propsutil.First(props...) }}
 	{{ charset := p.Charset }}
-	{{if charset == "" {
-	charset = "UTF-8"
-}
+	{{
+		if charset == "" {
+			charset = "UTF-8"
+		}
 	}}
 	{{ viewport := p.Viewport }}
-	{{if viewport == "" {
-	viewport = "width=device-width, initial-scale=1.0"
-}
+	{{
+		if viewport == "" {
+			viewport = "width=device-width, initial-scale=1.0"
+		}
 	}}
 	// Essential meta tags - always included
 	@Meta(MetaProps{Charset: charset})
@@ -274,12 +273,13 @@ templ BulmaCSS(props ...BulmaCSSProps) {
 	// Set default version and its SRI hash if not specified (current
 	// stable: 1.0.4). A custom version without Integrity emits no
 	// integrity attribute rather than the wrong hash.
-	{{if config.Version == "" {
-	config.Version = "1.0.4"
-	if config.Integrity == "" {
-		config.Integrity = "sha512-yh2RE0wZCVZeysGiqTwDTO/dKelCbS9bP2L94UvOFtl/FKXcNAje3Y2oBg/ZMZ3LS1sicYk4dYVGtDex75fvvA=="
-	}
-}
+	{{
+		if config.Version == "" {
+			config.Version = "1.0.4"
+			if config.Integrity == "" {
+				config.Integrity = "sha512-yh2RE0wZCVZeysGiqTwDTO/dKelCbS9bP2L94UvOFtl/FKXcNAje3Y2oBg/ZMZ3LS1sicYk4dYVGtDex75fvvA=="
+			}
+		}
 	}}
 	if config.UseLocal {
 		// Local file loading - check for custom path or use default
@@ -423,13 +423,15 @@ type HTMLProps struct {
 templ HTML(props HTMLProps, headContents ...templ.Component) {
 	{{ var p = props }}
 	// Set defaults for common properties
-	{{if p.Lang == "" {
-	p.Lang = "en"
-}
+	{{
+		if p.Lang == "" {
+			p.Lang = "en"
+		}
 	}}
-	{{if p.Title == "" {
-	p.Title = "My App"
-}
+	{{
+		if p.Title == "" {
+			p.Title = "My App"
+		}
 	}}
 	<!DOCTYPE html>
 	<html

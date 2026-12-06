@@ -126,15 +126,13 @@ const listSnippet = `@list.List(list.ListProps[string]{
 	IsOrdered: true,
 })`
 
-const breadcrumbSnippet = `@breadcrumb.Breadcrumb() {
-	<ul>
-		<li><a href="/">TemplaUI</a></li>
-		<li><a href="/components">Components</a></li>
-		<li class="is-active">
-			<a href="#" aria-current="page">Breadcrumb</a>
-		</li>
-	</ul>
-}`
+const breadcrumbSnippet = `@breadcrumb.BreadcrumbItems(breadcrumb.ItemsProps{
+	Items: []breadcrumb.Item{
+		{Label: "TemplaUI", Href: "/"},
+		{Label: "Components", Href: "/components"},
+		{Label: "Breadcrumb", IsActive: true},
+	},
+})`
 
 const cardSnippet = `@card.Card() {
 	@card.CardHeader() {
@@ -153,56 +151,42 @@ const cardSnippet = `@card.Card() {
 	}
 }`
 
-const menuSnippet = `@menu.Menu(menu.MenuProps{AriaLabel: "Example menu"}) {
-	@menu.MenuLabel() { General }
-	@menu.MenuList() {
-		<li>
-			<a class="is-active" href="#" aria-current="page">Dashboard</a>
-		</li>
-		<li><a href="#">Settings</a></li>
-	}
-}`
+const menuSnippet = `@menu.MenuItems(menu.ItemsProps{
+	AriaLabel: "Example menu",
+	Items: []menu.Item{
+		{Label: "Dashboard", Href: "/dashboard", IsActive: true},
+		{Label: "Settings", Href: "/settings", Children: []menu.Item{
+			{Label: "Profile", Href: "/settings/profile"},
+			{Label: "Billing", Href: "/settings/billing"},
+		}},
+	},
+})`
 
-const paginationSnippet = `@pagination.Pagination() {
-	@pagination.PaginationPrevious(pagination.PaginationPreviousProps{Href: "#"}) { Previous }
-	@pagination.PaginationNext(pagination.PaginationNextProps{Href: "#"}) { Next }
-	@pagination.PaginationList() {
-		@pagination.PaginationLink(pagination.PaginationLinkProps{
-			IsCurrent: true,
-			Href:      "#",
-		}) { 1 }
-		@pagination.PaginationEllipsis() { … }
-	}
-}`
+const paginationSnippet = `@pagination.PaginationItems(pagination.ItemsProps{
+	Current: page,
+	Total:   pages,
+	Href: func(page int) string {
+		return fmt.Sprintf("/posts?page=%d", page)
+	},
+})`
 
-const panelSnippet = `@panel.Panel(panel.PanelProps{Color: panel.IsPrimary}) {
-	@panel.PanelHeading() { Repositories }
-	@panel.PanelTabs() {
-		<a class="is-active" href="#">All</a>
-		<a href="#">Public</a>
-	}
-	@panel.PanelBlock(panel.PanelBlockProps{IsActive: true}) {
-		@panel.PanelIcon() {
-			@icon.Icon(icon.IconProps{Size: icon.IsSmall}) {
-				<i class="bx bx-book"></i>
-			}
-		}
-		templaui
-	}
-}`
+const panelSnippet = `@panel.PanelItems(panel.ItemsProps{
+	Heading: "Related",
+	Color:   panel.IsPrimary,
+	Links: []panel.Link{
+		{Label: "Components", Href: "/components", IsActive: true},
+		{Label: "Elements", Href: "/elements"},
+	},
+})`
 
-const tabsSnippet = `@tabs.Tabs() {
-	<ul>
-		<li class="is-active">
-			<a href="#" aria-current="page">Pictures</a>
-		</li>
-		<li><a href="#">Music</a></li>
-	</ul>
-}
+const tabsSnippet = `@tabs.TabsItems(tabs.ItemsProps{
+	Items: []tabs.Item{
+		{Label: "Pictures", Href: "/pictures", IsActive: true},
+		{Label: "Music", Href: "/music"},
+	},
+})
 
-@tabs.Tabs(tabs.TabsProps{IsBoxed: true}) {
-	<ul>...</ul>
-}`
+@tabs.TabsItems(tabs.ItemsProps{IsBoxed: true, Items: items})`
 
 const inputSnippet = `@form.Field() {
 	@form.Label(form.LabelProps{For: "email"}) { Email }
@@ -333,6 +317,40 @@ const heroSnippet = `@hero.Hero(hero.HeroProps{Color: hero.IsInfo, Size: hero.Is
 	}
 }`
 
+const heroVideoSnippet = `@hero.Hero(hero.HeroProps{
+	Color: hero.IsDark,
+	Size:  hero.IsMedium,
+	Class: []string{string(helpers.IsRelative)},
+}) {
+	@hero.Video(hero.VideoProps{IsTransparent: true}) {
+		<video autoplay loop muted playsinline>
+			<source src="/bg.mp4" type="video/mp4"/>
+		</video>
+	}
+	@hero.HeroBody() {
+		// content
+	}
+}`
+
+const navbarStructureSnippet = `@navbar.Navbar() {
+	@navbar.NavbarBrand() {
+		@navbar.NavbarTabs() {
+			@navbar.NavbarItem(navbar.NavbarItemProps{IsTab: true}) { Tab }
+		}
+		@navbar.NavbarBurger(navbar.NavbarBurgerProps{
+			IsInteractive: true,
+			TargetID:      "structure-menu",
+		})
+	}
+	@navbar.NavbarMenu(navbar.NavbarMenuProps{ID: "structure-menu"}) {
+		@navbar.NavbarStart() { /* links */ }
+		@navbar.NavbarContent() {
+			<input class="input" type="search"/>
+		}
+		@navbar.NavbarEnd() { /* controls */ }
+	}
+}`
+
 const footerSnippet = `@footer.Footer() {
 	<p class="has-text-centered">A footer with centered content.</p>
 }`
@@ -412,6 +430,10 @@ const gridCellsSnippet = `@grid.Grid(grid.GridProps{ColMin: grid.ColMin8}) {
 	}
 	@grid.Cell(grid.CellProps{ColStart: 1, ColEnd: 3}) {
 		<div class="box">Explicit start and end</div>
+	}
+	// tablet-only / desktop-only / widescreen-only variants exist too.
+	@grid.Cell(grid.CellProps{ColSpanTabletOnly: 2, ColSpanDesktop: 1}) {
+		<div class="box">Two columns on tablet only</div>
 	}
 }`
 

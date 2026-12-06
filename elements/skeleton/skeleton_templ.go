@@ -142,7 +142,6 @@ func Block(props ...BlockProps) templ.Component {
 }
 
 // LinesProps defines configuration for paragraph-style skeleton loaders.
-//
 // Use this type to configure Bulma .skeleton-lines elements which render
 // a stack of pulsing placeholder lines. Each line is a direct child div;
 // the last line is rendered shorter to mimic a paragraph ending.
@@ -204,7 +203,7 @@ func Lines(props ...LinesProps) templ.Component {
 				var templ_7745c5c3_Var6 string
 				templ_7745c5c3_Var6, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/skeleton/skeleton.templ`, Line: 80, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/skeleton/skeleton.templ`, Line: 79, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var6)
 				if templ_7745c5c3_Err != nil {

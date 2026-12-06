@@ -23,7 +23,6 @@ templ HelpersPage() {
 				<code>div.Div</code>.
 			</p>
 		</div>
-
 		@Demo(DemoProps{Title: "Text colors", Code: textColorsSnippet}) {
 			@div.Div(div.DivProps{Class: []string{string(helpers.HasTextPrimary)}}) {
 				has-text-primary
@@ -41,7 +40,6 @@ templ HelpersPage() {
 				has-text-danger
 			}
 		}
-
 		@Demo(DemoProps{Title: "Background colors", Code: backgroundColorsSnippet}) {
 			@div.Div(div.DivProps{Class: []string{
 				string(helpers.HasBackgroundPrimary),
@@ -67,7 +65,6 @@ templ HelpersPage() {
 				has-background-warning
 			}
 		}
-
 		@Demo(DemoProps{Title: "Typography", Code: typographySnippet}) {
 			@div.Div(div.DivProps{Class: []string{string(helpers.IsItalic)}}) {
 				Italic text
@@ -82,7 +79,6 @@ templ HelpersPage() {
 				Centered text
 			}
 		}
-
 		@Demo(DemoProps{Title: "Spacing", Code: spacingSnippet}) {
 			@div.Div(div.DivProps{Class: []string{string(helpers.HasBackgroundInfoSoft), string(helpers.P2)}}) {
 				p-2
@@ -102,7 +98,6 @@ templ HelpersPage() {
 				p-5 mt-5
 			}
 		}
-
 		@Demo(DemoProps{Title: "Flexbox", Code: flexboxSnippet}) {
 			@div.Div(div.DivProps{Class: []string{
 				string(helpers.IsFlex),
@@ -116,7 +111,6 @@ templ HelpersPage() {
 				<span>Right</span>
 			}
 		}
-
 		@Demo(DemoProps{Title: "Visibility, position and overflow", Code: visibilitySnippet}) {
 			@div.Div(div.DivProps{Class: []string{string(helpers.IsRelative), string(helpers.HasBackgroundInfoSoft), string(helpers.P3)}}) {
 				Relative parent
@@ -130,7 +124,24 @@ templ HelpersPage() {
 				Only visible to screen readers
 			}
 		}
+		@Demo(DemoProps{Title: "Fixed navbar offsets"}) {
+			<div class="content">
+				<p>
+					When a navbar is fixed, the page content must be offset or it
+					slides underneath. Pass the matching constant to
+					<code>DocumentProps.BodyClass</code>. The spaced variants also
+					account for <code>NavbarProps.IsSpaced</code>.
+				</p>
+			</div>
+			@Snippet(`@templaui.Document(templaui.DocumentProps{
+	BodyClass: []string{string(helpers.HasNavbarFixedTop)},
+})
 
+// Spaced navbar:
+@templaui.Document(templaui.DocumentProps{
+	BodyClass: []string{string(helpers.HasSpacedNavbarFixedTop)},
+})`)
+		}
 		@Demo(DemoProps{Title: "Borders and effects", Code: bordersSnippet}) {
 			@div.Div(div.DivProps{Class: []string{string(helpers.HasRadiusLarge), string(helpers.HasBackgroundInfoSoft), string(helpers.P3)}}) {
 				has-radius-large

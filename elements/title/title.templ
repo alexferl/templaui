@@ -61,20 +61,20 @@ type TitleProps struct {
 templ Title(props ...TitleProps) {
 	{{ p := propsutil.First(props...) }}
 	{{
-	// Determine heading level
-	headingLevel := p.Level
-	if headingLevel == 0 {
-		// Default to h1 for title
-		headingLevel = 1
-	}
-	if headingLevel < 1 {
-		headingLevel = 1
-	}
-	if headingLevel > 6 {
-		headingLevel = 6
-	}
+		// Determine heading level
+		headingLevel := p.Level
+		if headingLevel == 0 {
+			// Default to h1 for title
+			headingLevel = 1
+		}
+		if headingLevel < 1 {
+			headingLevel = 1
+		}
+		if headingLevel > 6 {
+			headingLevel = 6
+		}
 
-	headingTag := "h" + strconv.Itoa(headingLevel)
+		headingTag := "h" + strconv.Itoa(headingLevel)
 	}}
 	if headingTag == "h1" {
 		<h1
@@ -180,20 +180,20 @@ type SubtitleProps struct {
 templ Subtitle(props ...SubtitleProps) {
 	{{ p := propsutil.First(props...) }}
 	{{
-	// Determine heading level
-	headingLevel := p.Level
-	if headingLevel == 0 {
-		// Default to h2 for subtitle
-		headingLevel = 2
-	}
-	if headingLevel < 1 {
-		headingLevel = 1
-	}
-	if headingLevel > 6 {
-		headingLevel = 6
-	}
+		// Determine heading level
+		headingLevel := p.Level
+		if headingLevel == 0 {
+			// Default to h2 for subtitle
+			headingLevel = 2
+		}
+		if headingLevel < 1 {
+			headingLevel = 1
+		}
+		if headingLevel > 6 {
+			headingLevel = 6
+		}
 
-	headingTag := "h" + strconv.Itoa(headingLevel)
+		headingTag := "h" + strconv.Itoa(headingLevel)
 	}}
 	if headingTag == "h1" {
 		<h1

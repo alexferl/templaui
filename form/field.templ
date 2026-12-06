@@ -43,6 +43,9 @@ type FieldProps struct {
 	// Right align attached addon controls
 	HasAddonsRight bool
 
+	// Stretch each attached control to fill the addon row
+	HasAddonsFullwidth bool
+
 	// Use horizontal form layout with side labels
 	IsHorizontal bool
 }
@@ -58,16 +61,16 @@ type FieldProps struct {
 templ Field(props ...FieldProps) {
 	{{ p := propsutil.First(props...) }}
 	{{
-	// Logic: grouped modifiers imply base grouped class
-	hasGrouped := p.IsGrouped || p.IsGroupedCentered || p.IsGroupedRight || p.IsGroupedMultiline
-	// Logic: addons modifiers imply base addons class
-	hasAddons := p.HasAddons || p.HasAddonsCentered || p.HasAddonsRight
+		// Logic: grouped modifiers imply base grouped class
+		hasGrouped := p.IsGrouped || p.IsGroupedCentered || p.IsGroupedRight || p.IsGroupedMultiline
+		// Logic: addons modifiers imply base addons class
+		hasAddons := p.HasAddons || p.HasAddonsCentered || p.HasAddonsRight || p.HasAddonsFullwidth
 	}}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		class={ style.New("field").Add("is-grouped", hasGrouped).Add("is-grouped-centered", p.IsGroupedCentered).Add("is-grouped-right", p.IsGroupedRight).Add("is-grouped-multiline", p.IsGroupedMultiline).Add("has-addons", hasAddons).Add("has-addons-centered", p.HasAddonsCentered).Add("has-addons-right", p.HasAddonsRight).Add("is-horizontal", p.IsHorizontal).AddAll(p.Class).String() }
+		class={ style.New("field").Add("is-grouped", hasGrouped).Add("is-grouped-centered", p.IsGroupedCentered).Add("is-grouped-right", p.IsGroupedRight).Add("is-grouped-multiline", p.IsGroupedMultiline).Add("has-addons", hasAddons).Add("has-addons-centered", p.HasAddonsCentered).Add("has-addons-right", p.HasAddonsRight).Add("has-addons-fullwidth", p.HasAddonsFullwidth).Add("is-horizontal", p.IsHorizontal).AddAll(p.Class).String() }
 		{ p.Attributes... }
 	>
 		{ children... }

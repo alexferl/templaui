@@ -59,3 +59,17 @@ const (
 	IsLightVariant Variant = "is-light" // Light variant
 	IsDarkVariant  Variant = "is-dark"  // Dark variant
 )
+
+// Theme is a Bulma color scheme applied to a subtree.
+//
+// Bulma defines both a data-theme attribute and the theme-light and
+// theme-dark classes for every scheme. The classes let an element nest a
+// scheme inside a page that uses another one:
+//
+//	<article class="theme-dark">...</article>
+type Theme string
+
+const (
+	ThemeLight Theme = "theme-light" // Force the light scheme
+	ThemeDark  Theme = "theme-dark"  // Force the dark scheme
+)

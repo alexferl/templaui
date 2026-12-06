@@ -22,6 +22,7 @@ var bulmaClasses string
 // values rather than class names.
 var nonClassTypes = map[string]bool{
 	"InputType": true,
+	"ItemKind":  true,
 	"Kind":      true,
 	"Rel":       true,
 	"Target":    true,
@@ -33,6 +34,20 @@ var allowedMissing = map[string]bool{
 	// .dropdown-trigger is a JavaScript hook used by Bulma's examples. It
 	// carries no styles; .dropdown and .dropdown-menu do the layout.
 	"dropdown-trigger": true,
+}
+
+// knownUnemitted are Bulma classes the library intentionally does not emit.
+// TestEveryBulmaClassIsCovered allows exactly these; anything else that
+// Bulma defines and the library cannot produce fails the test.
+var knownUnemitted = map[string]string{
+	// .fa is a shim for Font Awesome inside Bulma's file input. Users bring
+	// their own icon markup.
+	"fa": "Font Awesome shim, user supplies icon markup",
+
+	// .marginless and .paddingless are legacy aliases of .m-0 and .p-0,
+	// which helpers.Spacing already exposes.
+	"marginless":  "legacy alias of m-0",
+	"paddingless": "legacy alias of p-0",
 }
 
 var classPattern = regexp.MustCompile(`^[a-z0-9][a-z0-9._-]*$`)
@@ -206,11 +221,20 @@ func (s *scan) collectFile(t *testing.T, path string) {
 			}
 
 		case *ast.CallExpr:
-			sel, ok := n.Fun.(*ast.SelectorExpr)
-			if !ok {
+			// Class helpers are package-local functions, so they appear as
+			// plain identifiers (formatSizeClass(...)) rather than selector
+			// calls. Handle both shapes so a method-style helper cannot slip
+			// past the scan.
+			var name string
+			switch fn := n.Fun.(type) {
+			case *ast.Ident:
+				name = fn.Name
+			case *ast.SelectorExpr:
+				name = fn.Sel.Name
+			default:
 				return true
 			}
-			switch sel.Sel.Name {
+			switch name {
 			case "New":
 				for _, arg := range n.Args {
 					s.addStringLiteral(arg)
@@ -346,5 +370,34 @@ func (s *scan) addStaticClasses(value string) {
 			s.addClass(rest[:j])
 			rest = rest[j+1:]
 		}
+	}
+}
+
+// TestEveryBulmaClassIsCovered asserts that every class Bulma 1.0.4 defines
+// is either emitted by this library or listed in knownUnemitted.
+//
+// TestEmittedClassesExistInBulma checks the other direction (nothing we emit
+// is undefined). Together they pin full coverage of Bulma's class surface,
+// so a missing component cannot hide behind a passing build.
+func TestEveryBulmaClassIsCovered(t *testing.T) {
+	defined := parseFixture(t)
+	emitted := scanRepo(t)
+
+	var uncovered []string
+	for class := range defined {
+		if _, ok := emitted[class]; ok {
+			continue
+		}
+		if _, ok := knownUnemitted[class]; ok {
+			continue
+		}
+		uncovered = append(uncovered, class)
+	}
+	sort.Strings(uncovered)
+
+	t.Logf("checked %d Bulma classes against %d emitted", len(defined), len(emitted))
+	if len(uncovered) > 0 {
+		t.Errorf("%d Bulma classes are neither emitted nor listed in knownUnemitted:\n%s",
+			len(uncovered), strings.Join(uncovered, "\n"))
 	}
 }

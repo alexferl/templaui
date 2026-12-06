@@ -253,7 +253,7 @@ func HomePage() templ.Component {
 						}()
 					}
 					ctx = templ.InitializeContext(ctx)
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<div class=\"box\"><h2 class=\"title is-5\">Themable</h2><p>Override Bulma's CSS variables from Go with the Theme component or ThemeCSS.</p></div>")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<div class=\"box\"><h2 class=\"title is-5\">Themable</h2><p>Override Bulma's CSS variables from Go with Theme, or nest a scheme in a subtree with Themed.</p></div>")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}

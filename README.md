@@ -95,22 +95,24 @@ TemplaUI implements the full Bulma 1.0.4 feature set:
 
 | Category | Packages |
 |---|---|
-| Elements | `block`, `box`, `button`, `content`, `deletebutton`, `icon`, `image`, `loader`, `notification`, `paragraph`, `progress`, `skeleton`, `table`, `tag`, `title` |
-| Components | `breadcrumb`, `card`, `dropdown`, `menu`, `message`, `modal`, `navbar`, `pagination`, `panel`, `tabs` |
+| Elements | `anchor`, `block`, `box`, `button`, `content`, `deletebutton`, `div`, `icon`, `image`, `loader`, `notification`, `paragraph`, `progress`, `skeleton`, `span`, `table`, `tag`, `title` |
+| Components | `breadcrumb`, `card`, `dropdown`, `list`, `menu`, `message`, `modal`, `navbar`, `pagination`, `panel`, `tabs` |
 | Form | `checkbox`, `file`, `input`, `radio`, `selectfield`, `textarea` plus `control`, `field`, `fieldset`, `label`, `help` |
 | Columns & Grid | `columns`, `grid` (smart grid, fixed grid, cells) |
 | Layout | `container`, `footer`, `hero`, `level`, `media`, `section` |
-| Helpers | `color`, `spacing`, `typography`, `visibility`, `flexbox`, `other`, `aspect-ratio`, `border`, `float`, `gap`, `overflow`, `position`, `palette`, `navbar` |
+| Helpers | `color`, `spacing`, `typography`, `visibility`, `flexbox`, `other`, `aspect-ratio`, `border`, `float`, `gap`, `overflow`, `position`, `palette`, `navbar`, `theme` |
 
-A conformance test checks every class the library can emit against the
-class list parsed from Bulma 1.0.4's CSS, so a typo or a class that no
-longer exists in Bulma fails CI. Run `make bulma-classes` to regenerate the
-class fixture when updating Bulma.
+Two conformance tests bracket the class surface. One checks that every class
+the library can emit exists in Bulma 1.0.4's CSS, so a typo or a stale class
+fails CI. The other checks the reverse: every class Bulma defines is either
+emitted or listed in `knownUnemitted`, so a missing feature cannot hide
+behind a passing build. Run `make bulma-classes` to regenerate the class
+fixture when updating Bulma.
 
 ### Shared style types
 
-`Color`, `Size`, `Alignment`, `GroupSize`, and `Variant` are defined once in
-`internal/style`. Component packages alias them, so their values are
+`Color`, `Size`, `Alignment`, `GroupSize`, `Variant` and `Theme` are defined
+once in `internal/style`. Component packages alias them, so their values are
 interchangeable, and each package keeps its usual constant names:
 
 ```go
@@ -126,15 +128,26 @@ Packages with additional scales (`columns`, `title`, `image`, `paragraph`,
 
 ```templ
 @templaui.Document(templaui.DocumentProps{
-    Title:          "My App",
-    DataTheme:      "dark",       // data-theme="dark" on <html>
-    ThemeTreatment: "dark",       // optional: nested theme behavior
+    Title:     "My App",
+    DataTheme: "dark",  // data-theme="dark" on <html>
 })
 ```
 
 Documents follow the browser's `prefers-color-scheme` preference when
 `DataTheme` is empty. Set `DataTheme` to `"light"` or `"dark"` to force a
-scheme.
+scheme for the whole page.
+
+Bulma also defines the same schemes as the `theme-light` and `theme-dark`
+classes, which work on any element. `Themed` wraps that form so a subtree
+can use a different scheme from its page:
+
+```templ
+@templaui.Themed(templaui.ThemedProps{Theme: templaui.SchemeDark}) {
+    @card.Card() {
+        // Renders with the dark scheme on a light page.
+    }
+}
+```
 
 Override Bulma's CSS variables with `Theme`, passed as head content so it is
 emitted after Bulma's stylesheet:
@@ -202,6 +215,11 @@ The same `IsInteractive` and `TargetID` options are available on
 (toggles the dropdown), `modal.ModalClose` (closes the modal) and
 `file.File` (mirrors selected file names into a `file.FileName`).
 
+Menus default to `id="navbar-menu"`. When a page has more than one navbar,
+give each menu a unique ID and set the same value as its burger's
+`TargetID`; otherwise the IDs collide and every burger toggles the first
+menu.
+
 `navbar.NavbarBurger` and `dropdown.DropdownTrigger` also close their menu
 on an item click, a click outside, or Escape. Set `IsInteractive` on
 `modal.Modal` itself to close it on background click or Escape and restore
@@ -236,9 +254,19 @@ Components render the semantics their markup can carry:
   `aria-controls` to a dropdown trigger, and the interactive scripts keep
   `aria-expanded` in sync for dropdowns and navbar burgers. Navbar links
   expose `aria-expanded` from their `IsActive` state.
+- `navbar.NavbarBurger` renders Bulma's four hamburger bars (hidden from
+  screen readers) unless you pass children, and `tabindex="0"` unless you
+  supply one. Its script forwards Enter and Space to the click handler, so
+  the burger works from the keyboard.
+- Disabled pagination links render `is-disabled`, `aria-disabled="true"`
+  and `tabindex="-1"` with no href, instead of an invalid `disabled`
+  attribute on an anchor.
 - `modal.Modal` renders `role="dialog"` and `aria-modal="true"`; set
   `AriaLabel` or `AriaLabelledBy` to name the dialog. With `IsInteractive`,
-  it moves focus inside, traps Tab, closes on Escape, and restores focus.
+  it moves focus inside, traps Tab, closes on Escape, and restores focus —
+  including for a modal that is already open when the script attaches.
+- Dropdown and navbar scripts return focus to their trigger when Escape
+  closes them.
 - `deletebutton.Delete` and `modal.ModalClose` default to the accessible labels
   "Delete" and "Close"; override them with `AriaLabel`.
 - `icon.Icon` and `form.Icon` are decorative by default (`aria-hidden`);
@@ -252,15 +280,15 @@ values win over component defaults, so they are never emitted twice.
 
 ### Generic data components
 
-For data-driven markup, `table.DataTable` and `list.List` render from a
-typed slice and an optional custom renderer:
+For data-driven markup, `table.DataTable`, `list.List`, and the navigation
+components' typed lists render from typed data:
 
 ```templ
 @table.DataTable(table.DataTableProps[User]{
     Rows: users,
     Columns: []table.Column[User]{
         {Header: "Name", Render: func(u User) templ.Component { return nameCell(u) }},
-        {Header: "Email"}, // Renders the row value itself
+        {Header: "Email"}, // Renders the row value with fmt.Sprint
     },
     IsStriped: true,
 })
@@ -268,9 +296,50 @@ typed slice and an optional custom renderer:
 @list.List(list.ListProps[string]{Items: tags})
 ```
 
-When `Render` is nil, the row/item value is rendered as text, so `T` must be
-a stringable type (`~string`, `~int`, `~uint`, `~int64`, `~uint64`,
-`~float64`, `~bool`). Use `Render` for anything else.
+When `Render` is nil, the row or item value is rendered with `fmt.Sprint`,
+so `T` can be any type: stringable values render directly, and types with a
+`String()` method use it. Use `Render` for cells that need markup.
+
+The navigation components have list forms too, so a trail or menu can come
+from data instead of hand-written `<ul>` markup:
+
+```templ
+@breadcrumb.BreadcrumbItems(breadcrumb.ItemsProps{
+    Items: []breadcrumb.Item{
+        {Label: "Home", Href: "/"},
+        {Label: "Components", Href: "/components"},
+        {Label: "Breadcrumb", IsActive: true},
+    },
+})
+
+@menu.MenuItems(menu.ItemsProps{AriaLabel: "Sections", Items: []menu.Item{
+    {Label: "Dashboard", Href: "/dashboard", IsActive: true},
+    {Label: "Settings", Href: "/settings", Children: []menu.Item{
+        {Label: "Profile", Href: "/settings/profile"},
+    }},
+}})
+
+@tabs.TabsItems(tabs.ItemsProps{IsBoxed: true, Items: []tabs.Item{
+    {Label: "Pictures", Href: "/pictures", IsActive: true},
+    {Label: "Music", Href: "/music"},
+}})
+
+@pagination.PaginationItems(pagination.ItemsProps{
+    Current: page,
+    Total:   pages,
+    Href:    func(p int) string { return fmt.Sprintf("/posts?page=%d", p) },
+})
+
+@panel.PanelItems(panel.ItemsProps{Heading: "Tags", Links: []panel.Link{
+    {Label: "Go", Href: "/tags/go", IsActive: true},
+}})
+```
+
+`PaginationItems` collapses long ranges into first/last pages, a window
+around the current page, and ellipses, and disables the previous/next links
+at the ends of the range. The component forms (`Breadcrumb`, `Menu`,
+`Tabs`, `Pagination`, `Panel`) remain available for fully hand-written
+markup, and the typed lists are built on them.
 
 ## Versioning
 

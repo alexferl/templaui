@@ -111,9 +111,10 @@ type TagProps struct {
 templ Tag(props ...TagProps) {
 	{{ p := propsutil.First(props...) }}
 	{{ kind := p.Kind }}
-	{{if kind == "" {
-	kind = KindSpan
-}
+	{{
+		if kind == "" {
+			kind = KindSpan
+		}
 	}}
 	{{ class := style.New("tag").Add(p.Size, p.Size != "").Add(p.Color, p.Color != "").Add("is-delete", p.IsDelete).Add("is-rounded", p.IsRounded).Add("is-hoverable", p.IsHoverable).Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String() }}
 	if kind == KindButton {

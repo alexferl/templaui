@@ -10,6 +10,8 @@ import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
 import (
+	"fmt"
+
 	propsutil "github.com/alexferl/templaui/internal/props"
 	style "github.com/alexferl/templaui/internal/style"
 )
@@ -17,7 +19,8 @@ import (
 // Column describes one column of a DataTable.
 //
 // Header is rendered in the table head. Render produces the cell content
-// for a given row; when nil, the row value itself is rendered as text.
+// for a given row; when nil, the row value is rendered as text with
+// fmt.Sprint.
 type Column[T any] struct {
 	// Column header text
 	Header string
@@ -71,10 +74,11 @@ type DataTableProps[T any] struct {
 // DataTable renders a full Bulma table from typed rows and columns.
 //
 // Each cell is produced by the column's Render function. When Render is
-// nil the row value is rendered as text, which requires T to be a
-// stringable type. For custom cell rendering, wrap the table in
-// table.Container for responsive horizontal scrolling.
-func DataTable[T ~string | ~int | ~uint | ~int64 | ~uint64 | ~float64 | ~bool](props ...DataTableProps[T]) templ.Component {
+// nil the row value is rendered with fmt.Sprint, which covers stringable
+// types and any type with a String method. Use Render for cells that need
+// markup. For responsive horizontal scrolling, wrap the table in
+// table.Container.
+func DataTable[T any](props ...DataTableProps[T]) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
 		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
@@ -108,7 +112,7 @@ func DataTable[T ~string | ~int | ~uint | ~int64 | ~uint64 | ~float64 | ~bool](p
 				var templ_7745c5c3_Var2 string
 				templ_7745c5c3_Var2, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/table/datatable.templ`, Line: 72, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/table/datatable.templ`, Line: 76, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var2)
 				if templ_7745c5c3_Err != nil {
@@ -167,7 +171,7 @@ func DataTable[T ~string | ~int | ~uint | ~int64 | ~uint64 | ~float64 | ~bool](p
 			var templ_7745c5c3_Var5 string
 			templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinStringErrs(p.Caption)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/table/datatable.templ`, Line: 78, Col: 23}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/table/datatable.templ`, Line: 82, Col: 23}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var5))
 			if templ_7745c5c3_Err != nil {
@@ -191,7 +195,7 @@ func DataTable[T ~string | ~int | ~uint | ~int64 | ~uint64 | ~float64 | ~bool](p
 				var templ_7745c5c3_Var6 string
 				templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinStringErrs(column.Header)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/table/datatable.templ`, Line: 84, Col: 37}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/table/datatable.templ`, Line: 88, Col: 37}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
 				if templ_7745c5c3_Err != nil {
@@ -228,9 +232,9 @@ func DataTable[T ~string | ~int | ~uint | ~int64 | ~uint64 | ~float64 | ~bool](p
 					}
 				} else {
 					var templ_7745c5c3_Var7 string
-					templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.JoinStringErrs(row)
+					templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.JoinStringErrs(fmt.Sprint(row))
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/table/datatable.templ`, Line: 97, Col: 13}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `elements/table/datatable.templ`, Line: 101, Col: 25}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var7))
 					if templ_7745c5c3_Err != nil {

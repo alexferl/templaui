@@ -1,6 +1,7 @@
 package main
 
 import (
+	"github.com/alexferl/templaui/elements/button"
 	"github.com/alexferl/templaui/elements/title"
 	form "github.com/alexferl/templaui/form"
 	"github.com/alexferl/templaui/form/checkbox"
@@ -21,7 +22,6 @@ templ FormPage() {
 		@title.Title(title.TitleProps{Size: title.Is2}) {
 			Form
 		}
-
 		@Demo(DemoProps{Title: "Input", Code: inputSnippet}) {
 			@form.Field() {
 				@form.Label(form.LabelProps{For: "email"}) {
@@ -69,7 +69,6 @@ templ FormPage() {
 				}
 			}
 		}
-
 		@Demo(DemoProps{Title: "Textarea and select", Code: textareaSelectSnippet}) {
 			@form.Field() {
 				@form.Label(form.LabelProps{For: "message"}) {
@@ -105,7 +104,6 @@ templ FormPage() {
 				}
 			}
 		}
-
 		@Demo(DemoProps{Title: "File upload", Code: fileSnippet}) {
 			@file.File(file.FileProps{HasName: true, IsBoxed: true}) {
 				@file.FileLabel() {
@@ -124,7 +122,6 @@ templ FormPage() {
 				}
 			}
 		}
-
 		@Demo(DemoProps{Title: "Checkboxes and radios", Code: checkboxesRadiosSnippet}) {
 			@form.Field() {
 				@form.Control() {
@@ -151,7 +148,6 @@ templ FormPage() {
 				}
 			}
 		}
-
 		@Demo(DemoProps{Title: "Horizontal field", Code: horizontalFieldSnippet}) {
 			@form.Field(form.FieldProps{IsHorizontal: true}) {
 				@form.FieldLabel() {
@@ -166,7 +162,18 @@ templ FormPage() {
 				}
 			}
 		}
-
+		@Demo(DemoProps{Title: "Full-width addons"}) {
+			@form.Field(form.FieldProps{HasAddonsFullwidth: true}) {
+				@form.Control() {
+					@input.Input(input.InputProps{Placeholder: "Stretch across the row"})
+				}
+				@form.Control() {
+					@button.Button(button.ButtonProps{Color: button.IsLink}) {
+						Go
+					}
+				}
+			}
+		}
 		@Demo(DemoProps{Title: "Fieldset", Code: fieldsetSnippet}) {
 			@form.Fieldset(form.FieldsetProps{}) {
 				@form.Legend() {
@@ -181,7 +188,6 @@ templ FormPage() {
 				}
 			}
 		}
-
 		@Demo(DemoProps{Title: "Loading and skeleton states", Code: loadingSkeletonSnippet}) {
 			@form.Field() {
 				@form.Control(form.ControlProps{IsLoading: true}) {

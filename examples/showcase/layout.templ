@@ -126,6 +126,51 @@ templ SiteNavbar(active string) {
 	}
 }
 
+// NavbarStructureDemo shows the navbar pieces that hold extra content.
+templ NavbarStructureDemo() {
+	@navbar.Navbar(navbar.NavbarProps{Color: navbar.IsLight, AriaLabel: "Structure demo"}) {
+		@navbar.NavbarBrand() {
+			@navbar.NavbarItem() {
+				Structure
+			}
+			@navbar.NavbarBurger(navbar.NavbarBurgerProps{
+				IsInteractive: true,
+				TargetID:      "structure-menu",
+			})
+		}
+		@navbar.NavbarMenu(navbar.NavbarMenuProps{ID: "structure-menu"}) {
+			@navbar.NavbarStart() {
+				@navbar.NavbarItem(navbar.NavbarItemProps{IsActive: true}) {
+					Item
+				}
+			}
+			@navbar.NavbarContent() {
+				<input class="input" type="search" placeholder="NavbarContent fills the gap"/>
+			}
+			@navbar.NavbarEnd() {
+				@navbar.NavbarItem() {
+					End
+				}
+			}
+		}
+	}
+	@navbar.Navbar(navbar.NavbarProps{Color: navbar.IsLight, AriaLabel: "Tabs demo"}) {
+		@navbar.NavbarBrand() {
+			@navbar.NavbarTabs() {
+				@navbar.NavbarItem(navbar.NavbarItemProps{IsTab: true, IsActive: true}) {
+					Tab one
+				}
+				@navbar.NavbarItem(navbar.NavbarItemProps{IsTab: true}) {
+					Tab two
+				}
+				@navbar.NavbarItem(navbar.NavbarItemProps{IsTab: true}) {
+					Tab three
+				}
+			}
+		}
+	}
+}
+
 // Sidebar renders the documentation navigation.
 templ Sidebar(active string) {
 	@menu.Menu(menu.MenuProps{AriaLabel: "Documentation"}) {

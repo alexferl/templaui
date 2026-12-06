@@ -102,13 +102,12 @@ func TestDocument(t *testing.T) {
 			},
 		},
 		{
-			name: "With theme treatment",
+			name: "With theme class instead of the attribute",
 			props: DocumentProps{
-				DataTheme:      "light",
-				ThemeTreatment: "dark",
+				HTMLAttributes: templ.Attributes{"class": "theme-dark"},
 			},
 			contains: []string{
-				`<html lang="en" data-theme="light" data-theme-treatment="dark">`,
+				`<html lang="en" class="theme-dark">`,
 			},
 		},
 		{

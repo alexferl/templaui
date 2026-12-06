@@ -106,3 +106,55 @@ func TestScriptsAreUsableAsHandlers(t *testing.T) {
 		})
 	}
 }
+
+func TestDropdownScriptAccessibility(t *testing.T) {
+	cs := DropdownScript("menu")
+	// Escape closes the dropdown and returns focus to its trigger; the
+	// trigger is located by aria-controls so anchors and buttons both work.
+	for _, want := range []string{
+		"triggerSelector",
+		"trigger.focus()",
+		"event.key === 'Escape' && el.classList.contains('is-active')",
+	} {
+		if !strings.Contains(cs.Function, want) {
+			t.Errorf("missing %q in:\n%s", want, cs.Function)
+		}
+	}
+}
+
+func TestNavbarScriptAccessibility(t *testing.T) {
+	cs := NavbarScript("navbar-menu")
+	// The burger is an anchor with role=button, so Enter and Space must be
+	// forwarded to its click handler, and Escape returns focus to it.
+	for _, want := range []string{
+		"burgerSelector",
+		"event.key === 'Enter' || event.key === ' '",
+		"burger.click()",
+		"burger.focus()",
+	} {
+		if !strings.Contains(cs.Function, want) {
+			t.Errorf("missing %q in:\n%s", want, cs.Function)
+		}
+	}
+}
+
+func TestModalScriptHandlesAlreadyOpenModal(t *testing.T) {
+	cs := ModalScript("modal")
+	// The modal may already carry is-active when the script runs, either
+	// because it was server-rendered or opened before the observer attached.
+	for _, want := range []string{
+		"sync()",
+		"if (!lastFocus)",
+	} {
+		if !strings.Contains(cs.Function, want) {
+			t.Errorf("missing %q in:\n%s", want, cs.Function)
+		}
+	}
+}
+
+func TestNavbarScriptSetsExpandedOnTrigger(t *testing.T) {
+	cs := NavbarScript("mobile-menu")
+	if !strings.Contains(cs.Function, `burger.setAttribute('aria-expanded'`) {
+		t.Errorf("navbar script does not sync aria-expanded:\n%s", cs.Function)
+	}
+}

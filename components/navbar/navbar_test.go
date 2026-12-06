@@ -2,11 +2,21 @@ package navbar
 
 import (
 	"context"
+	"io"
 	"strings"
 	"testing"
 
 	"github.com/a-h/templ"
 )
+
+// structChild is a templ.Component that is not a templ.ComponentFunc, used to
+// exercise the children detection with a custom component type.
+type structChild struct{ text string }
+
+func (c structChild) Render(_ context.Context, w io.Writer) error {
+	_, err := io.WriteString(w, c.text)
+	return err
+}
 
 func TestNavbar(t *testing.T) {
 	tests := []struct {
@@ -134,22 +144,22 @@ func TestNavbarBurger(t *testing.T) {
 		{
 			name:   "Default",
 			props:  NavbarBurgerProps{},
-			expect: `<a class="navbar-burger" role="button" aria-label="menu" aria-expanded="false" aria-controls="navbar-menu"></a>`,
+			expect: `<a class="navbar-burger" role="button" tabindex="0" aria-label="menu" aria-expanded="false" aria-controls="navbar-menu"><span aria-hidden="true"></span> <span aria-hidden="true"></span> <span aria-hidden="true"></span> <span aria-hidden="true"></span></a>`,
 		},
 		{
 			name:   "With custom accessible label",
 			props:  NavbarBurgerProps{AriaLabel: "Open navigation"},
-			expect: `<a class="navbar-burger" role="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navbar-menu"></a>`,
+			expect: `<a class="navbar-burger" role="button" tabindex="0" aria-label="Open navigation" aria-expanded="false" aria-controls="navbar-menu"><span aria-hidden="true"></span> <span aria-hidden="true"></span> <span aria-hidden="true"></span> <span aria-hidden="true"></span></a>`,
 		},
 		{
 			name:   "With active state",
 			props:  NavbarBurgerProps{IsActive: true},
-			expect: `<a class="navbar-burger is-active" role="button" aria-label="menu" aria-expanded="true" aria-controls="navbar-menu"></a>`,
+			expect: `<a class="navbar-burger is-active" role="button" tabindex="0" aria-label="menu" aria-expanded="true" aria-controls="navbar-menu"><span aria-hidden="true"></span> <span aria-hidden="true"></span> <span aria-hidden="true"></span> <span aria-hidden="true"></span></a>`,
 		},
 		{
 			name:   "With ID and custom classes",
 			props:  NavbarBurgerProps{ID: "burger1", Class: []string{"custom-burger"}},
-			expect: `<a id="burger1" class="navbar-burger custom-burger" role="button" aria-label="menu" aria-expanded="false" aria-controls="navbar-menu"></a>`,
+			expect: `<a id="burger1" class="navbar-burger custom-burger" role="button" tabindex="0" aria-label="menu" aria-expanded="false" aria-controls="navbar-menu"><span aria-hidden="true"></span> <span aria-hidden="true"></span> <span aria-hidden="true"></span> <span aria-hidden="true"></span></a>`,
 		},
 	}
 
@@ -165,6 +175,37 @@ func TestNavbarBurger(t *testing.T) {
 				t.Errorf("expected:\n%s\ngot:\n%s", tt.expect, got)
 			}
 		})
+	}
+}
+
+func TestNavbarBurgerChildrenReplaceBars(t *testing.T) {
+	var buf strings.Builder
+	children := templ.Raw(`<i class="bx bx-menu"></i>`)
+	err := NavbarBurger(NavbarBurgerProps{}).Render(
+		templ.WithChildren(context.Background(), children), &buf,
+	)
+	if err != nil {
+		t.Fatalf("render failed: %v", err)
+	}
+	got := buf.String()
+	if !strings.Contains(got, `<i class="bx bx-menu"></i>`) {
+		t.Errorf("expected caller children in output, got:\n%s", got)
+	}
+	if strings.Contains(got, "<span") {
+		t.Errorf("expected caller children to replace the default bars, got:\n%s", got)
+	}
+}
+
+func TestNavbarBurgerCustomComponentChild(t *testing.T) {
+	var buf strings.Builder
+	err := NavbarBurger(NavbarBurgerProps{}).Render(
+		templ.WithChildren(context.Background(), structChild{text: "custom"}), &buf,
+	)
+	if err != nil {
+		t.Fatalf("render failed: %v", err)
+	}
+	if got := buf.String(); !strings.Contains(got, "custom") {
+		t.Errorf("expected custom component children in output, got:\n%s", got)
 	}
 }
 

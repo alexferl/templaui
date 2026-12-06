@@ -277,6 +277,21 @@ func TestCell(t *testing.T) {
 			expect: `<div class="cell is-col-span-3"></div>`,
 		},
 		{
+			name:   "Tablet only",
+			props:  CellProps{ColSpanTabletOnly: 2, RowStartTabletOnly: 3},
+			expect: `<div class="cell is-col-span-2-tablet-only is-row-start-3-tablet-only"></div>`,
+		},
+		{
+			name:   "Desktop only",
+			props:  CellProps{ColEndDesktopOnly: 8, RowFromEndDesktopOnly: 1},
+			expect: `<div class="cell is-col-end-8-desktop-only is-row-from-end-1-desktop-only"></div>`,
+		},
+		{
+			name:   "Widescreen only",
+			props:  CellProps{ColStartWidescreenOnly: 4, RowSpanWidescreenOnly: 2},
+			expect: `<div class="cell is-col-start-4-widescreen-only is-row-span-2-widescreen-only"></div>`,
+		},
+		{
 			name:   "Column from end",
 			props:  CellProps{ColFromEnd: 2},
 			expect: `<div class="cell is-col-from-end-2"></div>`,

@@ -193,3 +193,59 @@ func TestThemeRenderingWithoutNonce(t *testing.T) {
 		t.Errorf("unexpected nonce in:\n%s", got)
 	}
 }
+
+func TestThemed(t *testing.T) {
+	tests := []struct {
+		name   string
+		props  ThemedProps
+		expect string
+	}{
+		{
+			name:   "Default",
+			props:  ThemedProps{},
+			expect: `<div></div>`,
+		},
+		{
+			name:   "Dark scheme",
+			props:  ThemedProps{Theme: SchemeDark},
+			expect: `<div class="theme-dark"></div>`,
+		},
+		{
+			name:   "Light scheme",
+			props:  ThemedProps{Theme: SchemeLight},
+			expect: `<div class="theme-light"></div>`,
+		},
+		{
+			name: "With ID, custom classes and attributes",
+			props: ThemedProps{
+				ID:         "inverted",
+				Theme:      SchemeDark,
+				Class:      []string{"box"},
+				Attributes: templ.Attributes{"data-role": "inverted"},
+			},
+			expect: `<div id="inverted" class="theme-dark box" data-role="inverted"></div>`,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var buf strings.Builder
+			if err := Themed(tt.props).Render(context.Background(), &buf); err != nil {
+				t.Fatalf("render failed: %v", err)
+			}
+			got := strings.TrimSpace(buf.String())
+			if got != tt.expect {
+				t.Errorf("expected:\n%s\ngot:\n%s", tt.expect, got)
+			}
+		})
+	}
+}
+
+func TestSchemeValues(t *testing.T) {
+	if string(SchemeLight) != "theme-light" {
+		t.Errorf("SchemeLight = %q, want %q", SchemeLight, "theme-light")
+	}
+	if string(SchemeDark) != "theme-dark" {
+		t.Errorf("SchemeDark = %q, want %q", SchemeDark, "theme-dark")
+	}
+}

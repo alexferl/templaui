@@ -52,6 +52,9 @@ type FieldProps struct {
 	// Right align attached addon controls
 	HasAddonsRight bool
 
+	// Stretch each attached control to fill the addon row
+	HasAddonsFullwidth bool
+
 	// Use horizontal form layout with side labels
 	IsHorizontal bool
 }
@@ -86,7 +89,7 @@ func Field(props ...FieldProps) templ.Component {
 		// Logic: grouped modifiers imply base grouped class
 		hasGrouped := p.IsGrouped || p.IsGroupedCentered || p.IsGroupedRight || p.IsGroupedMultiline
 		// Logic: addons modifiers imply base addons class
-		hasAddons := p.HasAddons || p.HasAddonsCentered || p.HasAddonsRight
+		hasAddons := p.HasAddons || p.HasAddonsCentered || p.HasAddonsRight || p.HasAddonsFullwidth
 		{
 			templ_7745c5c3_ElementWriter := templ_7745c5c3_Buffer
 			templ_7745c5c3_Buffer := templ.GetBuffer()
@@ -103,7 +106,7 @@ func Field(props ...FieldProps) templ.Component {
 				var templ_7745c5c3_Var2 string
 				templ_7745c5c3_Var2, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `form/field.templ`, Line: 68, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `form/field.templ`, Line: 71, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var2)
 				if templ_7745c5c3_Err != nil {
@@ -118,7 +121,7 @@ func Field(props ...FieldProps) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var3 = []any{style.New("field").Add("is-grouped", hasGrouped).Add("is-grouped-centered", p.IsGroupedCentered).Add("is-grouped-right", p.IsGroupedRight).Add("is-grouped-multiline", p.IsGroupedMultiline).Add("has-addons", hasAddons).Add("has-addons-centered", p.HasAddonsCentered).Add("has-addons-right", p.HasAddonsRight).Add("is-horizontal", p.IsHorizontal).AddAll(p.Class).String()}
+			var templ_7745c5c3_Var3 = []any{style.New("field").Add("is-grouped", hasGrouped).Add("is-grouped-centered", p.IsGroupedCentered).Add("is-grouped-right", p.IsGroupedRight).Add("is-grouped-multiline", p.IsGroupedMultiline).Add("has-addons", hasAddons).Add("has-addons-centered", p.HasAddonsCentered).Add("has-addons-right", p.HasAddonsRight).Add("has-addons-fullwidth", p.HasAddonsFullwidth).Add("is-horizontal", p.IsHorizontal).AddAll(p.Class).String()}
 			templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var3...)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
@@ -227,7 +230,7 @@ func FieldLabel(props ...FieldLabelProps) templ.Component {
 				var templ_7745c5c3_Var6 string
 				templ_7745c5c3_Var6, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `form/field.templ`, Line: 107, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `form/field.templ`, Line: 110, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var6)
 				if templ_7745c5c3_Err != nil {
@@ -347,7 +350,7 @@ func FieldBody(props ...FieldBodyProps) templ.Component {
 				var templ_7745c5c3_Var10 string
 				templ_7745c5c3_Var10, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `form/field.templ`, Line: 142, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `form/field.templ`, Line: 145, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var10)
 				if templ_7745c5c3_Err != nil {

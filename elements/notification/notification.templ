@@ -55,12 +55,13 @@ type NotificationProps struct {
 templ Notification(props ...NotificationProps) {
 	{{ p := propsutil.First(props...) }}
 	{{ role := "" }}
-	{{if !propsutil.Has(p.Attributes, "role") {
-	role = p.Role
-	if role == "" {
-		role = "alert"
-	}
-}
+	{{
+		if !propsutil.Has(p.Attributes, "role") {
+			role = p.Role
+			if role == "" {
+				role = "alert"
+			}
+		}
 	}}
 	{{ label := propsutil.ARIAValue(p.AriaLabel, p.Attributes, "aria-label", "") }}
 	<div

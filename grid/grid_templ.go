@@ -482,6 +482,16 @@ type CellProps struct {
 	// Tablet number of rows to span
 	RowSpanTablet int
 
+	// Tablet-only variants (769px to 1023px)
+	ColStartTabletOnly   int
+	ColEndTabletOnly     int
+	ColFromEndTabletOnly int
+	ColSpanTabletOnly    int
+	RowStartTabletOnly   int
+	RowEndTabletOnly     int
+	RowFromEndTabletOnly int
+	RowSpanTabletOnly    int
+
 	// Desktop column start position (min-width: 1024px)
 	ColStartDesktop int
 
@@ -506,6 +516,16 @@ type CellProps struct {
 	// Desktop number of rows to span
 	RowSpanDesktop int
 
+	// Desktop-only variants (1024px to 1215px)
+	ColStartDesktopOnly   int
+	ColEndDesktopOnly     int
+	ColFromEndDesktopOnly int
+	ColSpanDesktopOnly    int
+	RowStartDesktopOnly   int
+	RowEndDesktopOnly     int
+	RowFromEndDesktopOnly int
+	RowSpanDesktopOnly    int
+
 	// Widescreen column start position (min-width: 1216px)
 	ColStartWidescreen int
 
@@ -529,6 +549,16 @@ type CellProps struct {
 
 	// Widescreen number of rows to span
 	RowSpanWidescreen int
+
+	// Widescreen-only variants (1216px to 1407px)
+	ColStartWidescreenOnly   int
+	ColEndWidescreenOnly     int
+	ColFromEndWidescreenOnly int
+	ColSpanWidescreenOnly    int
+	RowStartWidescreenOnly   int
+	RowEndWidescreenOnly     int
+	RowFromEndWidescreenOnly int
+	RowSpanWidescreenOnly    int
 
 	// FullHD column start position (min-width: 1408px)
 	ColStartFullHD int
@@ -615,6 +645,14 @@ func Cell(props ...CellProps) templ.Component {
 		rowEndTabletClass, hasRowEndTablet := formatCellClass("is-row-end", p.RowEndTablet, "tablet")
 		rowFromEndTabletClass, hasRowFromEndTablet := formatCellClass("is-row-from-end", p.RowFromEndTablet, "tablet")
 		rowSpanTabletClass, hasRowSpanTablet := formatCellClass("is-row-span", p.RowSpanTablet, "tablet")
+		colStartTabletOnlyClass, hasColStartTabletOnly := formatCellClass("is-col-start", p.ColStartTabletOnly, "tablet-only")
+		colEndTabletOnlyClass, hasColEndTabletOnly := formatCellClass("is-col-end", p.ColEndTabletOnly, "tablet-only")
+		colFromEndTabletOnlyClass, hasColFromEndTabletOnly := formatCellClass("is-col-from-end", p.ColFromEndTabletOnly, "tablet-only")
+		colSpanTabletOnlyClass, hasColSpanTabletOnly := formatCellClass("is-col-span", p.ColSpanTabletOnly, "tablet-only")
+		rowStartTabletOnlyClass, hasRowStartTabletOnly := formatCellClass("is-row-start", p.RowStartTabletOnly, "tablet-only")
+		rowEndTabletOnlyClass, hasRowEndTabletOnly := formatCellClass("is-row-end", p.RowEndTabletOnly, "tablet-only")
+		rowFromEndTabletOnlyClass, hasRowFromEndTabletOnly := formatCellClass("is-row-from-end", p.RowFromEndTabletOnly, "tablet-only")
+		rowSpanTabletOnlyClass, hasRowSpanTabletOnly := formatCellClass("is-row-span", p.RowSpanTabletOnly, "tablet-only")
 		colStartDesktopClass, hasColStartDesktop := formatCellClass("is-col-start", p.ColStartDesktop, "desktop")
 		colEndDesktopClass, hasColEndDesktop := formatCellClass("is-col-end", p.ColEndDesktop, "desktop")
 		colFromEndDesktopClass, hasColFromEndDesktop := formatCellClass("is-col-from-end", p.ColFromEndDesktop, "desktop")
@@ -623,6 +661,14 @@ func Cell(props ...CellProps) templ.Component {
 		rowEndDesktopClass, hasRowEndDesktop := formatCellClass("is-row-end", p.RowEndDesktop, "desktop")
 		rowFromEndDesktopClass, hasRowFromEndDesktop := formatCellClass("is-row-from-end", p.RowFromEndDesktop, "desktop")
 		rowSpanDesktopClass, hasRowSpanDesktop := formatCellClass("is-row-span", p.RowSpanDesktop, "desktop")
+		colStartDesktopOnlyClass, hasColStartDesktopOnly := formatCellClass("is-col-start", p.ColStartDesktopOnly, "desktop-only")
+		colEndDesktopOnlyClass, hasColEndDesktopOnly := formatCellClass("is-col-end", p.ColEndDesktopOnly, "desktop-only")
+		colFromEndDesktopOnlyClass, hasColFromEndDesktopOnly := formatCellClass("is-col-from-end", p.ColFromEndDesktopOnly, "desktop-only")
+		colSpanDesktopOnlyClass, hasColSpanDesktopOnly := formatCellClass("is-col-span", p.ColSpanDesktopOnly, "desktop-only")
+		rowStartDesktopOnlyClass, hasRowStartDesktopOnly := formatCellClass("is-row-start", p.RowStartDesktopOnly, "desktop-only")
+		rowEndDesktopOnlyClass, hasRowEndDesktopOnly := formatCellClass("is-row-end", p.RowEndDesktopOnly, "desktop-only")
+		rowFromEndDesktopOnlyClass, hasRowFromEndDesktopOnly := formatCellClass("is-row-from-end", p.RowFromEndDesktopOnly, "desktop-only")
+		rowSpanDesktopOnlyClass, hasRowSpanDesktopOnly := formatCellClass("is-row-span", p.RowSpanDesktopOnly, "desktop-only")
 		colStartWidescreenClass, hasColStartWidescreen := formatCellClass("is-col-start", p.ColStartWidescreen, "widescreen")
 		colEndWidescreenClass, hasColEndWidescreen := formatCellClass("is-col-end", p.ColEndWidescreen, "widescreen")
 		colFromEndWidescreenClass, hasColFromEndWidescreen := formatCellClass("is-col-from-end", p.ColFromEndWidescreen, "widescreen")
@@ -631,6 +677,14 @@ func Cell(props ...CellProps) templ.Component {
 		rowEndWidescreenClass, hasRowEndWidescreen := formatCellClass("is-row-end", p.RowEndWidescreen, "widescreen")
 		rowFromEndWidescreenClass, hasRowFromEndWidescreen := formatCellClass("is-row-from-end", p.RowFromEndWidescreen, "widescreen")
 		rowSpanWidescreenClass, hasRowSpanWidescreen := formatCellClass("is-row-span", p.RowSpanWidescreen, "widescreen")
+		colStartWidescreenOnlyClass, hasColStartWidescreenOnly := formatCellClass("is-col-start", p.ColStartWidescreenOnly, "widescreen-only")
+		colEndWidescreenOnlyClass, hasColEndWidescreenOnly := formatCellClass("is-col-end", p.ColEndWidescreenOnly, "widescreen-only")
+		colFromEndWidescreenOnlyClass, hasColFromEndWidescreenOnly := formatCellClass("is-col-from-end", p.ColFromEndWidescreenOnly, "widescreen-only")
+		colSpanWidescreenOnlyClass, hasColSpanWidescreenOnly := formatCellClass("is-col-span", p.ColSpanWidescreenOnly, "widescreen-only")
+		rowStartWidescreenOnlyClass, hasRowStartWidescreenOnly := formatCellClass("is-row-start", p.RowStartWidescreenOnly, "widescreen-only")
+		rowEndWidescreenOnlyClass, hasRowEndWidescreenOnly := formatCellClass("is-row-end", p.RowEndWidescreenOnly, "widescreen-only")
+		rowFromEndWidescreenOnlyClass, hasRowFromEndWidescreenOnly := formatCellClass("is-row-from-end", p.RowFromEndWidescreenOnly, "widescreen-only")
+		rowSpanWidescreenOnlyClass, hasRowSpanWidescreenOnly := formatCellClass("is-row-span", p.RowSpanWidescreenOnly, "widescreen-only")
 		colStartFullHDClass, hasColStartFullHD := formatCellClass("is-col-start", p.ColStartFullHD, "fullhd")
 		colEndFullHDClass, hasColEndFullHD := formatCellClass("is-col-end", p.ColEndFullHD, "fullhd")
 		colFromEndFullHDClass, hasColFromEndFullHD := formatCellClass("is-col-from-end", p.ColFromEndFullHD, "fullhd")
@@ -655,7 +709,7 @@ func Cell(props ...CellProps) templ.Component {
 				var templ_7745c5c3_Var10 string
 				templ_7745c5c3_Var10, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `grid/grid.templ`, Line: 448, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `grid/grid.templ`, Line: 502, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var10)
 				if templ_7745c5c3_Err != nil {
@@ -670,7 +724,7 @@ func Cell(props ...CellProps) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var11 = []any{style.New("cell").Add("is-col-start-end", p.IsColStartEnd).Add("is-row-start-end", p.IsRowStartEnd).Add(colStartClass, hasColStart).Add(colEndClass, hasColEnd).Add(colFromEndClass, hasColFromEnd).Add(colSpanClass, hasColSpan).Add(rowStartClass, hasRowStart).Add(rowEndClass, hasRowEnd).Add(rowFromEndClass, hasRowFromEnd).Add(rowSpanClass, hasRowSpan).Add(colStartMobileClass, hasColStartMobile).Add(colEndMobileClass, hasColEndMobile).Add(colFromEndMobileClass, hasColFromEndMobile).Add(colSpanMobileClass, hasColSpanMobile).Add(rowStartMobileClass, hasRowStartMobile).Add(rowEndMobileClass, hasRowEndMobile).Add(rowFromEndMobileClass, hasRowFromEndMobile).Add(rowSpanMobileClass, hasRowSpanMobile).Add(colStartTabletClass, hasColStartTablet).Add(colEndTabletClass, hasColEndTablet).Add(colFromEndTabletClass, hasColFromEndTablet).Add(colSpanTabletClass, hasColSpanTablet).Add(rowStartTabletClass, hasRowStartTablet).Add(rowEndTabletClass, hasRowEndTablet).Add(rowFromEndTabletClass, hasRowFromEndTablet).Add(rowSpanTabletClass, hasRowSpanTablet).Add(colStartDesktopClass, hasColStartDesktop).Add(colEndDesktopClass, hasColEndDesktop).Add(colFromEndDesktopClass, hasColFromEndDesktop).Add(colSpanDesktopClass, hasColSpanDesktop).Add(rowStartDesktopClass, hasRowStartDesktop).Add(rowEndDesktopClass, hasRowEndDesktop).Add(rowFromEndDesktopClass, hasRowFromEndDesktop).Add(rowSpanDesktopClass, hasRowSpanDesktop).Add(colStartWidescreenClass, hasColStartWidescreen).Add(colEndWidescreenClass, hasColEndWidescreen).Add(colFromEndWidescreenClass, hasColFromEndWidescreen).Add(colSpanWidescreenClass, hasColSpanWidescreen).Add(rowStartWidescreenClass, hasRowStartWidescreen).Add(rowEndWidescreenClass, hasRowEndWidescreen).Add(rowFromEndWidescreenClass, hasRowFromEndWidescreen).Add(rowSpanWidescreenClass, hasRowSpanWidescreen).Add(colStartFullHDClass, hasColStartFullHD).Add(colEndFullHDClass, hasColEndFullHD).Add(colFromEndFullHDClass, hasColFromEndFullHD).Add(colSpanFullHDClass, hasColSpanFullHD).Add(rowStartFullHDClass, hasRowStartFullHD).Add(rowEndFullHDClass, hasRowEndFullHD).Add(rowFromEndFullHDClass, hasRowFromEndFullHD).Add(rowSpanFullHDClass, hasRowSpanFullHD).AddAll(p.Class).String()}
+			var templ_7745c5c3_Var11 = []any{style.New("cell").Add("is-col-start-end", p.IsColStartEnd).Add("is-row-start-end", p.IsRowStartEnd).Add(colStartClass, hasColStart).Add(colEndClass, hasColEnd).Add(colFromEndClass, hasColFromEnd).Add(colSpanClass, hasColSpan).Add(rowStartClass, hasRowStart).Add(rowEndClass, hasRowEnd).Add(rowFromEndClass, hasRowFromEnd).Add(rowSpanClass, hasRowSpan).Add(colStartMobileClass, hasColStartMobile).Add(colEndMobileClass, hasColEndMobile).Add(colFromEndMobileClass, hasColFromEndMobile).Add(colSpanMobileClass, hasColSpanMobile).Add(rowStartMobileClass, hasRowStartMobile).Add(rowEndMobileClass, hasRowEndMobile).Add(rowFromEndMobileClass, hasRowFromEndMobile).Add(rowSpanMobileClass, hasRowSpanMobile).Add(colStartTabletClass, hasColStartTablet).Add(colEndTabletClass, hasColEndTablet).Add(colFromEndTabletClass, hasColFromEndTablet).Add(colSpanTabletClass, hasColSpanTablet).Add(rowStartTabletClass, hasRowStartTablet).Add(rowEndTabletClass, hasRowEndTablet).Add(rowFromEndTabletClass, hasRowFromEndTablet).Add(rowSpanTabletClass, hasRowSpanTablet).Add(colStartTabletOnlyClass, hasColStartTabletOnly).Add(colEndTabletOnlyClass, hasColEndTabletOnly).Add(colFromEndTabletOnlyClass, hasColFromEndTabletOnly).Add(colSpanTabletOnlyClass, hasColSpanTabletOnly).Add(rowStartTabletOnlyClass, hasRowStartTabletOnly).Add(rowEndTabletOnlyClass, hasRowEndTabletOnly).Add(rowFromEndTabletOnlyClass, hasRowFromEndTabletOnly).Add(rowSpanTabletOnlyClass, hasRowSpanTabletOnly).Add(colStartDesktopClass, hasColStartDesktop).Add(colEndDesktopClass, hasColEndDesktop).Add(colFromEndDesktopClass, hasColFromEndDesktop).Add(colSpanDesktopClass, hasColSpanDesktop).Add(rowStartDesktopClass, hasRowStartDesktop).Add(rowEndDesktopClass, hasRowEndDesktop).Add(rowFromEndDesktopClass, hasRowFromEndDesktop).Add(rowSpanDesktopClass, hasRowSpanDesktop).Add(colStartDesktopOnlyClass, hasColStartDesktopOnly).Add(colEndDesktopOnlyClass, hasColEndDesktopOnly).Add(colFromEndDesktopOnlyClass, hasColFromEndDesktopOnly).Add(colSpanDesktopOnlyClass, hasColSpanDesktopOnly).Add(rowStartDesktopOnlyClass, hasRowStartDesktopOnly).Add(rowEndDesktopOnlyClass, hasRowEndDesktopOnly).Add(rowFromEndDesktopOnlyClass, hasRowFromEndDesktopOnly).Add(rowSpanDesktopOnlyClass, hasRowSpanDesktopOnly).Add(colStartWidescreenClass, hasColStartWidescreen).Add(colEndWidescreenClass, hasColEndWidescreen).Add(colFromEndWidescreenClass, hasColFromEndWidescreen).Add(colSpanWidescreenClass, hasColSpanWidescreen).Add(rowStartWidescreenClass, hasRowStartWidescreen).Add(rowEndWidescreenClass, hasRowEndWidescreen).Add(rowFromEndWidescreenClass, hasRowFromEndWidescreen).Add(rowSpanWidescreenClass, hasRowSpanWidescreen).Add(colStartWidescreenOnlyClass, hasColStartWidescreenOnly).Add(colEndWidescreenOnlyClass, hasColEndWidescreenOnly).Add(colFromEndWidescreenOnlyClass, hasColFromEndWidescreenOnly).Add(colSpanWidescreenOnlyClass, hasColSpanWidescreenOnly).Add(rowStartWidescreenOnlyClass, hasRowStartWidescreenOnly).Add(rowEndWidescreenOnlyClass, hasRowEndWidescreenOnly).Add(rowFromEndWidescreenOnlyClass, hasRowFromEndWidescreenOnly).Add(rowSpanWidescreenOnlyClass, hasRowSpanWidescreenOnly).Add(colStartFullHDClass, hasColStartFullHD).Add(colEndFullHDClass, hasColEndFullHD).Add(colFromEndFullHDClass, hasColFromEndFullHD).Add(colSpanFullHDClass, hasColSpanFullHD).Add(rowStartFullHDClass, hasRowStartFullHD).Add(rowEndFullHDClass, hasRowEndFullHD).Add(rowFromEndFullHDClass, hasRowFromEndFullHD).Add(rowSpanFullHDClass, hasRowSpanFullHD).AddAll(p.Class).String()}
 			templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var11...)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err

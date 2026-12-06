@@ -11,7 +11,7 @@ import templruntime "github.com/a-h/templ/runtime"
 
 import (
 	propsutil "github.com/alexferl/templaui/internal/props"
-	"strings"
+	style "github.com/alexferl/templaui/internal/style"
 )
 
 // DivProps defines properties for HTML div elements.
@@ -79,7 +79,7 @@ func Div(props ...DivProps) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var3 = []any{strings.Join(p.Class, " ")}
+				var templ_7745c5c3_Var3 = []any{style.New().AddAll(p.Class).String()}
 				templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var3...)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err

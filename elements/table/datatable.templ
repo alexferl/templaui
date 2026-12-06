@@ -1,6 +1,8 @@
 package table
 
 import (
+	"fmt"
+
 	propsutil "github.com/alexferl/templaui/internal/props"
 	style "github.com/alexferl/templaui/internal/style"
 )
@@ -8,7 +10,8 @@ import (
 // Column describes one column of a DataTable.
 //
 // Header is rendered in the table head. Render produces the cell content
-// for a given row; when nil, the row value itself is rendered as text.
+// for a given row; when nil, the row value is rendered as text with
+// fmt.Sprint.
 type Column[T any] struct {
 	// Column header text
 	Header string
@@ -62,10 +65,11 @@ type DataTableProps[T any] struct {
 // DataTable renders a full Bulma table from typed rows and columns.
 //
 // Each cell is produced by the column's Render function. When Render is
-// nil the row value is rendered as text, which requires T to be a
-// stringable type. For custom cell rendering, wrap the table in
-// table.Container for responsive horizontal scrolling.
-templ DataTable[T ~string | ~int | ~uint | ~int64 | ~uint64 | ~float64 | ~bool](props ...DataTableProps[T]) {
+// nil the row value is rendered with fmt.Sprint, which covers stringable
+// types and any type with a String method. Use Render for cells that need
+// markup. For responsive horizontal scrolling, wrap the table in
+// table.Container.
+templ DataTable[T any](props ...DataTableProps[T]) {
 	{{ p := propsutil.First(props...) }}
 	<table
 		if p.ID != "" {
@@ -94,7 +98,7 @@ templ DataTable[T ~string | ~int | ~uint | ~int64 | ~uint64 | ~float64 | ~bool](
 							if column.Render != nil {
 								@column.Render(row)
 							} else {
-								{ row }
+								{ fmt.Sprint(row) }
 							}
 						</td>
 					}

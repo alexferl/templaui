@@ -98,7 +98,7 @@ func TestPaginationPrevious(t *testing.T) {
 		{
 			name:   "With disabled state",
 			props:  PaginationPreviousProps{IsDisabled: true},
-			expect: `<a class="pagination-previous" disabled></a>`,
+			expect: `<a class="pagination-previous is-disabled" aria-disabled="true" tabindex="-1"></a>`,
 		},
 		{
 			name: "All fields combined",
@@ -108,7 +108,7 @@ func TestPaginationPrevious(t *testing.T) {
 				IsDisabled: true,
 				Attributes: templ.Attributes{"data-action": "prev"},
 			},
-			expect: `<a id="main-prev" class="pagination-previous custom" disabled data-action="prev"></a>`,
+			expect: `<a id="main-prev" class="pagination-previous is-disabled custom" aria-disabled="true" tabindex="-1" data-action="prev"></a>`,
 		},
 	}
 
@@ -146,7 +146,7 @@ func TestPaginationNext(t *testing.T) {
 		{
 			name:   "With disabled state",
 			props:  PaginationNextProps{IsDisabled: true},
-			expect: `<a class="pagination-next" disabled></a>`,
+			expect: `<a class="pagination-next is-disabled" aria-disabled="true" tabindex="-1"></a>`,
 		},
 		{
 			name: "All fields combined",
@@ -156,7 +156,7 @@ func TestPaginationNext(t *testing.T) {
 				IsDisabled: true,
 				Attributes: templ.Attributes{"data-action": "next"},
 			},
-			expect: `<a id="main-next" class="pagination-next custom" disabled data-action="next"></a>`,
+			expect: `<a id="main-next" class="pagination-next is-disabled custom" aria-disabled="true" tabindex="-1" data-action="next"></a>`,
 		},
 	}
 
