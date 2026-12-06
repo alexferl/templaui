@@ -81,7 +81,7 @@ func writeStatic(dir string, pages map[string]templ.Component) error {
 			return fmt.Errorf("create %s: %w", file, err)
 		}
 		if err := page.Render(context.Background(), f); err != nil {
-			f.Close()
+			_ = f.Close()
 			return fmt.Errorf("render %s: %w", path, err)
 		}
 		if err := f.Close(); err != nil {
