@@ -82,7 +82,7 @@ type InputProps struct {
 	Disabled bool
 
 	// Make input read-only (visible but not editable)
-	Readonly bool
+	ReadOnly bool
 
 	// Mark input as required for form validation
 	Required bool
@@ -359,7 +359,7 @@ func Input(props ...InputProps) templ.Component {
 					return templ_7745c5c3_Err
 				}
 			}
-			if p.Readonly {
+			if p.ReadOnly {
 				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, " readonly")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err

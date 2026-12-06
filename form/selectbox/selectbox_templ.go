@@ -207,7 +207,7 @@ type SelectElementProps struct {
 	Multiple bool
 
 	// Number of visible options (for multiple selects)
-	Size int
+	VisibleOptions int
 
 	// Disable select interaction
 	Disabled bool
@@ -293,15 +293,15 @@ func SelectElement(props ...SelectElementProps) templ.Component {
 					return templ_7745c5c3_Err
 				}
 			}
-			if p.Size > 0 {
+			if p.VisibleOptions > 0 {
 				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, " size=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var8 string
-				templ_7745c5c3_Var8, templ_7745c5c3_Err = templruntime.NewAttributeExpression(strconv.Itoa(p.Size)).Resolve(ctx)
+				templ_7745c5c3_Var8, templ_7745c5c3_Err = templruntime.NewAttributeExpression(strconv.Itoa(p.VisibleOptions)).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `form/selectbox/selectbox.templ`, Line: 144, Col: 30}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `form/selectbox/selectbox.templ`, Line: 144, Col: 40}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var8)
 				if templ_7745c5c3_Err != nil {

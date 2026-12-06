@@ -98,6 +98,9 @@ type scan struct {
 	// Inputs to grid.formatCellClass.
 	cellPrefixes map[string]struct{}
 	cellSuffixes map[string]struct{}
+
+	// Values of columns.Gap.
+	gapValues map[string]struct{}
 }
 
 func newScan() *scan {
@@ -109,6 +112,7 @@ func newScan() *scan {
 		gapSuffixes:  make(map[string]struct{}),
 		cellPrefixes: make(map[string]struct{}),
 		cellSuffixes: make(map[string]struct{}),
+		gapValues:    make(map[string]struct{}),
 	}
 }
 
@@ -192,6 +196,11 @@ func (s *scan) collectFile(t *testing.T, path string) {
 						s.columnSizes[value] = struct{}{}
 						continue
 					}
+					if isColumns && typeName.Name == "Gap" {
+						// Gap values are suffixes for formatGapClass.
+						s.gapValues[value] = struct{}{}
+						continue
+					}
 					s.addClass(value)
 				}
 			}
@@ -262,10 +271,10 @@ func (s *scan) expandDynamicClasses() {
 		}
 	}
 
-	// formatGapClass accepts 0..8 and prefixes with is-.
-	for gap := 0; gap <= 8; gap++ {
+	// formatGapClass prefixes each gap value with is-.
+	for gap := range s.gapValues {
 		for suffix := range s.gapSuffixes {
-			class := "is-" + strconv.Itoa(gap)
+			class := "is-" + gap
 			if suffix != "" {
 				class += "-" + suffix
 			}

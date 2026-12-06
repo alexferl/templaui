@@ -113,7 +113,7 @@ func TestSelectElement(t *testing.T) {
 		},
 		{
 			name:   "With size",
-			props:  SelectElementProps{Size: 5},
+			props:  SelectElementProps{VisibleOptions: 5},
 			expect: `<select size="5" class=""></select>`,
 		},
 		{

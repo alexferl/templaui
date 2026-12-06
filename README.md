@@ -130,14 +130,9 @@ Packages with additional scales (`columns`, `title`, `image`, `paragraph`,
 })
 ```
 
-Automatic dark mode via the browser's `prefers-color-scheme`:
-
-```templ
-@templaui.Document(templaui.DocumentProps{
-    Title:        "My App",
-    AutoDarkMode: true,
-})
-```
+Documents follow the browser's `prefers-color-scheme` preference when
+`DataTheme` is empty. Set `DataTheme` to `"light"` or `"dark"` to force a
+scheme.
 
 Override Bulma's CSS variables with `Theme`, passed as head content so it is
 emitted after Bulma's stylesheet:
@@ -146,7 +141,7 @@ emitted after Bulma's stylesheet:
 @templaui.Document(
     templaui.DocumentProps{Title: "My App"},
     templaui.Theme(templaui.ThemeProps{
-        Primary:    templaui.Hex("#00d1b2"),
+        Primary:    templaui.MustHex("#00d1b2"),
         Radius:     "0.5rem",
         FontFamily: "Inter, sans-serif",
     }),
@@ -179,7 +174,7 @@ When using a fixed navbar, offset the page content on the body:
 
 ```templ
 @templaui.Document(templaui.DocumentProps{
-    BodyClass: string(helpers.HasNavbarFixedTop),
+    BodyClass: []string{string(helpers.HasNavbarFixedTop)},
 })
 ```
 
@@ -192,7 +187,7 @@ JavaScript needed to do it. It is opt-in, emitted through templ's
 ```templ
 @navbar.Navbar() {
     @navbar.NavbarBrand() {
-        @navbar.NavbarBurger(navbar.NavbarBurgerProps{Interactive: true})
+        @navbar.NavbarBurger(navbar.NavbarBurgerProps{IsInteractive: true})
     }
     @navbar.NavbarMenu(navbar.NavbarMenuProps{ID: "navbar-menu"}) {
         // items
@@ -200,21 +195,21 @@ JavaScript needed to do it. It is opt-in, emitted through templ's
 }
 ```
 
-The same `Interactive` and `TargetID` options are available on
+The same `IsInteractive` and `TargetID` options are available on
 `navbar.NavbarBurger` (toggles the menu), `dropdown.DropdownTrigger`
 (toggles the dropdown), `modal.ModalClose` (closes the modal) and
 `file.File` (mirrors selected file names into a `file.FileName`).
 
 `navbar.NavbarBurger` and `dropdown.DropdownTrigger` also close their menu
-on an item click, a click outside, or Escape. Set `Interactive` on
+on an item click, a click outside, or Escape. Set `IsInteractive` on
 `modal.Modal` itself to close it on background click or Escape and restore
 focus to whatever was focused when it opened:
 
 ```templ
-@modal.Modal(modal.ModalProps{ID: "my-modal", Interactive: true}) {
+@modal.Modal(modal.ModalProps{ID: "my-modal", IsInteractive: true}) {
     @modal.ModalBackground()
     @modal.ModalContent() { // ... }
-    @modal.ModalClose(modal.ModalCloseProps{Interactive: true, TargetID: "my-modal"})
+    @modal.ModalClose(modal.ModalCloseProps{IsInteractive: true, TargetID: "my-modal"})
 }
 ```
 
@@ -240,7 +235,7 @@ Components render the semantics their markup can carry:
   `aria-expanded` in sync for dropdowns and navbar burgers. Navbar links
   expose `aria-expanded` from their `IsActive` state.
 - `modal.Modal` renders `role="dialog"` and `aria-modal="true"`; set
-  `AriaLabel` or `AriaLabelledBy` to name the dialog. With `Interactive`,
+  `AriaLabel` or `AriaLabelledBy` to name the dialog. With `IsInteractive`,
   it moves focus inside, traps Tab, closes on Escape, and restores focus.
 - `delete.Delete` and `modal.ModalClose` default to the accessible labels
   "Delete" and "Close"; override them with `AriaLabel`.
@@ -274,3 +269,10 @@ typed slice and an optional custom renderer:
 When `Render` is nil, the row/item value is rendered as text, so `T` must be
 a stringable type (`~string`, `~int`, `~uint`, `~int64`, `~uint64`,
 `~float64`, `~bool`). Use `Render` for anything else.
+
+## Versioning
+
+TemplaUI follows semantic versioning. Before v1.0, minor releases may include
+breaking API changes. From v1.0 onward, exported API will remain compatible
+within the major version; deprecated symbols will be kept for at least one
+minor release before removal.

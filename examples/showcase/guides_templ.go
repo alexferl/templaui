@@ -173,7 +173,7 @@ func GettingStartedPage() templ.Component {
 					}()
 				}
 				ctx = templ.InitializeContext(ctx)
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<div class=\"content\"><p>Every component takes optional props variadically: <code>Button(props ...ButtonProps)</code>. Calling it with no props uses a usable zero value, so both forms work:</p></div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<div class=\"content\"><p>Most components take optional props variadically: <code>Button(props ...ButtonProps)</code>. Calling one with no props uses a usable zero value, so both forms work. Document, Head and HTML instead take a required props value because their variadic slot carries head content.</p></div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -206,7 +206,7 @@ func GettingStartedPage() templ.Component {
 					}()
 				}
 				ctx = templ.InitializeContext(ctx)
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<div class=\"content\"><p>One component can render more than one element. <code>button.Kind</code> selects it explicitly; <code>IsAnchor</code> and <code>IsInput</code> remain as deprecated aliases.</p></div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<div class=\"content\"><p>One component can render more than one element. <code>button.Kind</code> selects it explicitly.</p></div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -413,7 +413,7 @@ func ThemingPage() templ.Component {
 				}
 				templ_7745c5c3_Err = templaui.Theme(templaui.ThemeProps{
 					Selector: "#theme-demo",
-					Primary:  templaui.Hex("#ff3860"),
+					Primary:  templaui.MustHex("#ff3860"),
 				}).Render(ctx, templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
@@ -546,7 +546,7 @@ func InteractivityPage() templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "<div class=\"content\"><p>Bulma is CSS-only. Components render working markup by default, and add a small script only when you set an <code>Interactive</code> option. TemplaUI's scripts are templ <code>ComponentScript</code> values, so templ deduplicates them per page and applies your CSP nonce.</p></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "<div class=\"content\"><p>Bulma is CSS-only. Components render working markup by default, and add a small script only when you set an <code>IsInteractive</code> option. TemplaUI's scripts are templ <code>ComponentScript</code> values, so templ deduplicates them per page and applies your CSP nonce.</p></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -611,8 +611,8 @@ func InteractivityPage() templ.Component {
 						return nil
 					})
 					templ_7745c5c3_Err = dropdown.DropdownTrigger(dropdown.DropdownTriggerProps{
-						Interactive: true,
-						TargetID:    "docs-dropdown",
+						IsInteractive: true,
+						TargetID:      "docs-dropdown",
 					}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var25), templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
@@ -855,7 +855,7 @@ func InteractivityPage() templ.Component {
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = modal.ModalClose(modal.ModalCloseProps{Interactive: true, TargetID: "docs-modal"}).Render(ctx, templ_7745c5c3_Buffer)
+					templ_7745c5c3_Err = modal.ModalClose(modal.ModalCloseProps{IsInteractive: true, TargetID: "docs-modal"}).Render(ctx, templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -863,7 +863,7 @@ func InteractivityPage() templ.Component {
 				})
 				templ_7745c5c3_Err = modal.Modal(modal.ModalProps{
 					ID:             "docs-modal",
-					Interactive:    true,
+					IsInteractive:  true,
 					AriaLabelledBy: "docs-modal-title",
 				}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var34), templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
@@ -1008,10 +1008,10 @@ func InteractivityPage() templ.Component {
 					return nil
 				})
 				templ_7745c5c3_Err = file.File(file.FileProps{
-					ID:          "docs-file",
-					HasName:     true,
-					Interactive: true,
-					TargetID:    "docs-file-name",
+					ID:            "docs-file",
+					HasName:       true,
+					IsInteractive: true,
+					TargetID:      "docs-file-name",
 				}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var38), templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
@@ -1021,7 +1021,7 @@ func InteractivityPage() templ.Component {
 			templ_7745c5c3_Err = Demo(DemoProps{Title: "File upload", Code: `@file.File(file.FileProps{
 	ID:          "upload",
 	HasName:     true,
-	Interactive: true,
+	IsInteractive: true,
 	TargetID:    "upload-name",
 }) {
 	// FileLabel, FileInput, FileCTA, FileIcon, FileText, FileName
@@ -1041,7 +1041,7 @@ func InteractivityPage() templ.Component {
 					}()
 				}
 				ctx = templ.InitializeContext(ctx)
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 34, "<div class=\"content\"><p>The navbar at the top of this page uses <code>NavbarBurger(Interactive: true)</code>. On mobile it opens the menu and keeps <code>aria-expanded</code> in sync. The menu closes when a link is clicked, when clicking outside, or on Escape.</p></div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 34, "<div class=\"content\"><p>The navbar at the top of this page uses <code>NavbarBurger(IsInteractive: true)</code>. On mobile it opens the menu and keeps <code>aria-expanded</code> in sync. The menu closes when a link is clicked, when clicking outside, or on Escape.</p></div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -1148,7 +1148,7 @@ func AccessibilityPage() templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 37, "<div class=\"content\"><p>Components render the semantics their markup can carry. Explicit attributes passed through <code>Attributes</code> always win and are never emitted twice.</p><ul><li>Breadcrumb and pagination label their navigation landmarks; navbar, menu and modal accept <code>AriaLabel</code>.</li><li><code>dropdown.DropdownButton</code> renders <code>aria-haspopup</code>, <code>aria-expanded</code> and <code>aria-controls</code>, and the dropdown script keeps the state current.</li><li><code>modal.Modal</code> renders <code>role=\"dialog\"</code> and <code>aria-modal=\"true\"</code>. Set <code>AriaLabel</code> or <code>AriaLabelledBy</code> to name it.</li><li><code>delete.Delete</code> and <code>modal.ModalClose</code> default to \"Delete\" and \"Close\" labels.</li><li>Icons and skeleton placeholders are hidden from screen readers unless you give an icon a label.</li><li>Loading buttons set <code>aria-busy</code>; file name outputs are live regions.</li></ul><p>With <code>Interactive</code>, a modal moves focus into the dialog, traps Tab, closes on Escape and restores focus to the element that opened it.</p></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 37, "<div class=\"content\"><p>Components render the semantics their markup can carry. Explicit attributes passed through <code>Attributes</code> always win and are never emitted twice.</p><ul><li>Breadcrumb and pagination label their navigation landmarks; navbar, menu and modal accept <code>AriaLabel</code>.</li><li><code>dropdown.DropdownButton</code> renders <code>aria-haspopup</code>, <code>aria-expanded</code> and <code>aria-controls</code>, and the dropdown script keeps the state current.</li><li><code>modal.Modal</code> renders <code>role=\"dialog\"</code> and <code>aria-modal=\"true\"</code>. Set <code>AriaLabel</code> or <code>AriaLabelledBy</code> to name it.</li><li><code>delete.Delete</code> and <code>modal.ModalClose</code> default to \"Delete\" and \"Close\" labels.</li><li>Icons and skeleton placeholders are hidden from screen readers unless you give an icon a label.</li><li>Loading buttons set <code>aria-busy</code>; file name outputs are live regions.</li></ul><p>With <code>IsInteractive</code>, a modal moves focus into the dialog, traps Tab, closes on Escape and restores focus to the element that opened it.</p></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

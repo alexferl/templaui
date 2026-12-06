@@ -56,7 +56,7 @@ type ModalProps struct {
 
 	// Enable closing on background click or Escape, trap focus inside the
 	// dialog, and restore focus when it closes. Requires ID.
-	Interactive bool
+	IsInteractive bool
 }
 
 // Modal renders overlay dialog containers.
@@ -202,7 +202,7 @@ func Modal(props ...ModalProps) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		if p.Interactive && p.ID != "" {
+		if p.IsInteractive && p.ID != "" {
 			templ_7745c5c3_Err = interactive.ModalScript(p.ID).Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
@@ -469,9 +469,9 @@ type ModalCloseProps struct {
 	Attributes templ.Attributes
 	// Render an onclick handler that removes the is-active class from the
 	// modal with TargetID.
-	Interactive bool
+	IsInteractive bool
 
-	// ID of the modal to close when Interactive is set.
+	// ID of the modal to close when IsInteractive is set.
 	TargetID string
 }
 
@@ -527,7 +527,7 @@ func ModalClose(props ...ModalCloseProps) templ.Component {
 					return templ_7745c5c3_Err
 				}
 			}
-			if p.Interactive && p.TargetID != "" {
+			if p.IsInteractive && p.TargetID != "" {
 				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, " onclick=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err

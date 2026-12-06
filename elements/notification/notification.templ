@@ -53,18 +53,25 @@ type NotificationProps struct {
 
 templ Notification(props ...NotificationProps) {
 	{{ p := propsutil.First(props...) }}
+	{{ role := "" }}
+	{{if !propsutil.Has(p.Attributes, "role") {
+	role = p.Role
+	if role == "" {
+		role = "alert"
+	}
+}
+	}}
+	{{ label := propsutil.ARIAValue(p.AriaLabel, p.Attributes, "aria-label", "") }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
 		class={ style.New("notification").Add(p.Color, p.Color != "").Add(p.Variant, p.Variant != "").Add("is-skeleton", p.IsSkeleton).AddAll(p.Class).String() }
-		if p.Role != "" {
-			role={ p.Role }
-		} else {
-			role="alert"
+		if role != "" {
+			role={ role }
 		}
-		if p.AriaLabel != "" {
-			aria-label={ p.AriaLabel }
+		if label != "" {
+			aria-label={ label }
 		}
 		{ p.Attributes... }
 	>

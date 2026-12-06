@@ -34,18 +34,21 @@ type LoaderProps struct {
 // for accessibility and screen reader support.
 templ Loader(props ...LoaderProps) {
 	{{ p := propsutil.First(props...) }}
+	{{ label := propsutil.ARIAValue(p.AriaLabel, p.Attributes, "aria-label", "Loading") }}
 	<div
 		if p.ID != "" {
 			id={ p.ID }
 		}
 		class={ style.New("loader").AddAll(p.Class).String() }
-		role="status"
-		if p.AriaLabel != "" {
-			aria-label={ p.AriaLabel }
-		} else {
-			aria-label="Loading"
+		if !propsutil.Has(p.Attributes, "role") {
+			role="status"
 		}
-		aria-live="polite"
+		if label != "" {
+			aria-label={ label }
+		}
+		if !propsutil.Has(p.Attributes, "aria-live") {
+			aria-live="polite"
+		}
 		{ p.Attributes... }
 	></div>
 }

@@ -113,7 +113,7 @@ type SelectElementProps struct {
 	Multiple bool
 
 	// Number of visible options (for multiple selects)
-	Size int
+	VisibleOptions int
 
 	// Disable select interaction
 	Disabled bool
@@ -140,8 +140,8 @@ templ SelectElement(props ...SelectElementProps) {
 		if p.Multiple {
 			multiple
 		}
-		if p.Size > 0 {
-			size={ strconv.Itoa(p.Size) }
+		if p.VisibleOptions > 0 {
+			size={ strconv.Itoa(p.VisibleOptions) }
 		}
 		if p.Disabled {
 			disabled

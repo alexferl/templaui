@@ -17,7 +17,7 @@ import propsutil "github.com/alexferl/templaui/internal/props"
 // stylesheet:
 //
 //	@templaui.Document(templaui.DocumentProps{Title: "My App"}, templaui.Theme(templaui.ThemeProps{
-//		Primary:     templaui.Hex("#00d1b2"),
+//		Primary:     templaui.MustHex("#00d1b2"),
 //		Radius:      "0.5rem",
 //		FontFamily:  "Inter, sans-serif",
 //	})) {

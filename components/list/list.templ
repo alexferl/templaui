@@ -5,8 +5,8 @@ import (
 	style "github.com/alexferl/templaui/internal/style"
 )
 
-// ItemProps defines configuration for a single generic list item.
-type ItemProps struct {
+// ListItemProps defines configuration for a single generic list item.
+type ListItemProps struct {
 	// Optional HTML id attribute for the list item
 	ID string
 
@@ -20,7 +20,7 @@ type ItemProps struct {
 // ListItem renders one <li> element.
 //
 // It is the building block for custom markup inside a List.
-templ ListItem(props ...ItemProps) {
+templ ListItem(props ...ListItemProps) {
 	{{ p := propsutil.First(props...) }}
 	<li
 		if p.ID != "" {

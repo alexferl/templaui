@@ -1,6 +1,11 @@
 package anchor
 
-import "strings"
+import (
+	"net/url"
+	"strings"
+
+	propsutil "github.com/alexferl/templaui/internal/props"
+)
 
 // Target represents HTML anchor target attribute values
 type Target string
@@ -70,41 +75,42 @@ type AnchorProps struct {
 // Anchor generates HTML anchor elements with proper security and accessibility features.
 // Automatically adds security attributes for external links and supports Bulma styling.
 // Provides semantic link relationships and proper accessibility attributes.
-templ Anchor(props AnchorProps) {
+templ Anchor(props ...AnchorProps) {
+	{{ p := propsutil.First(props...) }}
 	// Build class string only if we have classes to add
 	{{ var classes []string }}
-	{{if props.TextColor != "" {
-	classes = append(classes, string(props.TextColor))
+	{{if p.TextColor != "" {
+	classes = append(classes, string(p.TextColor))
 }
 	}}
-	{{if len(props.Class) > 0 {
-	classes = append(classes, props.Class...)
+	{{if len(p.Class) > 0 {
+	classes = append(classes, p.Class...)
 }
 	}}
 	<a
-		href={ templ.SafeURL(props.Href) }
-		if props.ID != "" {
-			id={ props.ID }
+		href={ templ.SafeURL(p.Href) }
+		if p.ID != "" {
+			id={ p.ID }
 		}
-		if props.Target != "" {
-			target={ string(props.Target) }
+		if p.Target != "" {
+			target={ string(p.Target) }
 		}
-		if len(props.Rel) > 0 {
-			rel={ strings.Join(convertRelSlice(props.Rel), " ") }
+		if len(p.Rel) > 0 {
+			rel={ strings.Join(convertRelSlice(p.Rel), " ") }
 		}
-		if props.Title != "" {
-			title={ props.Title }
+		if p.Title != "" {
+			title={ p.Title }
 		}
-		if props.AriaLabel != "" {
-			aria-label={ props.AriaLabel }
+		if p.AriaLabel != "" {
+			aria-label={ p.AriaLabel }
 		}
-		if props.Download != "" {
-			download={ props.Download }
+		if p.Download != "" {
+			download={ p.Download }
 		}
 		if len(classes) > 0 {
 			class={ strings.Join(classes, " ") }
 		}
-		{ props.Attributes... }
+		{ p.Attributes... }
 	>
 		{ children... }
 	</a>
@@ -119,49 +125,93 @@ func convertRelSlice(rels []Rel) []string {
 	return result
 }
 
-// ExternalLink is a convenience function for external links with security attributes.
-// Automatically adds target="_blank" and security rel attributes.
-templ ExternalLink(href, text string) {
+// ExternalLinkProps defines properties for external links.
+type ExternalLinkProps struct {
+	// URL to link to
+	Href string
+	// Optional HTML id attribute
+	ID string
+	// List of additional CSS classes to apply
+	Class []string
+	// Additional arbitrary HTML attributes
+	Attributes templ.Attributes
+	// Accessible label for icon-only or ambiguous links
+	AriaLabel string
+	// Title attribute for accessibility and tooltips
+	Title string
+}
+
+// ExternalLink renders an external link with target="_blank" and safe rel
+// attributes. Link text is provided as children.
+templ ExternalLink(props ...ExternalLinkProps) {
+	{{ p := propsutil.First(props...) }}
 	@Anchor(AnchorProps{
-		Href:   href,
-		Target: TargetBlank,
-		Rel:    []Rel{RelNoopener, RelNoreferrer},
+		Href:       p.Href,
+		ID:         p.ID,
+		Class:      p.Class,
+		Attributes: p.Attributes,
+		Target:     TargetBlank,
+		Rel:        []Rel{RelNoopener, RelNoreferrer},
+		AriaLabel:  p.AriaLabel,
+		Title:      p.Title,
 	}) {
-		{ text }
+		{ children... }
 	}
 }
 
-// ExternalLinkWithLabel is a convenience function for external links with aria-label.
-// Useful for icon-only links or when the link text needs additional context.
-templ ExternalLinkWithLabel(href, text, ariaLabel string) {
+// EmailLinkProps defines properties for mailto links.
+type EmailLinkProps struct {
+	// Recipient email address
+	Email string
+	// Optional subject line
+	Subject string
+	// Optional body text
+	Body string
+	// Optional HTML id attribute
+	ID string
+	// List of additional CSS classes to apply
+	Class []string
+	// Additional arbitrary HTML attributes
+	Attributes templ.Attributes
+	// Accessible label for icon-only or ambiguous links
+	AriaLabel string
+	// Title attribute for accessibility and tooltips
+	Title string
+}
+
+// EmailLink renders a mailto link with an optional subject and body. Link
+// text is provided as children.
+templ EmailLink(props ...EmailLinkProps) {
+	{{ p := propsutil.First(props...) }}
 	@Anchor(AnchorProps{
-		Href:      href,
-		Target:    TargetBlank,
-		Rel:       []Rel{RelNoopener, RelNoreferrer},
-		AriaLabel: ariaLabel,
+		Href:       mailtoHref(p.Email, p.Subject, p.Body),
+		ID:         p.ID,
+		Class:      p.Class,
+		Attributes: p.Attributes,
+		AriaLabel:  p.AriaLabel,
+		Title:      p.Title,
 	}) {
-		{ text }
+		{ children... }
 	}
 }
 
-// EmailLink is a convenience function for mailto links.
-// Generates proper mailto URLs with optional subject and body.
-templ EmailLink(email, subject, body, text string) {
-	{{ href := "mailto:" + email }}
-	{{if subject != "" || body != "" {
-	href += "?"
+// mailtoHref builds a mailto: URL. Subject and body are percent-encoded, with
+// spaces as %20 rather than + as expected by mail clients.
+func mailtoHref(email, subject, body string) string {
+	href := "mailto:" + email
+	var params []string
 	if subject != "" {
-		href += "subject=" + subject
-	}
-	if subject != "" && body != "" {
-		href += "&"
+		params = append(params, "subject="+encodeMailtoValue(subject))
 	}
 	if body != "" {
-		href += "body=" + body
+		params = append(params, "body="+encodeMailtoValue(body))
 	}
+	if len(params) > 0 {
+		href += "?" + strings.Join(params, "&")
+	}
+	return href
 }
-	}}
-	@Anchor(AnchorProps{Href: href}) {
-		{ text }
-	}
+
+func encodeMailtoValue(value string) string {
+	return strings.ReplaceAll(url.QueryEscape(value), "+", "%20")
 }

@@ -190,7 +190,7 @@ func Page(props PageProps) templ.Component {
 			Description: props.Description,
 			NoFavicon:   true,
 		}, templaui.Theme(templaui.ThemeProps{
-			Primary:    templaui.Hex("#00d1b2"),
+			Primary:    templaui.MustHex("#00d1b2"),
 			Radius:     "0.5rem",
 			FontFamily: "Inter, system-ui, -apple-system, sans-serif",
 		}), DocsHead()).Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
@@ -333,7 +333,7 @@ func SiteNavbar(active string) templ.Component {
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = navbar.NavbarBurger(navbar.NavbarBurgerProps{Interactive: true}).Render(ctx, templ_7745c5c3_Buffer)
+					templ_7745c5c3_Err = navbar.NavbarBurger(navbar.NavbarBurgerProps{IsInteractive: true}).Render(ctx, templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}

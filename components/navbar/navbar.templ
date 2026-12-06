@@ -117,15 +117,18 @@ type NavbarProps struct {
 // site navigation with proper accessibility attributes.
 templ Navbar(props ...NavbarProps) {
 	{{ p := propsutil.First(props...) }}
+	{{ label := propsutil.ARIAValue(p.AriaLabel, p.Attributes, "aria-label", "") }}
 	<nav
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		if p.AriaLabel != "" {
-			aria-label={ p.AriaLabel }
+		if label != "" {
+			aria-label={ label }
 		}
 		class={ style.New("navbar").Add(p.Color, p.Color != "").Add(p.Fixed, p.Fixed != "").Add(p.FixedResponsive, p.FixedResponsive != "").Add(p.DropdownDirection, p.DropdownDirection != "").Add("is-spaced", p.IsSpaced).Add("has-shadow", p.HasShadow).Add("is-boxed", p.IsBoxed).Add("is-transparent", p.IsTransparent).Add("is-right", p.IsRight).Add("is-active", p.IsActive).Add("is-expanded", p.IsExpanded).Add("is-hoverable", p.IsHoverable).Add("is-selected", p.IsSelected).AddAll(p.Class).String() }
-		role="navigation"
+		if !propsutil.Has(p.Attributes, "role") {
+			role="navigation"
+		}
 		{ p.Attributes... }
 	>
 		{ children... }
@@ -189,9 +192,9 @@ type NavbarBurgerProps struct {
 	// Render an onclick handler that toggles the is-active class on the
 	// menu with TargetID and closes it on item click, outside click, or
 	// Escape. Requires TargetID.
-	Interactive bool
+	IsInteractive bool
 
-	// ID of the navbar menu to toggle when Interactive is set.
+	// ID of the navbar menu to toggle when IsInteractive is set.
 	// Defaults to "navbar-menu".
 	TargetID string
 }
@@ -213,7 +216,7 @@ templ NavbarBurger(props ...NavbarBurgerProps) {
 		if p.ID != "" {
 			id={ p.ID }
 		}
-		if p.Interactive {
+		if p.IsInteractive {
 			onclick={ interactive.NavbarScript(target) }
 		}
 		class={ style.New("navbar-burger").Add("is-active", p.IsActive).AddAll(p.Class).String() }

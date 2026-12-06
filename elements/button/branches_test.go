@@ -17,8 +17,8 @@ func TestButtonIDPerElement(t *testing.T) {
 		expect string
 	}{
 		{"button", ButtonProps{ID: "b"}, `<button id="b" type="button" class="button"></button>`},
-		{"anchor", ButtonProps{ID: "a", IsAnchor: true}, `<a id="a" class="button"></a>`},
-		{"input", ButtonProps{ID: "i", IsInput: true}, `<input id="i" type="button" class="button">`},
+		{"anchor", ButtonProps{ID: "a", Kind: KindAnchor}, `<a id="a" class="button"></a>`},
+		{"input", ButtonProps{ID: "i", Kind: KindInput}, `<input id="i" type="button" class="button">`},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -41,7 +41,7 @@ func TestButtonChildrenAndAttributes(t *testing.T) {
 		props ButtonProps
 	}{
 		{"button", ButtonProps{}},
-		{"anchor", ButtonProps{IsAnchor: true}},
+		{"anchor", ButtonProps{Kind: KindAnchor}},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			var buf strings.Builder

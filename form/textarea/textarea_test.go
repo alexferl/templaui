@@ -76,8 +76,8 @@ func TestTextarea(t *testing.T) {
 			expect: `<textarea disabled class="textarea"></textarea>`,
 		},
 		{
-			name:   "Readonly",
-			props:  TextareaProps{Readonly: true},
+			name:   "ReadOnly",
+			props:  TextareaProps{ReadOnly: true},
 			expect: `<textarea readonly class="textarea"></textarea>`,
 		},
 		{

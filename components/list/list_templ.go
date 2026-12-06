@@ -14,8 +14,8 @@ import (
 	style "github.com/alexferl/templaui/internal/style"
 )
 
-// ItemProps defines configuration for a single generic list item.
-type ItemProps struct {
+// ListItemProps defines configuration for a single generic list item.
+type ListItemProps struct {
 	// Optional HTML id attribute for the list item
 	ID string
 
@@ -29,7 +29,7 @@ type ItemProps struct {
 // ListItem renders one <li> element.
 //
 // It is the building block for custom markup inside a List.
-func ListItem(props ...ItemProps) templ.Component {
+func ListItem(props ...ListItemProps) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
 		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {

@@ -34,7 +34,7 @@ const documentSnippet = `@templaui.Document(templaui.DocumentProps{
 const themeSnippet = `@templaui.Document(
 	templaui.DocumentProps{Title: "My App"},
 	templaui.Theme(templaui.ThemeProps{
-		Primary:    templaui.Hex("#00d1b2"),
+		Primary:    templaui.MustHex("#00d1b2"),
 		Radius:     "0.5rem",
 		FontFamily: "Inter, sans-serif",
 		Variables:  map[string]string{"body-size": "1.1rem"},
@@ -50,7 +50,7 @@ const scopedThemeSnippet = `templaui.Theme(templaui.ThemeProps{
 
 const interactiveNavbarSnippet = `@navbar.Navbar(navbar.NavbarProps{AriaLabel: "Main navigation"}) {
 	@navbar.NavbarBrand() {
-		@navbar.NavbarBurger(navbar.NavbarBurgerProps{Interactive: true})
+		@navbar.NavbarBurger(navbar.NavbarBurgerProps{IsInteractive: true})
 	}
 	@navbar.NavbarMenu() {
 		// links
@@ -59,7 +59,7 @@ const interactiveNavbarSnippet = `@navbar.Navbar(navbar.NavbarProps{AriaLabel: "
 
 const dropdownSnippet = `@dropdown.Dropdown(dropdown.DropdownProps{ID: "actions"}) {
 	@dropdown.DropdownTrigger(dropdown.DropdownTriggerProps{
-		Interactive: true,
+		IsInteractive: true,
 		TargetID:    "actions",
 	}) {
 		@dropdown.DropdownButton(dropdown.DropdownButtonProps{
@@ -88,13 +88,13 @@ const modalSnippet = `@button.Button(button.ButtonProps{
 
 @modal.Modal(modal.ModalProps{
 	ID:             "confirm-modal",
-	Interactive:    true,
+	IsInteractive:    true,
 	AriaLabelledBy: "confirm-title",
 }) {
 	@modal.ModalBackground()
 	@modal.ModalContent() {
 		<p id="confirm-title" class="title is-4">Are you sure?</p>
-		@modal.ModalClose(modal.ModalCloseProps{TargetID: "confirm-modal", Interactive: true})
+		@modal.ModalClose(modal.ModalCloseProps{TargetID: "confirm-modal", IsInteractive: true})
 	}
 }`
 
@@ -113,7 +113,7 @@ const dataSnippet = `@table.DataTable(table.DataTableProps[string]{
 
 const accessibilitySnippet = `@modal.Modal(modal.ModalProps{
 	ID:             "confirm-modal",
-	Interactive:    true,
+	IsInteractive:    true,
 	AriaLabelledBy: "confirm-title",
 }) {
 	// role="dialog" aria-modal="true" and focus management are built in

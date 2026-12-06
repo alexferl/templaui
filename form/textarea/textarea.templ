@@ -64,7 +64,7 @@ type TextareaProps struct {
 	Disabled bool
 
 	// Make textarea read-only (visible but not editable)
-	Readonly bool
+	ReadOnly bool
 
 	// Mark textarea as required for form validation
 	Required bool
@@ -120,7 +120,7 @@ templ Textarea(props ...TextareaProps) {
 		if p.Disabled {
 			disabled
 		}
-		if p.Readonly {
+		if p.ReadOnly {
 			readonly
 		}
 		if p.Required {

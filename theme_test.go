@@ -10,12 +10,12 @@ import (
 
 func TestHSL(t *testing.T) {
 	c := HSL(-30, 150, -5)
-	if c.H != 330 || c.S != 100 || c.L != 0 {
+	if c.H() != 330 || c.S() != 100 || c.L() != 0 {
 		t.Errorf("HSL(-30, 150, -5) = %+v, want hue 330, saturation 100, lightness 0", c)
 	}
 
 	c = HSL(390, -1, 120)
-	if c.H != 30 || c.S != 0 || c.L != 100 {
+	if c.H() != 30 || c.S() != 0 || c.L() != 100 {
 		t.Errorf("HSL(390, -1, 120) = %+v, want hue 30, saturation 0, lightness 100", c)
 	}
 }
@@ -25,13 +25,13 @@ func TestParseHex(t *testing.T) {
 		input string
 		want  ThemeColor
 	}{
-		{"#ff0000", ThemeColor{H: 0, S: 100, L: 50}},
-		{"ff0000", ThemeColor{H: 0, S: 100, L: 50}},
-		{"#f00", ThemeColor{H: 0, S: 100, L: 50}},
-		{"#fff", ThemeColor{H: 0, S: 0, L: 100}},
-		{"#f0f", ThemeColor{H: 300, S: 100, L: 50}},
-		{"#00f", ThemeColor{H: 240, S: 100, L: 50}},
-		{"#00d1b2", ThemeColor{H: 171.1, S: 100, L: 41}},
+		{"#ff0000", ThemeColor{h: 0, s: 100, l: 50}},
+		{"ff0000", ThemeColor{h: 0, s: 100, l: 50}},
+		{"#f00", ThemeColor{h: 0, s: 100, l: 50}},
+		{"#fff", ThemeColor{h: 0, s: 0, l: 100}},
+		{"#f0f", ThemeColor{h: 300, s: 100, l: 50}},
+		{"#00f", ThemeColor{h: 240, s: 100, l: 50}},
+		{"#00d1b2", ThemeColor{h: 171.1, s: 100, l: 41}},
 	}
 
 	for _, tt := range tests {
@@ -40,7 +40,7 @@ func TestParseHex(t *testing.T) {
 			if err != nil {
 				t.Fatalf("ParseHex(%q): %v", tt.input, err)
 			}
-			if got.H != tt.want.H || got.S != tt.want.S || got.L != tt.want.L {
+			if got.h != tt.want.h || got.s != tt.want.s || got.l != tt.want.l {
 				t.Errorf("ParseHex(%q) = %+v, want %+v", tt.input, got, tt.want)
 			}
 			if !got.set {
@@ -58,13 +58,13 @@ func TestParseHexInvalid(t *testing.T) {
 	}
 }
 
-func TestHexPanics(t *testing.T) {
+func TestMustHexPanics(t *testing.T) {
 	defer func() {
 		if recover() == nil {
 			t.Error("Hex with an invalid color did not panic")
 		}
 	}()
-	Hex("not-a-color")
+	MustHex("not-a-color")
 }
 
 func TestThemeCSS(t *testing.T) {
@@ -81,7 +81,7 @@ func TestThemeCSS(t *testing.T) {
 
 func TestThemeCSSAllFields(t *testing.T) {
 	got := ThemeCSS(ThemeProps{
-		Primary:             Hex("#ff0000"),
+		Primary:             MustHex("#ff0000"),
 		Link:                HSL(233, 100, 63),
 		Info:                HSL(198, 100, 70),
 		Success:             HSL(153, 53, 53),
@@ -158,7 +158,7 @@ func TestThemeCSSEmpty(t *testing.T) {
 func TestThemeRendering(t *testing.T) {
 	var b strings.Builder
 	ctx := templ.WithNonce(context.Background(), "n0nce")
-	if err := Theme(ThemeProps{Primary: Hex("#ff0000"), Radius: "0.5rem"}).Render(ctx, &b); err != nil {
+	if err := Theme(ThemeProps{Primary: MustHex("#ff0000"), Radius: "0.5rem"}).Render(ctx, &b); err != nil {
 		t.Fatalf("render failed: %v", err)
 	}
 

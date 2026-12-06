@@ -51,19 +51,19 @@ const (
 	SizeNarrow        Size = "narrow"         // Width determined by content
 )
 
-// Gap represents column gap sizes using pointer to distinguish nil (unset) from zero
-type Gap *int
+// Gap represents a column gap size. The zero value means no gap override.
+type Gap string
 
-var (
-	Gap0 Gap = new(0) // No gap between columns
-	Gap1 Gap = new(1) // 0.25rem gap
-	Gap2 Gap = new(2) // 0.5rem gap
-	Gap3 Gap = new(3) // 0.75rem gap (default)
-	Gap4 Gap = new(4) // 1rem gap
-	Gap5 Gap = new(5) // 1.25rem gap
-	Gap6 Gap = new(6) // 1.5rem gap
-	Gap7 Gap = new(7) // 1.75rem gap
-	Gap8 Gap = new(8) // 2rem gap
+const (
+	Gap0 Gap = "0" // No gap between columns
+	Gap1 Gap = "1" // 0.25rem gap
+	Gap2 Gap = "2" // 0.5rem gap
+	Gap3 Gap = "3" // 0.75rem gap (default)
+	Gap4 Gap = "4" // 1rem gap
+	Gap5 Gap = "5" // 1.25rem gap
+	Gap6 Gap = "6" // 1.5rem gap
+	Gap7 Gap = "7" // 1.75rem gap
+	Gap8 Gap = "8" // 2rem gap
 )
 
 // ColumnsProps defines configuration for flexbox columns containers.
@@ -133,17 +133,14 @@ type ColumnsProps struct {
 }
 
 func formatGapClass(gap Gap, suffix string) (string, bool) {
-	if gap == nil {
+	if gap == "" {
 		return "", false
 	}
-	value := *gap
-	if value < 0 || value > 8 {
-		return "", false
+	class := "is-" + string(gap)
+	if suffix != "" {
+		class += "-" + suffix
 	}
-	if suffix == "" {
-		return "is-" + string(rune('0'+value)), true
-	}
-	return "is-" + string(rune('0'+value)) + "-" + suffix, true
+	return class, true
 }
 
 // Columns renders container for flexbox-based column layouts.
@@ -198,7 +195,7 @@ func Columns(props ...ColumnsProps) templ.Component {
 				var templ_7745c5c3_Var2 string
 				templ_7745c5c3_Var2, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `columns/columns.templ`, Line: 161, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `columns/columns.templ`, Line: 158, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var2)
 				if templ_7745c5c3_Err != nil {
@@ -372,7 +369,7 @@ func Column(props ...ColumnProps) templ.Component {
 				var templ_7745c5c3_Var6 string
 				templ_7745c5c3_Var6, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `columns/columns.templ`, Line: 250, Col: 12}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `columns/columns.templ`, Line: 247, Col: 12}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var6)
 				if templ_7745c5c3_Err != nil {

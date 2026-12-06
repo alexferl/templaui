@@ -146,6 +146,9 @@ type PanelBlockProps struct {
 	// Optional HTML id attribute for the panel block
 	ID string
 
+	// URL to link to when IsAnchor is set
+	Href string
+
 	// List of additional CSS classes to apply to the block
 	Class []string
 
@@ -174,6 +177,9 @@ templ PanelBlock(props ...PanelBlockProps) {
 		<a
 			if p.ID != "" {
 				id={ p.ID }
+			}
+			if p.Href != "" {
+				href={ templ.SafeURL(p.Href) }
 			}
 			class={ style.New("panel-block").Add("is-active", p.IsActive).AddAll(p.Class).String() }
 			{ p.Attributes... }

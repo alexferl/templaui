@@ -6,7 +6,7 @@
 // logic as templ ComponentScripts, which templ deduplicates and renders
 // with a CSP nonce when one is set on the context.
 //
-// Components in this library opt in through their Interactive properties,
+// Components in this library opt in through their IsInteractive properties,
 // so default markup stays script-free. The exported ToggleScript,
 // AddScript, RemoveScript, DropdownScript, NavbarScript, ModalScript and
 // FileScript values can also be used directly as onclick handlers or
@@ -137,7 +137,7 @@ script NavbarScript(id string) {
 // previously focused element when it closes.
 //
 // Render it inside the modal container. modal.Modal does this when its
-// Interactive property is set.
+// IsInteractive property is set.
 script ModalScript(id string) {
 	var el = document.getElementById(id);
 	if (!el || el.__templauiModal) {

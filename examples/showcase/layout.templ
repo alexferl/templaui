@@ -26,7 +26,7 @@ templ Page(props PageProps) {
 		Description: props.Description,
 		NoFavicon:   true,
 	}, templaui.Theme(templaui.ThemeProps{
-		Primary:    templaui.Hex("#00d1b2"),
+		Primary:    templaui.MustHex("#00d1b2"),
 		Radius:     "0.5rem",
 		FontFamily: "Inter, system-ui, -apple-system, sans-serif",
 	}), DocsHead()) {
@@ -73,7 +73,7 @@ templ SiteNavbar(active string) {
 						TemplaUI
 					}
 				}
-				@navbar.NavbarBurger(navbar.NavbarBurgerProps{Interactive: true})
+				@navbar.NavbarBurger(navbar.NavbarBurgerProps{IsInteractive: true})
 			}
 			@navbar.NavbarMenu() {
 				@navbar.NavbarStart() {

@@ -186,8 +186,16 @@ templ ElementsPage() {
 				@anchor.Anchor(anchor.AnchorProps{Href: link("/elements"), TextColor: anchor.HasTextPrimary}) {
 					Internal link
 				}
-				@anchor.ExternalLink("https://bulma.io", "Bulma")
-				@anchor.EmailLink("me@example.com", "Hello", "Sent from the gallery", "Email us")
+				@anchor.ExternalLink(anchor.ExternalLinkProps{Href: "https://bulma.io"}) {
+					Bulma
+				}
+				@anchor.EmailLink(anchor.EmailLinkProps{
+					Email:   "me@example.com",
+					Subject: "Hello",
+					Body:    "Sent from the gallery",
+				}) {
+					Email us
+				}
 			</div>
 		}
 

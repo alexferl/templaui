@@ -104,8 +104,17 @@ const linksSnippet = `@anchor.Anchor(anchor.AnchorProps{
 	Internal link
 }
 
-@anchor.ExternalLink("https://bulma.io", "Bulma")
-@anchor.EmailLink("me@example.com", "Hello", "Sent from the gallery", "Email us")`
+@anchor.ExternalLink(anchor.ExternalLinkProps{Href: "https://bulma.io"}) {
+	Bulma
+}
+
+@anchor.EmailLink(anchor.EmailLinkProps{
+	Email:   "me@example.com",
+	Subject: "Hello",
+	Body:    "Sent from the gallery",
+}) {
+	Email us
+}`
 
 const listSnippet = `@list.List(list.ListProps[string]{
 	Items: []string{"One", "Two", "Three"},
@@ -154,16 +163,12 @@ const menuSnippet = `@menu.Menu(menu.MenuProps{AriaLabel: "Example menu"}) {
 }`
 
 const paginationSnippet = `@pagination.Pagination() {
-	@pagination.PaginationPrevious(pagination.PaginationPreviousProps{
-		Attributes: templ.Attributes{"href": "#"},
-	}) { Previous }
-	@pagination.PaginationNext(pagination.PaginationNextProps{
-		Attributes: templ.Attributes{"href": "#"},
-	}) { Next }
+	@pagination.PaginationPrevious(pagination.PaginationPreviousProps{Href: "#"}) { Previous }
+	@pagination.PaginationNext(pagination.PaginationNextProps{Href: "#"}) { Next }
 	@pagination.PaginationList() {
 		@pagination.PaginationLink(pagination.PaginationLinkProps{
-			IsCurrent:  true,
-			Attributes: templ.Attributes{"href": "#"},
+			IsCurrent: true,
+			Href:      "#",
 		}) { 1 }
 		@pagination.PaginationEllipsis() { … }
 	}

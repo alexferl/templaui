@@ -7,7 +7,6 @@ import (
 	"github.com/alexferl/templaui/components/pagination"
 	"github.com/alexferl/templaui/components/panel"
 	"github.com/alexferl/templaui/components/tabs"
-	"github.com/alexferl/templaui/elements/anchor"
 	"github.com/alexferl/templaui/elements/delete"
 	"github.com/alexferl/templaui/elements/icon"
 	"github.com/alexferl/templaui/elements/title"
@@ -56,15 +55,11 @@ templ ComponentsPage() {
 					</div>
 				}
 				@card.CardFooter() {
-					@card.CardFooterItem() {
-						@anchor.Anchor(anchor.AnchorProps{Href: "#"}) {
-							Save
-						}
+					@card.CardFooterItem(card.CardFooterItemProps{Href: "#"}) {
+						Save
 					}
-					@card.CardFooterItem() {
-						@anchor.Anchor(anchor.AnchorProps{Href: "#"}) {
-							Cancel
-						}
+					@card.CardFooterItem(card.CardFooterItemProps{Href: "#"}) {
+						Cancel
 					}
 				}
 			}
@@ -99,34 +94,26 @@ templ ComponentsPage() {
 
 		@Demo(DemoProps{Title: "Pagination", Code: paginationSnippet}) {
 			@pagination.Pagination() {
-				@pagination.PaginationPrevious(pagination.PaginationPreviousProps{
-					Attributes: templ.Attributes{"href": "#"},
-				}) {
+				@pagination.PaginationPrevious(pagination.PaginationPreviousProps{Href: "#"}) {
 					Previous
 				}
-				@pagination.PaginationNext(pagination.PaginationNextProps{
-					Attributes: templ.Attributes{"href": "#"},
-				}) {
+				@pagination.PaginationNext(pagination.PaginationNextProps{Href: "#"}) {
 					Next
 				}
 				@pagination.PaginationList() {
-					@pagination.PaginationLink(pagination.PaginationLinkProps{
-						Attributes: templ.Attributes{"href": "#"},
-					}) {
+					@pagination.PaginationLink(pagination.PaginationLinkProps{Href: "#"}) {
 						1
 					}
 					@pagination.PaginationLink(pagination.PaginationLinkProps{
-						IsCurrent:  true,
-						Attributes: templ.Attributes{"href": "#"},
+						IsCurrent: true,
+						Href:      "#",
 					}) {
 						2
 					}
 					@pagination.PaginationEllipsis() {
 						…
 					}
-					@pagination.PaginationLink(pagination.PaginationLinkProps{
-						Attributes: templ.Attributes{"href": "#"},
-					}) {
+					@pagination.PaginationLink(pagination.PaginationLinkProps{Href: "#"}) {
 						4
 					}
 				}
@@ -151,7 +138,7 @@ templ ComponentsPage() {
 					}
 					templaui
 				}
-				@panel.PanelBlock(panel.PanelBlockProps{IsAnchor: true, Attributes: templ.Attributes{"href": "#"}}) {
+				@panel.PanelBlock(panel.PanelBlockProps{IsAnchor: true, Href: "#"}) {
 					@panel.PanelIcon() {
 						@icon.Icon(icon.IconProps{Size: icon.IsSmall}) {
 							<i class="bx bx-star"></i>
