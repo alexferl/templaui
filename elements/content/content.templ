@@ -6,13 +6,13 @@ import (
 )
 
 // Size represents content text size modifiers
-type Size string
+type Size = style.Size
 
 const (
-	IsSmall  Size = "is-small"  // Small content text size
-	IsNormal Size = "is-normal" // Normal content text size (default)
-	IsMedium Size = "is-medium" // Medium content text size
-	IsLarge  Size = "is-large"  // Large content text size
+	IsSmall  Size = style.IsSmall  // Small content text size
+	IsNormal Size = style.IsNormal // Normal content text size (default)
+	IsMedium Size = style.IsMedium // Medium content text size
+	IsLarge  Size = style.IsLarge  // Large content text size
 )
 
 // Style represents ordered list numbering styles

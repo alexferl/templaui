@@ -7,29 +7,29 @@ import (
 )
 
 // Size represents file upload component size modifiers
-type Size string
+type Size = style.Size
 
 const (
-	IsSmall  Size = "is-small"  // Small file upload size
-	IsNormal Size = "is-normal" // Normal file upload size (default)
-	IsMedium Size = "is-medium" // Medium file upload size
-	IsLarge  Size = "is-large"  // Large file upload size
+	IsSmall  Size = style.IsSmall  // Small file upload size
+	IsNormal Size = style.IsNormal // Normal file upload size (default)
+	IsMedium Size = style.IsMedium // Medium file upload size
+	IsLarge  Size = style.IsLarge  // Large file upload size
 )
 
 // Color represents file upload component color variants
-type Color string
+type Color = style.Color
 
 const (
-	IsWhite   Color = "is-white"   // White file upload styling
-	IsBlack   Color = "is-black"   // Black file upload styling
-	IsLight   Color = "is-light"   // Light file upload styling
-	IsDark    Color = "is-dark"    // Dark file upload styling
-	IsPrimary Color = "is-primary" // Primary file upload styling (brand color)
-	IsLink    Color = "is-link"    // Link-style file upload
-	IsInfo    Color = "is-info"    // Info file upload (blue)
-	IsSuccess Color = "is-success" // Success file upload (green)
-	IsWarning Color = "is-warning" // Warning file upload (yellow)
-	IsDanger  Color = "is-danger"  // Danger file upload (red)
+	IsWhite   Color = style.IsWhite   // White file upload styling
+	IsBlack   Color = style.IsBlack   // Black file upload styling
+	IsLight   Color = style.IsLight   // Light file upload styling
+	IsDark    Color = style.IsDark    // Dark file upload styling
+	IsPrimary Color = style.IsPrimary // Primary file upload styling (brand color)
+	IsLink    Color = style.IsLink    // Link-style file upload
+	IsInfo    Color = style.IsInfo    // Info file upload (blue)
+	IsSuccess Color = style.IsSuccess // Success file upload (green)
+	IsWarning Color = style.IsWarning // Warning file upload (yellow)
+	IsDanger  Color = style.IsDanger  // Danger file upload (red)
 )
 
 // FileProps defines configuration for file upload containers.

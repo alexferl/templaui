@@ -7,12 +7,12 @@ import (
 )
 
 // Size represents modal size modifiers for content width
-type Size string
+type Size = style.Size
 
 const (
-	IsSmall  Size = "is-small"  // Small modal width (400px max)
-	IsMedium Size = "is-medium" // Medium modal width (640px max, default)
-	IsLarge  Size = "is-large"  // Large modal width (800px max)
+	IsSmall  Size = style.IsSmall  // Small modal width (400px max)
+	IsMedium Size = style.IsMedium // Medium modal width (640px max, default)
+	IsLarge  Size = style.IsLarge  // Large modal width (800px max)
 )
 
 // ModalProps defines configuration for modal overlay containers.

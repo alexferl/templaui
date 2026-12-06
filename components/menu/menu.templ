@@ -6,12 +6,12 @@ import (
 )
 
 // Size represents menu text size modifiers
-type Size string
+type Size = style.Size
 
 const (
-	IsSmall  Size = "is-small"  // Small menu text size
-	IsMedium Size = "is-medium" // Medium menu text size
-	IsLarge  Size = "is-large"  // Large menu text size
+	IsSmall  Size = style.IsSmall  // Small menu text size
+	IsMedium Size = style.IsMedium // Medium menu text size
+	IsLarge  Size = style.IsLarge  // Large menu text size
 )
 
 // MenuProps defines configuration for menu container elements.

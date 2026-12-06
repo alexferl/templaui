@@ -15,29 +15,29 @@ import (
 )
 
 // Color represents hero background color variants
-type Color string
+type Color = style.Color
 
 const (
-	IsBlack   Color = "is-black"   // Black hero background
-	IsDanger  Color = "is-danger"  // Danger/error hero (red)
-	IsDark    Color = "is-dark"    // Dark hero background
-	IsInfo    Color = "is-info"    // Info hero (blue)
-	IsLight   Color = "is-light"   // Light hero background
-	IsLink    Color = "is-link"    // Link-style hero
-	IsPrimary Color = "is-primary" // Primary hero (brand color)
-	IsSuccess Color = "is-success" // Success hero (green)
-	IsText    Color = "is-text"    // Text-only hero
-	IsWarning Color = "is-warning" // Warning hero (yellow)
-	IsWhite   Color = "is-white"   // White hero background
+	IsBlack   Color = style.IsBlack   // Black hero background
+	IsDanger  Color = style.IsDanger  // Danger/error hero (red)
+	IsDark    Color = style.IsDark    // Dark hero background
+	IsInfo    Color = style.IsInfo    // Info hero (blue)
+	IsLight   Color = style.IsLight   // Light hero background
+	IsLink    Color = style.IsLink    // Link-style hero
+	IsPrimary Color = style.IsPrimary // Primary hero (brand color)
+	IsSuccess Color = style.IsSuccess // Success hero (green)
+	IsText    Color = style.IsText    // Text-only hero
+	IsWarning Color = style.IsWarning // Warning hero (yellow)
+	IsWhite   Color = style.IsWhite   // White hero background
 )
 
 // Size represents hero height and padding modifiers
-type Size string
+type Size = style.Size
 
 const (
-	IsSmall                Size = "is-small"                  // Small hero with reduced padding
-	IsMedium               Size = "is-medium"                 // Medium hero with increased padding
-	IsLarge                Size = "is-large"                  // Large hero with maximum padding
+	IsSmall                Size = style.IsSmall               // Small hero with reduced padding
+	IsMedium               Size = style.IsMedium              // Medium hero with increased padding
+	IsLarge                Size = style.IsLarge               // Large hero with maximum padding
 	IsHalfHeight           Size = "is-halfheight"             // Hero takes 50% of viewport height
 	IsFullHeight           Size = "is-fullheight"             // Hero takes 100% of viewport height
 	IsFullHeightWithNavbar Size = "is-fullheight-with-navbar" // Hero takes full height minus navbar

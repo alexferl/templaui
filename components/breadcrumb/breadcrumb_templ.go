@@ -15,12 +15,12 @@ import (
 )
 
 // Size represents breadcrumb text size modifiers
-type Size string
+type Size = style.Size
 
 const (
-	IsSmall  Size = "is-small"  // Small breadcrumb text
-	IsMedium Size = "is-medium" // Medium breadcrumb text
-	IsLarge  Size = "is-large"  // Large breadcrumb text
+	IsSmall  Size = style.IsSmall  // Small breadcrumb text
+	IsMedium Size = style.IsMedium // Medium breadcrumb text
+	IsLarge  Size = style.IsLarge  // Large breadcrumb text
 )
 
 // Style represents breadcrumb separator styles

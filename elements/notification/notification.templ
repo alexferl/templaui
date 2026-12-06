@@ -5,20 +5,20 @@ import (
 	style "github.com/alexferl/templaui/internal/style"
 )
 
-type Color string
+type Color = style.Color
 
 const (
-	IsBlack   Color = "is-black"
-	IsDanger  Color = "is-danger"
-	IsDark    Color = "is-dark"
-	IsInfo    Color = "is-info"
-	IsLight   Color = "is-light"
-	IsLink    Color = "is-link"
-	IsPrimary Color = "is-primary"
-	IsSuccess Color = "is-success"
-	IsText    Color = "is-text"
-	IsWarning Color = "is-warning"
-	IsWhite   Color = "is-white"
+	IsBlack   Color = style.IsBlack
+	IsDanger  Color = style.IsDanger
+	IsDark    Color = style.IsDark
+	IsInfo    Color = style.IsInfo
+	IsLight   Color = style.IsLight
+	IsLink    Color = style.IsLink
+	IsPrimary Color = style.IsPrimary
+	IsSuccess Color = style.IsSuccess
+	IsText    Color = style.IsText
+	IsWarning Color = style.IsWarning
+	IsWhite   Color = style.IsWhite
 )
 
 type Variant string
