@@ -44,18 +44,30 @@ templ GettingStartedPage() {
 		}
 		@Demo(DemoProps{Title: "Local CSS"}) {
 			<p>
-				By default Bulma is loaded from a CDN. Set <code>Bulma</code> with
-				<code>BulmaCSSProps</code> to serve it from your own assets.
+				By default Bulma is loaded from the CDN. The
+				<code>templaui/bulma</code> package embeds the stylesheet so you can
+				serve it yourself:
+			</p>
+			@Snippet(`import (
+	"net/http"
+
+	"github.com/alexferl/templaui/bulma"
+)
+
+mux.Handle("/static/css/", http.StripPrefix("/static/css/", http.FileServerFS(bulma.FS())))`)
+			<p>
+				With the files served at the default path, enable local loading:
 			</p>
 			@Snippet(`@templaui.Document(templaui.DocumentProps{
 	Title: "My App",
-	Bulma: templaui.BulmaCSSProps{
-		UseLocal:  true,
-		LocalPath: "/static/css/bulma.min.css",
-	},
+	Bulma: templaui.BulmaCSSProps{UseLocal: true},
 }) {
 	// ...
 }`)
+			<p>
+				If the files are served elsewhere, set
+				<code>LocalPath: "/assets/" + bulma.AssetPath</code>.
+			</p>
 		}
 		@Demo(DemoProps{Title: "Optional props"}) {
 			<div class="content">

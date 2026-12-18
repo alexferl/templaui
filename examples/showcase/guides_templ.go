@@ -141,19 +141,34 @@ func GettingStartedPage() templ.Component {
 					}()
 				}
 				ctx = templ.InitializeContext(ctx)
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<p>By default Bulma is loaded from a CDN. Set <code>Bulma</code> with <code>BulmaCSSProps</code> to serve it from your own assets.</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<p>By default Bulma is loaded from the CDN. The <code>templaui/bulma</code> package embeds the stylesheet so you can serve it yourself:</p>")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = Snippet(`import (
+	"net/http"
+
+	"github.com/alexferl/templaui/bulma"
+)
+
+mux.Handle("/static/css/", http.StripPrefix("/static/css/", http.FileServerFS(bulma.FS())))`).Render(ctx, templ_7745c5c3_Buffer)
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<p>With the files served at the default path, enable local loading:</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				templ_7745c5c3_Err = Snippet(`@templaui.Document(templaui.DocumentProps{
 	Title: "My App",
-	Bulma: templaui.BulmaCSSProps{
-		UseLocal:  true,
-		LocalPath: "/static/css/bulma.min.css",
-	},
+	Bulma: templaui.BulmaCSSProps{UseLocal: true},
 }) {
 	// ...
 }`).Render(ctx, templ_7745c5c3_Buffer)
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<p>If the files are served elsewhere, set <code>LocalPath: \"/assets/\" + bulma.AssetPath</code>.</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -175,7 +190,7 @@ func GettingStartedPage() templ.Component {
 					}()
 				}
 				ctx = templ.InitializeContext(ctx)
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<div class=\"content\"><p>Most components take optional props variadically: <code>Button(props ...ButtonProps)</code>. Calling one with no props uses a usable zero value, so both forms work. Document, Head and HTML instead take a required props value because their variadic slot carries head content.</p></div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<div class=\"content\"><p>Most components take optional props variadically: <code>Button(props ...ButtonProps)</code>. Calling one with no props uses a usable zero value, so both forms work. Document, Head and HTML instead take a required props value because their variadic slot carries head content.</p></div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -208,7 +223,7 @@ func GettingStartedPage() templ.Component {
 					}()
 				}
 				ctx = templ.InitializeContext(ctx)
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<div class=\"content\"><p>One component can render more than one element. <code>button.Kind</code> selects it explicitly.</p></div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "<div class=\"content\"><p>One component can render more than one element. <code>button.Kind</code> selects it explicitly.</p></div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -236,7 +251,7 @@ func GettingStartedPage() templ.Component {
 							}()
 						}
 						ctx = templ.InitializeContext(ctx)
-						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "Button")
+						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "Button")
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
@@ -258,7 +273,7 @@ func GettingStartedPage() templ.Component {
 							}()
 						}
 						ctx = templ.InitializeContext(ctx)
-						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "Anchor")
+						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "Anchor")
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
@@ -361,7 +376,7 @@ func ThemingPage() templ.Component {
 					}()
 				}
 				ctx = templ.InitializeContext(ctx)
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "Theming")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "Theming")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -371,7 +386,7 @@ func ThemingPage() templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "<div class=\"content\"><p>Bulma 1.0 is themed through CSS custom properties. TemplaUI wraps the common ones in a typed API: colors are built from HSL values, and <code>Theme</code> renders a <code>&lt;style&gt;</code> element with the variables you set. <code>ThemeCSS</code> returns the same rule when you want to serve it as an external stylesheet.</p></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "<div class=\"content\"><p>Bulma 1.0 is themed through CSS custom properties. TemplaUI wraps the common ones in a typed API: colors are built from HSL values, and <code>Theme</code> renders a <code>&lt;style&gt;</code> element with the variables you set. <code>ThemeCSS</code> returns the same rule when you want to serve it as an external stylesheet.</p></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -387,7 +402,7 @@ func ThemingPage() templ.Component {
 					}()
 				}
 				ctx = templ.InitializeContext(ctx)
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "<div class=\"content\"><p><code>Primary</code>, <code>Link</code>, <code>Info</code>, <code>Success</code>, <code>Warning</code>, <code>Danger</code>, <code>Dark</code>, <code>Light</code> and <code>Text</code> map to Bulma's nine semantic colors. Radii and the three font families have typed fields too; <code>Variables</code> accepts anything else.</p></div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "<div class=\"content\"><p><code>Primary</code>, <code>Link</code>, <code>Info</code>, <code>Success</code>, <code>Warning</code>, <code>Danger</code>, <code>Dark</code>, <code>Light</code> and <code>Text</code> map to Bulma's nine semantic colors. Radii and the three font families have typed fields too; <code>Variables</code> accepts anything else.</p></div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -409,7 +424,7 @@ func ThemingPage() templ.Component {
 					}()
 				}
 				ctx = templ.InitializeContext(ctx)
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "<div class=\"content\"><p><code>Selector</code> scopes a rule, and <code>MediaQuery</code> wraps it in an at-rule. This button lives in a subtree whose primary color is redefined:</p></div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "<div class=\"content\"><p><code>Selector</code> scopes a rule, and <code>MediaQuery</code> wraps it in an at-rule. This button lives in a subtree whose primary color is redefined:</p></div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -420,7 +435,7 @@ func ThemingPage() templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "<div id=\"theme-demo\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "<div id=\"theme-demo\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -436,7 +451,7 @@ func ThemingPage() templ.Component {
 						}()
 					}
 					ctx = templ.InitializeContext(ctx)
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "Scoped primary color")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "Scoped primary color")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -446,7 +461,7 @@ func ThemingPage() templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "</div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "</div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -472,7 +487,7 @@ func ThemingPage() templ.Component {
 					}()
 				}
 				ctx = templ.InitializeContext(ctx)
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "<div class=\"content\"><p>Bulma defines every scheme twice: as the <code>data-theme</code> attribute for the html element, and as the <code>theme-light</code> and <code>theme-dark</code> classes for any element. <code>Themed</code> wraps the class form, so a subtree can use a different scheme from the page. This box is dark whatever the switcher says:</p></div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "<div class=\"content\"><p>Bulma defines every scheme twice: as the <code>data-theme</code> attribute for the html element, and as the <code>theme-light</code> and <code>theme-dark</code> classes for any element. <code>Themed</code> wraps the class form, so a subtree can use a different scheme from the page. This box is dark whatever the switcher says:</p></div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -488,7 +503,7 @@ func ThemingPage() templ.Component {
 						}()
 					}
 					ctx = templ.InitializeContext(ctx)
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "<div class=\"content\"><p class=\"has-text-white\">Always dark, whatever the page scheme.</p></div>")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "<div class=\"content\"><p class=\"has-text-white\">Always dark, whatever the page scheme.</p></div>")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -519,7 +534,7 @@ func ThemingPage() templ.Component {
 					}()
 				}
 				ctx = templ.InitializeContext(ctx)
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "<div class=\"content\"><p>A nonce set with <code>templ.WithNonce</code> is added to the style element. When inline styles are not allowed at all, write <code>templaui.ThemeCSS(props)</code> to a file and serve that instead. Dark-mode overrides use <code>Selector: \"[data-theme=dark]\"</code>.</p></div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "<div class=\"content\"><p>A nonce set with <code>templ.WithNonce</code> is added to the style element. When inline styles are not allowed at all, write <code>templaui.ThemeCSS(props)</code> to a file and serve that instead. Dark-mode overrides use <code>Selector: \"[data-theme=dark]\"</code>.</p></div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -585,7 +600,7 @@ func InteractivityPage() templ.Component {
 					}()
 				}
 				ctx = templ.InitializeContext(ctx)
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "Interactivity")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "Interactivity")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -595,7 +610,7 @@ func InteractivityPage() templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "<div class=\"content\"><p>Bulma is CSS-only. Components render working markup by default, and add a small script only when you set an <code>IsInteractive</code> option. TemplaUI's scripts are templ <code>ComponentScript</code> values, so templ deduplicates them per page and applies your CSP nonce.</p></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "<div class=\"content\"><p>Bulma is CSS-only. Components render working markup by default, and add a small script only when you set an <code>IsInteractive</code> option. TemplaUI's scripts are templ <code>ComponentScript</code> values, so templ deduplicates them per page and applies your CSP nonce.</p></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -647,7 +662,7 @@ func InteractivityPage() templ.Component {
 								}()
 							}
 							ctx = templ.InitializeContext(ctx)
-							templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "Actions")
+							templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "Actions")
 							if templ_7745c5c3_Err != nil {
 								return templ_7745c5c3_Err
 							}
@@ -702,7 +717,7 @@ func InteractivityPage() templ.Component {
 									}()
 								}
 								ctx = templ.InitializeContext(ctx)
-								templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "Edit")
+								templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "Edit")
 								if templ_7745c5c3_Err != nil {
 									return templ_7745c5c3_Err
 								}
@@ -726,7 +741,7 @@ func InteractivityPage() templ.Component {
 									}()
 								}
 								ctx = templ.InitializeContext(ctx)
-								templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "Delete")
+								templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "Delete")
 								if templ_7745c5c3_Err != nil {
 									return templ_7745c5c3_Err
 								}
@@ -754,7 +769,7 @@ func InteractivityPage() templ.Component {
 									}()
 								}
 								ctx = templ.InitializeContext(ctx)
-								templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "Report")
+								templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "Report")
 								if templ_7745c5c3_Err != nil {
 									return templ_7745c5c3_Err
 								}
@@ -806,7 +821,7 @@ func InteractivityPage() templ.Component {
 					templ_7745c5c3_ElementWriter := templ_7745c5c3_Buffer
 					templ_7745c5c3_Buffer := templ.GetBuffer()
 					var templ_7745c5c3_ElementScripts []templ.ComponentScript
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "<button class=\"button is-primary\" onclick=\"")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "<button class=\"button is-primary\" onclick=\"")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -816,7 +831,7 @@ func InteractivityPage() templ.Component {
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "\"")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "\"")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -830,7 +845,7 @@ func InteractivityPage() templ.Component {
 					}
 					templ.ReleaseBuffer(templ_7745c5c3_Buffer)
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, ">Open modal</button>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, ">Open modal</button>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -862,7 +877,7 @@ func InteractivityPage() templ.Component {
 							}()
 						}
 						ctx = templ.InitializeContext(ctx)
-						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "<p id=\"docs-modal-title\" class=\"title is-4\">A TemplaUI modal</p><div class=\"content\"><p>Escape and a click on the background close this dialog. Focus moves inside, Tab stays within it, and closing restores focus to the trigger.</p></div>")
+						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "<p id=\"docs-modal-title\" class=\"title is-4\">A TemplaUI modal</p><div class=\"content\"><p>Escape and a click on the background close this dialog. Focus moves inside, Tab stays within it, and closing restores focus to the trigger.</p></div>")
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
@@ -870,7 +885,7 @@ func InteractivityPage() templ.Component {
 							templ_7745c5c3_ElementWriter := templ_7745c5c3_Buffer
 							templ_7745c5c3_Buffer := templ.GetBuffer()
 							var templ_7745c5c3_ElementScripts []templ.ComponentScript
-							templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, "<button class=\"button is-primary\" onclick=\"")
+							templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, "<button class=\"button is-primary\" onclick=\"")
 							if templ_7745c5c3_Err != nil {
 								return templ_7745c5c3_Err
 							}
@@ -880,7 +895,7 @@ func InteractivityPage() templ.Component {
 							if templ_7745c5c3_Err != nil {
 								return templ_7745c5c3_Err
 							}
-							templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "\"")
+							templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 33, "\"")
 							if templ_7745c5c3_Err != nil {
 								return templ_7745c5c3_Err
 							}
@@ -894,7 +909,7 @@ func InteractivityPage() templ.Component {
 							}
 							templ.ReleaseBuffer(templ_7745c5c3_Buffer)
 						}
-						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, ">Close from inside</button>")
+						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 34, ">Close from inside</button>")
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
@@ -988,7 +1003,7 @@ func InteractivityPage() templ.Component {
 									}()
 								}
 								ctx = templ.InitializeContext(ctx)
-								templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 33, "<i class=\"bx bx-upload\"></i>")
+								templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 35, "<i class=\"bx bx-upload\"></i>")
 								if templ_7745c5c3_Err != nil {
 									return templ_7745c5c3_Err
 								}
@@ -1010,7 +1025,7 @@ func InteractivityPage() templ.Component {
 									}()
 								}
 								ctx = templ.InitializeContext(ctx)
-								templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 34, "Choose a file...")
+								templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 36, "Choose a file...")
 								if templ_7745c5c3_Err != nil {
 									return templ_7745c5c3_Err
 								}
@@ -1038,7 +1053,7 @@ func InteractivityPage() templ.Component {
 								}()
 							}
 							ctx = templ.InitializeContext(ctx)
-							templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 35, "No file selected")
+							templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 37, "No file selected")
 							if templ_7745c5c3_Err != nil {
 								return templ_7745c5c3_Err
 							}
@@ -1090,7 +1105,7 @@ func InteractivityPage() templ.Component {
 					}()
 				}
 				ctx = templ.InitializeContext(ctx)
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 36, "<div class=\"content\"><p>The navbar at the top of this page uses <code>NavbarBurger(IsInteractive: true)</code>. On mobile it opens the menu and keeps <code>aria-expanded</code> in sync. The menu closes when a link is clicked, when clicking outside, or on Escape.</p></div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 38, "<div class=\"content\"><p>The navbar at the top of this page uses <code>NavbarBurger(IsInteractive: true)</code>. On mobile it opens the menu and keeps <code>aria-expanded</code> in sync. The menu closes when a link is clicked, when clicking outside, or on Escape.</p></div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -1112,7 +1127,7 @@ func InteractivityPage() templ.Component {
 					}()
 				}
 				ctx = templ.InitializeContext(ctx)
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 37, "<div class=\"content\"><p>The scripts are exported too, so they can drive your own markup or HTMX-style changes:</p></div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 39, "<div class=\"content\"><p>The scripts are exported too, so they can drive your own markup or HTMX-style changes:</p></div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -1187,7 +1202,7 @@ func AccessibilityPage() templ.Component {
 					}()
 				}
 				ctx = templ.InitializeContext(ctx)
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 38, "Accessibility")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 40, "Accessibility")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -1197,7 +1212,7 @@ func AccessibilityPage() templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 39, "<div class=\"content\"><p>Components render the semantics their markup can carry. Explicit attributes passed through <code>Attributes</code> always win and are never emitted twice.</p><ul><li>Breadcrumb and pagination label their navigation landmarks; navbar, menu and modal accept <code>AriaLabel</code>.</li><li><code>dropdown.DropdownButton</code> renders <code>aria-haspopup</code>, <code>aria-expanded</code> and <code>aria-controls</code>, and the dropdown script keeps the state current.</li><li><code>modal.Modal</code> renders <code>role=\"dialog\"</code> and <code>aria-modal=\"true\"</code>. Set <code>AriaLabel</code> or <code>AriaLabelledBy</code> to name it.</li><li><code>deletebutton.Delete</code> and <code>modal.ModalClose</code> default to \"Delete\" and \"Close\" labels.</li><li><code>navbar.NavbarBurger</code> renders <code>tabindex=\"0\"</code> and the script forwards Enter and Space to its click handler, so the burger is keyboard reachable.</li><li>Disabled pagination links render <code>is-disabled</code>, <code>aria-disabled=\"true\"</code> and <code>tabindex=\"-1\"</code> without an href, rather than an invalid <code>disabled</code> attribute on an anchor.</li><li>Icons and skeleton placeholders are hidden from screen readers unless you give an icon a label.</li><li>Loading buttons set <code>aria-busy</code>; file name outputs are live regions.</li></ul><p>With <code>IsInteractive</code>, a modal moves focus into the dialog, traps Tab, closes on Escape and restores focus to the element that opened it. This also works for a modal that is already open when the script attaches, such as one rendered with <code>IsActive</code>. Dropdown and navbar scripts return focus to their trigger when Escape closes them.</p></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 41, "<div class=\"content\"><p>Components render the semantics their markup can carry. Explicit attributes passed through <code>Attributes</code> always win and are never emitted twice.</p><ul><li>Breadcrumb and pagination label their navigation landmarks; navbar, menu and modal accept <code>AriaLabel</code>.</li><li><code>dropdown.DropdownButton</code> renders <code>aria-haspopup</code>, <code>aria-expanded</code> and <code>aria-controls</code>, and the dropdown script keeps the state current.</li><li><code>modal.Modal</code> renders <code>role=\"dialog\"</code> and <code>aria-modal=\"true\"</code>. Set <code>AriaLabel</code> or <code>AriaLabelledBy</code> to name it.</li><li><code>deletebutton.Delete</code> and <code>modal.ModalClose</code> default to \"Delete\" and \"Close\" labels.</li><li><code>navbar.NavbarBurger</code> renders <code>tabindex=\"0\"</code> and the script forwards Enter and Space to its click handler, so the burger is keyboard reachable.</li><li>Disabled pagination links render <code>is-disabled</code>, <code>aria-disabled=\"true\"</code> and <code>tabindex=\"-1\"</code> without an href, rather than an invalid <code>disabled</code> attribute on an anchor.</li><li>Icons and skeleton placeholders are hidden from screen readers unless you give an icon a label.</li><li>Loading buttons set <code>aria-busy</code>; file name outputs are live regions.</li></ul><p>With <code>IsInteractive</code>, a modal moves focus into the dialog, traps Tab, closes on Escape and restores focus to the element that opened it. This also works for a modal that is already open when the script attaches, such as one rendered with <code>IsActive</code>. Dropdown and navbar scripts return focus to their trigger when Escape closes them.</p></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

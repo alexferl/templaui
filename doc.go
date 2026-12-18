@@ -19,6 +19,20 @@
 // are shared types (see internal/style), and each package keeps its usual
 // constant names, so a color from one package can be passed to another.
 //
+// # Self-hosting Bulma
+//
+// Document loads Bulma from the CDN by default. The templaui/bulma
+// subpackage embeds the stylesheet and exposes it as an fs.FS for
+// applications that serve assets themselves:
+//
+//	import "github.com/alexferl/templaui/bulma"
+//
+//	mux.Handle("/static/css/", http.StripPrefix("/static/css/", http.FileServerFS(bulma.FS())))
+//
+// Then set BulmaCSSProps.UseLocal. The default local path is
+// DefaultBulmaLocalPath; set LocalPath when serving the files elsewhere. See
+// the bulma package for the assets and their version.
+//
 // # Without JavaScript
 //
 // Bulma is CSS-only, and components render working markup without scripts.
