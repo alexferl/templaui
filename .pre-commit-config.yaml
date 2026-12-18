@@ -1,3 +1,7 @@
+# The upstream stylesheet has no trailing newline. Keep it byte-identical to
+# the CDN copy so the embedded SRI hash remains valid.
+exclude: ^bulma/bulma\.min\.css$
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
@@ -5,9 +9,11 @@ repos:
       - id: check-case-conflict
       - id: check-json
       - id: check-merge-conflict
+      - id: check-symlinks
       - id: check-toml
       - id: check-yaml
         args: ["--allow-multiple-documents"]
+      - id: destroyed-symlinks
       - id: end-of-file-fixer
       - id: fix-byte-order-marker
       - id: mixed-line-ending

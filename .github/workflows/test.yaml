@@ -7,24 +7,46 @@ on:
       - main
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
+  tidy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.x'
+          check-latest: true
+
+      - name: Check module tidy drift
+        run: go mod tidy -diff
+
   unit:
     strategy:
       matrix:
         go-version: [ '1.27.x' ]
-        os: [ macos-latest, ubuntu-latest ]
+        os: ${{ github.event_name == 'push' && fromJSON('["ubuntu-latest", "macos-latest"]') || fromJSON('["ubuntu-latest"]') }}
     runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      checks: write
     steps:
       - name: Fetch Repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Go
-        uses: actions/setup-go@v7
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: ${{ matrix.go-version }}
+          check-latest: true
 
       - name: Run Tests
-        run: go run gotest.tools/gotestsum@latest -f testname -- ./... -race -count=1 -coverprofile=coverage.raw.txt -covermode=atomic -shuffle=on
+        run: go run gotest.tools/gotestsum@v1.13.0 -f testname -- ./... -race -count=1 -coverprofile=coverage.raw.txt -covermode=atomic -shuffle=on
 
       # Exclude templ's generated *_templ.go files, the fixture
       # generator and the example site so coverage measures handwritten
@@ -34,9 +56,16 @@ jobs:
           grep -v '_templ.go' coverage.raw.txt \
             | grep -v -e 'internal/bulma/gen' -e 'examples/' > coverage.txt
 
+      - name: Upload coverage
+        if: ${{ matrix.os == 'ubuntu-latest' && matrix.go-version == '1.27.x' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-go
+          path: coverage.txt
+
       - name: Upload to Coveralls
         if: ${{ matrix.os == 'ubuntu-latest' && matrix.go-version == '1.27.x' }}
-        uses: coverallsapp/github-action@v2
+        uses: coverallsapp/github-action@8d6379e14d29928660c4ba802d8e85393440b329 # v2.3.8
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           file: ./coverage.txt
