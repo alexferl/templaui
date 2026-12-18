@@ -1,5 +1,5 @@
-// Package bulma supplies the Bulma class-name fixture used by the
-// conformance test.
+// Package bulma supplies Bulma metadata and the class-name fixture used by
+// the conformance test.
 //
 // It is deliberately small: ParseClasses extracts the set of class names
 // that appear in Bulma CSS selectors, so the test can assert that every

@@ -72,6 +72,52 @@ func main() {
 }
 ```
 
+## Self-hosting Bulma
+
+By default, `Document` loads Bulma from the CDN. To serve the stylesheet
+yourself, import the embedded copy and serve it under `/static/css/`:
+
+```go
+import "github.com/alexferl/templaui/bulma"
+
+mux.Handle("/static/css/", http.StripPrefix("/static/css/", http.FileServerFS(bulma.FS())))
+```
+
+Then enable local loading in the document:
+
+```templ
+@templaui.Document(templaui.DocumentProps{
+	Title: "My TemplaUI App",
+	Bulma: templaui.BulmaCSSProps{UseLocal: true},
+}) {
+	// ...
+}
+```
+
+`UseLocal` defaults to `templaui.DefaultBulmaLocalPath`, which is
+`"/static/css/" + bulma.AssetPath`. If the files are served elsewhere, set
+`LocalPath` explicitly:
+
+```go
+Bulma: templaui.BulmaCSSProps{
+	UseLocal:  true,
+	LocalPath: "/assets/" + bulma.AssetPath,
+},
+```
+
+The `bulma` package is separate from the root package, so applications that
+load Bulma from the CDN do not embed the stylesheet. Importing it adds the
+minified CSS to the binary. `bulma.Version` and `bulma.SRI` identify the
+embedded release; `templaui.BulmaVersion` and `templaui.BulmaSRI` expose the
+same values used for the CDN default.
+
+Routers with an `fs.FS` helper can serve `bulma.FS()` directly. For example,
+zerohttp:
+
+```go
+app.FilesFS("/static/css/", bulma.FS(), ".")
+```
+
 ## Documentation and live examples
 
 The `examples/showcase` directory is a documentation site built with TemplaUI

@@ -20,7 +20,8 @@ type DocumentProps struct {
 	// If true, completely omits favicon link tag instead of using data: URI fallback
 	NoFavicon bool
 	// Bulma configures how Bulma's stylesheet is loaded. The zero value
-	// loads the built-in version from Bulma's CDN.
+	// loads the built-in version from Bulma's CDN. Set UseLocal to serve
+	// the embedded copy from github.com/alexferl/templaui/bulma instead.
 	Bulma BulmaCSSProps
 	// Character encoding (defaults to "UTF-8")
 	Charset string
@@ -248,36 +249,40 @@ templ PreloadCSS() {
 type BulmaCSSProps struct {
 	// If true, loads from local file instead of CDN
 	UseLocal bool
-	// Custom path for local Bulma CSS file
+	// Custom path for local Bulma CSS file (defaults to DefaultBulmaLocalPath)
 	LocalPath string
-	// Bulma version for CDN loading (defaults to "1.0.4")
+	// Bulma version for CDN loading (defaults to BulmaVersion)
 	Version string
 	// Enable DNS prefetch and preconnect for CDN
 	Preload bool
-	// Subresource Integrity (SRI) hash for security. Defaults to the hash
-	// for the built-in version; set it when overriding Version.
+	// Subresource Integrity (SRI) hash for security. Defaults to BulmaSRI;
+	// set it when overriding Version.
 	Integrity string
 }
 
 // BulmaCSS generates the appropriate link tag for Bulma CSS framework.
 // Supports both local file serving and CDN loading with integrity checks.
-// Automatically sets current stable version (1.0.4) and SRI hash if not provided.
+// Automatically sets BulmaVersion and BulmaSRI if not provided.
 //
-// For local loading:
-//   @BulmaCSS(BulmaCSSProps{UseLocal: true, LocalPath: "/css/bulma.min.css"})
+// For local loading, serve the embedded stylesheet from
+// github.com/alexferl/templaui/bulma at DefaultBulmaLocalPath:
+//   @BulmaCSS(BulmaCSSProps{UseLocal: true})
+//
+// For a custom path:
+//   @BulmaCSS(BulmaCSSProps{UseLocal: true, LocalPath: "/assets/" + bulma.AssetPath})
 //
 // For CDN loading with preload optimization:
 //   @BulmaCSS(BulmaCSSProps{Preload: true})
 templ BulmaCSS(props ...BulmaCSSProps) {
 	{{ config := propsutil.First(props...) }}
-	// Set default version and its SRI hash if not specified (current
-	// stable: 1.0.4). A custom version without Integrity emits no
-	// integrity attribute rather than the wrong hash.
+	// Set the default version and its SRI hash if not specified. A custom
+	// version without Integrity emits no integrity attribute rather than the
+	// wrong hash.
 	{{
 		if config.Version == "" {
-			config.Version = "1.0.4"
+			config.Version = BulmaVersion
 			if config.Integrity == "" {
-				config.Integrity = "sha512-yh2RE0wZCVZeysGiqTwDTO/dKelCbS9bP2L94UvOFtl/FKXcNAje3Y2oBg/ZMZ3LS1sicYk4dYVGtDex75fvvA=="
+				config.Integrity = BulmaSRI
 			}
 		}
 	}}
@@ -286,7 +291,7 @@ templ BulmaCSS(props ...BulmaCSSProps) {
 		if config.LocalPath != "" {
 			@Link(LinkProps{Rel: "stylesheet", Href: config.LocalPath})
 		} else {
-			@Link(LinkProps{Rel: "stylesheet", Href: "/static/css/bulma.min.css"})
+			@Link(LinkProps{Rel: "stylesheet", Href: DefaultBulmaLocalPath})
 		}
 	} else {
 		// CDN loading with optional performance optimizations
@@ -295,7 +300,7 @@ templ BulmaCSS(props ...BulmaCSSProps) {
 		}
 		@Link(LinkProps{
 			Rel:            "stylesheet",
-			Href:           "https://cdnjs.cloudflare.com/ajax/libs/bulma/" + config.Version + "/css/bulma.min.css",
+			Href:           bulmaCDNBaseURL + config.Version + "/css/bulma.min.css",
 			Integrity:      config.Integrity,
 			CrossOrigin:    "anonymous",
 			ReferrerPolicy: "no-referrer",
